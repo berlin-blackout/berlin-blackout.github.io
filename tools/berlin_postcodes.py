@@ -1,12 +1,17 @@
-"""Berlin postcode areas for the map's "print your area" sheet: one point and a rough radius per postcode.
+"""Berlin postcode areas for the map's "print your area" sheet: a point, a rough radius and an outline per postcode.
 
     python3 tools/berlin_postcodes.py fetch postcodes.json   # download the postcode boundaries (Overpass API)
     python3 tools/berlin_postcodes.py inline postcodes.json  # write them into the map as `const PLZ = {...};`
+                                                             # and `const PLZ_SHAPES = {...};`
 
 Data: OpenStreetMap relations tagged boundary=postal_code inside Berlin, © OpenStreetMap contributors, ODbL.
 For each postcode: a point inside the area (the centroid, or the nearest inside point when the centroid falls
 outside an odd shape) and the radius of a circle of the same area, in metres. Only Berlin's own postcodes
 (10115-14199, and the area's note naming Berlin) are kept. Then run python3 build.py so sw.js gets the new release.
+
+Outlines (PLZ_SHAPES): every ring of the area, outer rings and holes alike (the map fills them even-odd), simplified
+with Douglas-Peucker at TOLERANCE metres. A ring is a flat list of integers: latitude and longitude times 1e5, the
+first point as it is, every later point as the difference from the one before.
 """
 import json
 import math
@@ -19,6 +24,8 @@ from pathlib import Path
 MAP = Path(__file__).resolve().parent.parent / "berlin" / "berlin_emergency_map.html"
 QUERY = '[out:json][timeout:240];area(3600062422)->.b;rel(area.b)["boundary"="postal_code"];out geom;'
 LINE = re.compile(r"^const PLZ = .*;$", re.M)
+SHAPES = re.compile(r"^const PLZ_SHAPES = .*;$", re.M)
+TOLERANCE = 20  # metres
 
 
 def fetch(out):
@@ -101,9 +108,55 @@ def summarise(rel):
     return round(lat, 5), round(lon, 5), int(round(math.sqrt(tot / math.pi), -1))
 
 
+def simplify(ring, lat0, tol=TOLERANCE):
+    """Douglas-Peucker on a closed ring of (lon, lat), in local metres; keeps the ring closed."""
+    pts = [xy(lon, lat, lat0) for lon, lat in ring]
+    keep = [False] * len(pts)
+    keep[0] = keep[-1] = True
+    # a closed ring has no natural ends: split it at the point farthest from the start
+    far = max(range(len(pts)), key=lambda i: (pts[i][0] - pts[0][0]) ** 2 + (pts[i][1] - pts[0][1]) ** 2)
+    keep[far] = True
+    stack = [(0, far), (far, len(pts) - 1)]
+    while stack:
+        a, b = stack.pop()
+        (ax, ay), (bx, by) = pts[a], pts[b]
+        L = math.hypot(bx - ax, by - ay)
+        best, bi = 0.0, -1
+        for i in range(a + 1, b):
+            px, py = pts[i]
+            d = abs((bx - ax) * (ay - py) - (ax - px) * (by - ay)) / L if L else math.hypot(px - ax, py - ay)
+            if d > best: best, bi = d, i
+        if best > tol:
+            keep[bi] = True
+            stack += [(a, bi), (bi, b)]
+    return [p for p, k in zip(ring, keep) if k]
+
+
+def encode(ring):
+    out, plat, plon = [], 0, 0
+    for lon, lat in ring:
+        ilat, ilon = round(lat * 1e5), round(lon * 1e5)
+        out += [ilat - plat, ilon - plon]
+        plat, plon = ilat, ilon
+    return out
+
+
+def outline(rel):
+    rs = rings(rel, ("outer", "")) + rings(rel, ("inner",))
+    if not rs:
+        return []
+    lat0 = sum(p[1] for r in rs for p in r) / sum(len(r) for r in rs)
+    out = []
+    for r in rs:
+        s = simplify(r, lat0)
+        if len(s) >= 4:   # a ring that simplifies away entirely (a sliver) is dropped
+            out.append(encode(s))
+    return out
+
+
 def inline(src):
     els = json.loads(Path(src).read_text(encoding="utf-8"))["elements"]
-    out = {}
+    out, shapes = {}, {}
     for rel in els:
         tags = rel.get("tags", {})
         code = tags.get("postal_code", "")
@@ -114,12 +167,18 @@ def inline(src):
         s = summarise(rel)
         if s:
             out[code] = list(s)
+            shapes[code] = outline(rel)
     out = dict(sorted(out.items()))
     line = "const PLZ = " + json.dumps(out, separators=(",", ":")) + ";"
+    sline = "const PLZ_SHAPES = " + json.dumps(dict(sorted(shapes.items())), separators=(",", ":")) + ";"
     text = MAP.read_text(encoding="utf-8")
     assert len(LINE.findall(text)) == 1, "the map needs exactly one line starting `const PLZ = `"
-    MAP.write_text(LINE.sub(lambda m: line, text), encoding="utf-8")
-    print(f"wrote {len(out)} Berlin postcodes into {MAP.name} ({len(line)} bytes)")
+    text = LINE.sub(lambda m: line, text)
+    text = SHAPES.sub(lambda m: sline, text) if SHAPES.search(text) else LINE.sub(lambda m: m.group(0) + "\n" + sline, text)
+    MAP.write_text(text, encoding="utf-8")
+    pts = sum(len(r) // 2 for v in shapes.values() for r in v)
+    print(f"wrote {len(out)} Berlin postcodes into {MAP.name}: points {len(line)} bytes, "
+          f"outlines {len(sline)} bytes ({sum(len(v) for v in shapes.values())} rings, {pts} points)")
 
 
 if __name__ == "__main__":
