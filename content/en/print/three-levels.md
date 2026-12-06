@@ -6,21 +6,21 @@ title: "Getting ready: three levels, with prices"
 
 <p class="sub">Start with level 1. It covers a short blackout like Berlin's in January 2026 and costs about the same as a dinner out. Each level includes everything in the one before. Prices are rough German prices in December 2026, for one person; each extra person adds only food and water.</p>
 
-| | **Level 1: three days** | **Level 2: one week** | **Level 3: ten days** |
+| | **Level 1: three days** | **Level 2: one week** | **Level 3: two weeks** |
 |---|---|---|---|
 | Battery or wind-up radio (FM) | €20 | ✓ | ✓ |
 | Torch or head torch that recharges by USB-C | €10 | ✓ | ✓ |
 | Power bank, charged | 20,000 mAh, about 4 phone charges, €30 | 40,000 mAh or two banks, about 8 charges, €55 | ✓ |
-| Drinking water | 10 l, €5 | 20 l, €10 | 30 l, €15 |
-| Food you can eat cold: tins, oats, nuts, peanut butter, crackers, dried fruit | 3 days, €15 | 7 days, €35 | 10 days, €50 |
+| Drinking water | 10 l, €5 | 20 l, €10 | 40 l, €20 |
+| Food you can eat cold: tins, oats, nuts, peanut butter, crackers, dried fruit | 3 days, €15 | 7 days, €35 | 14 days, €70 |
 | Hygiene: wet wipes, hand sanitiser, strong bin bags (about 60 l), tampons or pads if used | | €10 | ✓ |
 | Camping gas stove with 4-8 cartridges | | | €40 |
 | Battery carbon monoxide (CO) alarm | | | €25 |
 | Power station of about 300 Wh (a week of phones, lights and radio), plus a small solar panel to refill it | | | €150-230 |
 | Water purification tablets | | | €10 |
 | Fire extinguisher, 2 kg powder (foam, €40-70, leaves far less mess indoors) | | | €15 |
-| **Total for one person** | **about €80** | **about €140** | **about €400-480** |
-| **Each extra person** | **+ €20** | **+ €45** | **+ €65** |
+| **Total for one person** | **about €80** | **about €140** | **about €425-505** |
+| **Each extra person** | **+ €20** | **+ €45** | **+ €90** |
 
 # Warnings
 

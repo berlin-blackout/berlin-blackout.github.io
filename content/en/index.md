@@ -30,7 +30,7 @@ Emergency centres, water pumps, hospitals, fire and police stations near you. Wo
 ::: choice
 [Shopping list](#shopping){.big}
 
-What to buy for three days, a week or ten days, with prices.
+What to buy for three days, one week or two weeks, with prices.
 :::
 
 ## What it was like in January 2026
@@ -76,19 +76,19 @@ Level 1, plus:
 :::
 
 ::: level
-### Level 3: ten days
+### Level 3: two weeks
 
 Level 2, plus:
 
-- 10 more litres of water, 30 litres in all: €5
-- 3 more days of food, 10 days in all: €15
+- 20 more litres of water, 40 litres in all: €10
+- 7 more days of food, 14 days in all: €35
 - Camping gas stove with 4-8 cartridges, for use outside only (open balcony or open air, never indoors): €40
 - Battery carbon monoxide (CO) alarm: €25
 - Power station of about 300 Wh, plus a small solar panel to refill it: €150-230
 - Water purification tablets: €10
 - Fire extinguisher, 2 kg powder: €15 (a foam one, €40-70, makes far less mess indoors)
 
-**About €400-480.** Each extra person: about €65 more.
+**About €425-505.** Each extra person: about €90 more.
 :::
 
 Whatever level: warm bedding, cash in small notes, a week or two of any medicines you take, and somewhere warm to go that takes your pets.
