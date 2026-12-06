@@ -714,6 +714,42 @@ html,body{height:100%;margin:0;font-family:-apple-system,Segoe UI,Helvetica,Aria
 #off.ok{color:#1a7f37}
 #off.no{color:#b3261e}
 #off.upd{background:#d7191c;color:#fff;font-weight:600;font-size:13px;padding:7px 11px;cursor:pointer}
+/* print my area: a black pin the reader can drag, and a one-page A4 sheet kept off screen until printed */
+#pr{background:#111;color:#fff;font-weight:600}
+.pin-icon{background:none;border:0}
+.pn-icon{background:none;border:0}
+.pn{display:inline-block;box-sizing:border-box;min-width:18px;height:18px;padding:0 3px;border-radius:9px;border:1.5px solid #fff;box-shadow:0 0 0 1px #000;color:#fff;font:bold 10.5px/15px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;text-align:center;text-shadow:0 0 2px #000,0 0 1px #000}
+#sheet{position:fixed;left:-5000px;top:0;width:190mm;box-sizing:border-box;background:#fff;color:#000;font:9pt/1.28 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#sheet .hd{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;border-bottom:2px solid #d7191c;padding-bottom:1.5mm;margin-bottom:2mm}
+#sheet h1{font-size:17pt;margin:0;line-height:1.1}
+#sheet .hd span{font-size:8pt;color:#444;text-align:right}
+#smap{width:190mm;height:120mm;border:1px solid #888;box-sizing:border-box;background:#f2efe9}
+#smap .leaflet-tile-pane,#smap .leaflet-labels-pane{visibility:hidden}
+#smap canvas.snap{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1}
+#sheet .cap{font-size:8pt;color:#333;margin:1mm 0 2.5mm}
+#sheet .cols{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+#sheet h2{font-size:10.5pt;margin:0 0 .8mm}
+#sheet h2+table{margin-bottom:1mm}
+#sheet table{border-collapse:collapse;width:100%}
+#sheet td{padding:.7mm 1.2mm .7mm 0;vertical-align:top;border-top:1px solid #ddd}
+#sheet td.k{width:20px;padding-top:1mm}
+#sheet td.d{white-space:nowrap;text-align:right;padding-right:0}
+#sheet td small{display:block;color:#333;font-size:8pt}
+#sheet .warn{color:#b3261e;font-weight:600}
+#sheet .note{font-size:8pt;color:#333;margin:1mm 0 2.5mm}
+#sheet .nums{margin-top:1mm;border-top:2px solid #d7191c;padding-top:1.5mm}
+#sheet .nums table td{border:0;padding:.3mm 3mm .3mm 0}
+#sheet .nums .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 5mm}
+#sheet .radio{margin:1mm 0 0;font-size:9.5pt}
+#sheet .foot{font-size:7.5pt;color:#444;margin-top:2mm;border-top:1px solid #bbb;padding-top:1mm}
+#sheet .foot b{color:#000}
+@media print{
+  @page{size:A4;margin:10mm}
+  html.has-pin,html.has-pin body{height:auto}
+  html.has-pin body>*:not(#sheet){display:none!important}
+  html.has-pin #sheet{position:static;height:276mm;overflow:hidden}
+  html:not(.has-pin) #sheet{display:none}
+}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#d7191c">
@@ -726,9 +762,10 @@ html,body{height:100%;margin:0;font-family:-apple-system,Segoe UI,Helvetica,Aria
 <body>
 <div id="m"></div>
 <div id="top">
-  <input id="q" class="panel" list="ql" placeholder="Find a street, town or emergency centre" autocomplete="off">
+  <input id="q" class="panel" list="ql" placeholder="Find a street, postcode, town or emergency centre" autocomplete="off">
   <datalist id="ql"></datalist>
   <button id="loc" class="panel btn">My location</button>
+  <button id="pr" class="panel btn" hidden>Print my area</button>
   <button id="docs" class="panel btn" aria-expanded="false" aria-controls="docl" hidden>Documents</button>
   <button id="lay" class="panel btn">Layers</button>
 </div>
@@ -745,11 +782,13 @@ html,body{height:100%;margin:0;font-family:-apple-system,Segoe UI,Helvetica,Aria
   <p><span class="dot" style="background:#d7191c"></span><b>Emergency centres</b> (Katastrophenschutz-Leuchttürme): in a long blackout some may open; the radio says which. They pass on emergency calls when phones are down and give news. Don't count on charging, food or a bed.</p>
   <p><span class="dot" style="background:#1a9641"></span><b>Federal emergency water pumps</b> and <span class="dot" style="background:#2b83ba"></span><b>other street pumps</b>: about 30% don't work. The water is not drinking water: boil it before drinking. <span class="dot" style="background:#888"></span>Grey: pumps reported broken (hidden at first).</p>
   <p><span class="dot" style="background:#1f4e9e"></span><b>Underground stations</b>: in an air-raid alarm, official advice is to go to a basement, underground station or underground car park.</p>
-  <p><b>Search</b> (top left): a street, a town or an emergency centre.</p>
+  <p><b>Search</b> (top left): a street, a postcode, a town or an emergency centre.</p>
+  <p><b>Print my area</b>: search your postcode, drag the black pin closer to your street, then press <b>Print my area</b> for one A4 page with the nearest pumps, emergency centres and more. It is made on your device; nothing is sent anywhere.</p>
   <p>Emergency: 112 (fire, ambulance), 110 (police). News: battery radio, Inforadio 93.1 FM.</p>
   <p style="color:#666">Map data © OpenStreetMap contributors (ODbL); pumps may be out of date. Emergency centres: Berlin Senate, November 2026. Drawn with Leaflet.</p>
 </details>
 </div>
+<div id="sheet" aria-hidden="true"><div class="hd"><h1></h1><span></span></div><div id="smap"></div><div class="cap"></div><div class="cols"></div><div class="nums"></div><div class="foot"></div></div>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
  * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
@@ -773,7 +812,23 @@ const LANG = (() => {
 })();
 const DE = LANG === "de";
 const T = {
-  "Find a street, town or emergency centre": "Straße, Ort, Kat-Leuchtturm",
+  "Find a street, postcode, town or emergency centre": "Straße, PLZ, Ort, Kat-Leuchtturm",
+  "Print my area": "Meine Gegend drucken", "Your area: around ": "Deine Gegend: rund um ", "Your area": "Deine Gegend",
+  "Drag the black pin closer to your street, then press Print my area. Your postcode stays on this device.": "Zieh die schwarze Nadel näher an deine Straße und drück dann „Meine Gegend drucken“. Deine Postleitzahl bleibt auf diesem Gerät.",
+  "Not a Berlin postcode: ": "Keine Berliner Postleitzahl: ",
+  "Your area. Drag me closer to your street; tap for what's nearest.": "Deine Gegend. Zieh mich näher an deine Straße; tipp für Orte in der Nähe.",
+  "Nearest to the pin": "In der Nähe der Nadel", "Printed ": "Gedruckt am ",
+  "Berlin Blackout emergency sheet": "Berlin Blackout, Notfallblatt",
+  "Black pin: the spot you chose. Numbers match the lists below. Distances are in a straight line from the pin; on foot it is further.": "Schwarze Nadel: der gewählte Punkt. Die Nummern stehen in den Listen unten. Entfernungen in Luftlinie ab der Nadel; zu Fuß ist es weiter.",
+  "Water: nearest street pumps": "Wasser: nächste Straßenbrunnen",
+  "About 30% of street pumps don't work. The water is not drinking water: boil it before drinking. Status as last recorded on OpenStreetMap.": "Rund 30 % der Straßenbrunnen funktionieren nicht. Das Wasser ist kein Trinkwasser: vor dem Trinken abkochen. Status wie zuletzt bei OpenStreetMap eingetragen.",
+  "Emergency centres (Kat-Leuchttürme)": "Kat-Leuchttürme (Katastrophenschutz-Leuchttürme)",
+  "In a long blackout some open; the radio says which. They pass on emergency calls when phones are down.": "Bei einem langen Stromausfall öffnen vielleicht einige; welche, sagt das Radio. Sie geben Notrufe weiter, wenn die Telefone nicht gehen.",
+  "not yet listed as ready": "noch nicht als einsatzbereit gemeldet", "off this map": "nicht auf dieser Karte",
+  "Also nearest": "Außerdem in der Nähe", "Hospital with A&E": "Krankenhaus mit Notaufnahme",
+  "Emergency numbers and radio": "Notrufnummern und Radio",
+  "Made on your own device: your postcode and pin were not sent anywhere.": "Auf deinem eigenen Gerät erstellt: Postleitzahl und Nadel wurden nirgendwohin gesendet.",
+  "Map data © OpenStreetMap contributors (ODbL); pumps may be out of date. Emergency centres: Berlin Senate, November 2026. More: berlin-blackout.github.io": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL); Brunnen können veraltet sein. Kat-Leuchttürme: Berliner Senat, November 2026. Mehr: berlin-blackout.github.io",
   "My location": "Mein Standort", "Stop location": "Ortung stoppen", "Back to me": "Zu meinem Standort", "Layers": "Kartenebenen",
   "Install": "Installieren", "Not now": "Nicht jetzt", "Install this map": "Diese Karte installieren", "Close": "Schließen",
   "Zoom in": "Vergrößern", "Zoom out": "Verkleinern", "© OpenStreetMap contributors": "© OpenStreetMap-Mitwirkende",
@@ -819,7 +874,8 @@ const T = {
   <p><span class="dot" style="background:#d7191c"></span><b>Katastrophenschutz-Leuchttürme</b>: Bei einem langen Stromausfall öffnen vielleicht einige; welche, sagt das Radio. Sie geben Notrufe weiter, wenn die Telefone nicht gehen, und informieren. Verlass dich dort nicht auf Strom zum Laden, Essen oder ein Bett.</p>
   <p><span class="dot" style="background:#1a9641"></span><b>Notbrunnen des Bundes</b> und <span class="dot" style="background:#2b83ba"></span><b>andere Straßenbrunnen</b>: Rund 30&nbsp;% funktionieren nicht. Das Wasser ist kein Trinkwasser: vor dem Trinken abkochen. <span class="dot" style="background:#888"></span>Grau: als defekt gemeldete Brunnen (zuerst ausgeblendet).</p>
   <p><span class="dot" style="background:#1f4e9e"></span><b>U-Bahnhöfe</b>: Bei Luftalarm lautet die offizielle Empfehlung, in einen Keller, U-Bahnhof oder eine Tiefgarage zu gehen.</p>
-  <p><b>Suche</b> (oben links): eine Straße, ein Ort oder ein Kat-Leuchtturm.</p>
+  <p><b>Suche</b> (oben links): eine Straße, eine Postleitzahl, ein Ort oder ein Kat-Leuchtturm.</p>
+  <p><b>Meine Gegend drucken</b>: Such deine Postleitzahl, zieh die schwarze Nadel näher an deine Straße und drück <b>Meine Gegend drucken</b>. Du bekommst eine A4-Seite mit den nächsten Brunnen, Kat-Leuchttürmen und mehr. Sie entsteht auf deinem Gerät; nichts wird gesendet.</p>
   <p>Notruf: 112 (Feuerwehr, Rettungsdienst), 110 (Polizei). Nachrichten: Batterieradio, Inforadio UKW 93,1.</p>
   <p style="color:#666">Kartendaten © OpenStreetMap-Mitwirkende (ODbL); Brunnen können veraltet sein. Kat-Leuchttürme: Berliner Senat, November 2026. Gezeichnet mit Leaflet.</p>`
 };
@@ -828,8 +884,9 @@ if (DE) {
   document.documentElement.lang = "de";
   document.title = "Notfallkarte Berlin";
   const am = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (am) am.content = "Berlin-Karte";
-  document.getElementById("q").placeholder = t("Find a street, town or emergency centre");
+  document.getElementById("q").placeholder = t("Find a street, postcode, town or emergency centre");
   document.getElementById("loc").textContent = t("My location");
+  document.getElementById("pr").textContent = t("Print my area");
   document.getElementById("lay").textContent = t("Layers");
   document.getElementById("docs").textContent = t("Documents");
   document.getElementById("docl").setAttribute("aria-label", t("Documents"));
@@ -955,7 +1012,7 @@ function drawTile(g, z, ox, oy) {
 }
 const BaseLayer = L.GridLayer.extend({
   createTile(c) {
-    const t = document.createElement("canvas"), r = Math.min(3, window.devicePixelRatio || 1);
+    const t = document.createElement("canvas"), r = this.options.ratio || Math.min(3, window.devicePixelRatio || 1);
     t.width = t.height = 256 * r; const g = t.getContext("2d"); g.scale(r, r);
     drawTile(g, c.z, c.x * 256, c.y * 256); return t;
   }
@@ -1013,7 +1070,7 @@ const LabelLayer = L.Layer.extend({
     L.DomUtil.setTransform(this._c, off, scale);
   },
   _draw() {
-    const m = this._map, size = m.getSize(), z = m.getZoom(), r = Math.min(3, window.devicePixelRatio || 1);
+    const m = this._map, size = m.getSize(), z = m.getZoom(), r = this._ratio || Math.min(3, window.devicePixelRatio || 1);
     const c = this._c; c.style.display = ""; this._center = m.getCenter(); this._zoom = z;
     c.width = size.x * r; c.height = size.y * r; c.style.width = size.x + "px"; c.style.height = size.y + "px";
     L.DomUtil.setPosition(c, m.containerPointToLayerPoint([0, 0]));
@@ -1076,8 +1133,10 @@ const LabelLayer = L.Layer.extend({
     // street names: along nearly straight stretches of each street, repeated on
     // long streets. (One label per street on its longest single segment left
     // most streets unnamed: a street is many short segments.)
-    if (z >= 14) {
-      const fs = query(ox / s, oy / s, (ox + size.x) / s, (oy + size.y) / s).filter(f => f.t === "road" && f.name && (z >= 15 || f.c <= 2));
+    // _zBoost: the printed map names smaller streets a zoom level earlier (its canvas is sharper)
+    const zs = z + (this._zBoost || 0);
+    if (zs >= 14) {
+      const fs = query(ox / s, oy / s, (ox + size.x) / s, (oy + size.y) / s).filter(f => f.t === "road" && f.name && (zs >= 15 || f.c <= 2));
       const font = (z >= 17 ? "13px" : z >= 16 ? "12px" : "11px") + " sans-serif";
       g.font = font;
       const cands = [], wOf = new Map();
@@ -1345,7 +1404,7 @@ function showMe(p) {
       keyboard: false, zIndexOffset: 10000, title: t("You. Tap for what's nearest.") })
       .on("click", () => { nearAt = Date.now(); openNearMe(); }).addTo(map);
   } else { me.setLatLng([la, lo]); meRing.setLatLng([la, lo]).setRadius(acc); }
-  if (first) { map.setView([la, lo], Math.max(map.getZoom(), 16), { animate: false }); centreOn(la, lo); }
+  if (first) { map.setView([la, lo], Math.max(map.getZoom(), 16), { animate: false }); centreOn(la, lo); if (!pin) setPin(la, lo); }
   else if (following) centreOn(la, lo);
   if (nearMe && nearEl.style.display === "block" && hav(nearMeAt[0], nearMeAt[1], la, lo) > 20) openNearMe(true);
 }
@@ -1405,6 +1464,7 @@ function go(v) {
   v = v.trim(); if (!v) return;
   unfollow();
   if (hl) { map.removeLayer(hl); hl = null; }
+  if (/^1[0-4]\d{3}$/.test(v.replace(/\s+/g, ""))) return goPostcode(v.replace(/\s+/g, ""));
   const cm = v.endsWith(SUF_C) && centreMarkers.get(v.slice(0, -SUF_C.length));
   if (cm) { map.setView(cm.getLatLng(), 16); cm.openPopup(); return; }
   const pl = v.endsWith(SUF_T) && PLACES.get(v.slice(0, -SUF_T.length));
@@ -1426,6 +1486,170 @@ function go(v) {
 const q = document.getElementById("q");
 q.addEventListener("change", () => go(q.value));
 q.addEventListener("keydown", e => { if (e.key === "Enter") { go(q.value); q.blur(); } });
+
+// ---------- print my area ----------
+// A Berlin postcode in the search (or the first GPS fix) drops a black pin the
+// reader can drag closer to their street; "Print my area" then prints one A4
+// page: a map around the pin with numbered points, the nearest pumps, emergency
+// centres, hospital, fire station, police and pharmacy, and the emergency
+// numbers. All of it is worked out in this page: nothing is sent anywhere. The
+// sheet (#sheet) is kept off screen and shown only by @media print.
+// PLZ: postcode -> [lat, lon, radius in m] of each Berlin postcode area, from
+// OpenStreetMap (boundary=postal_code, ODbL); written by tools/berlin_postcodes.py.
+const PLZ = {"10115":[52.53219,13.38456,870],"10117":[52.51691,13.38736,1040],"10119":[52.53048,13.40533,550],"10178":[52.52128,13.4098,770],"10179":[52.5121,13.41644,830],"10243":[52.51227,13.43942,950],"10245":[52.50062,13.46481,1030],"10247":[52.51608,13.46547,750],"10249":[52.52381,13.44296,850],"10315":[52.51387,13.51498,1070],"10317":[52.49794,13.49073,1150],"10318":[52.48346,13.52881,1460],"10319":[52.49924,13.51836,1060],"10365":[52.52082,13.49579,1230],"10367":[52.52447,13.48199,730],"10369":[52.52944,13.46937,700],"10405":[52.53517,13.42555,770],"10407":[52.53369,13.44899,930],"10409":[52.54429,13.4414,740],"10435":[52.53777,13.41114,520],"10437":[52.54484,13.41256,680],"10439":[52.55215,13.41214,730],"10551":[52.53078,13.33705,560],"10553":[52.53053,13.32148,710],"10555":[52.52152,13.33551,550],"10557":[52.52324,13.3595,1090],"10559":[52.5301,13.34989,620],"10585":[52.51521,13.30568,490],"10587":[52.51849,13.31946,680],"10589":[52.52755,13.30574,760],"10623":[52.50886,13.32735,610],"10625":[52.50947,13.3147,450],"10627":[52.50799,13.30301,480],"10629":[52.50278,13.30855,450],"10707":[52.49656,13.31372,520],"10709":[52.49393,13.30305,550],"10711":[52.49812,13.29047,580],"10713":[52.48509,13.31325,640],"10715":[52.48246,13.32889,610],"10717":[52.49081,13.32753,510],"10719":[52.49887,13.32569,530],"10777":[52.49747,13.34272,470],"10779":[52.49213,13.33944,400],"10781":[52.49356,13.3529,470],"10783":[52.49642,13.36241,450],"10785":[52.50735,13.36422,980],"10787":[52.50786,13.34387,680],"10789":[52.5017,13.33771,380],"10823":[52.48733,13.35096,400],"10825":[52.4838,13.34128,470],"10827":[52.48383,13.35432,520],"10829":[52.47639,13.36089,910],"10961":[52.49264,13.39744,670],"10963":[52.50019,13.38114,680],"10965":[52.48576,13.39439,960],"10967":[52.49018,13.41644,630],"10969":[52.50249,13.40111,790],"10997":[52.50096,13.4355,700],"10999":[52.49693,13.42656,670],"12043":[52.47992,13.43707,480],"12045":[52.48547,13.43923,460],"12047":[52.49056,13.4285,400],"12049":[52.47624,13.42264,610],"12051":[52.4669,13.42986,690],"12053":[52.4771,13.43245,500],"12055":[52.4713,13.4486,520],"12057":[52.46839,13.46321,1000],"12059":[52.48091,13.45126,620],"12099":[52.46395,13.4029,1380],"12101":[52.47813,13.38173,950],"12103":[52.464,13.37463,830],"12105":[52.44921,13.37128,1030],"12107":[52.43129,13.39168,1180],"12109":[52.44649,13.39941,970],"12157":[52.46522,13.34635,810],"12159":[52.4737,13.33697,560],"12161":[52.47038,13.32697,550],"12163":[52.46264,13.31849,650],"12165":[52.45566,13.31482,540],"12167":[52.44858,13.33377,720],"12169":[52.45479,13.34353,820],"12203":[52.44419,13.30981,1000],"12205":[52.43403,13.29443,980],"12207":[52.41986,13.31335,1320],"12209":[52.41744,13.32919,970],"12247":[52.43943,13.34632,1040],"12249":[52.42634,13.3517,1110],"12277":[52.41354,13.37513,1450],"12279":[52.41061,13.35307,740],"12305":[52.40327,13.40207,1130],"12307":[52.38881,13.39019,1150],"12309":[52.3904,13.41711,960],"12347":[52.45088,13.42815,1120],"12349":[52.42524,13.42202,1440],"12351":[52.43275,13.45551,1030],"12353":[52.42273,13.45894,930],"12355":[52.41101,13.49782,1590],"12357":[52.4293,13.49052,1090],"12359":[52.44734,13.45317,1230],"12435":[52.48696,13.46627,1110],"12437":[52.46241,13.48222,1430],"12439":[52.4528,13.52602,990],"12459":[52.46525,13.52809,1600],"12487":[52.44266,13.50548,1450],"12489":[52.43575,13.54312,1390],"12524":[52.41276,13.54163,1590],"12526":[52.39767,13.56434,1420],"12527":[52.38562,13.63379,2870],"12555":[52.46284,13.57887,1780],"12557":[52.42892,13.58855,1600],"12559":[52.41563,13.66191,3450],"12587":[52.45843,13.63554,2200],"12589":[52.44418,13.70274,2600],"12619":[52.52341,13.58846,920],"12621":[52.50254,13.58768,1610],"12623":[52.50259,13.61654,2060],"12627":[52.53716,13.61339,1120],"12629":[52.54162,13.5902,720],"12679":[52.54925,13.5638,860],"12681":[52.5372,13.53682,1680],"12683":[52.50745,13.55916,2000],"12685":[52.53908,13.56536,1050],"12687":[52.55664,13.56557,710],"12689":[52.56552,13.56884,980],"13051":[52.58152,13.49349,1510],"13053":[52.54977,13.50613,1420],"13055":[52.54023,13.49558,1010],"13057":[52.57166,13.54178,1220],"13059":[52.58086,13.52169,1420],"13086":[52.55644,13.44858,1020],"13088":[52.56013,13.47179,1480],"13089":[52.57076,13.44109,1110],"13125":[52.63344,13.48124,2750],"13127":[52.61894,13.43341,2180],"13129":[52.59067,13.45952,1550],"13156":[52.58247,13.39991,1350],"13158":[52.59315,13.38343,1480],"13159":[52.62174,13.3949,1850],"13187":[52.56956,13.40845,1020],"13189":[52.56415,13.42184,890],"13347":[52.54904,13.36552,720],"13349":[52.55799,13.34735,680],"13351":[52.55064,13.33285,910],"13353":[52.54158,13.34955,980],"13355":[52.54183,13.39056,730],"13357":[52.55028,13.38258,790],"13359":[52.55987,13.3851,730],"13403":[52.57394,13.32252,1050],"13405":[52.5589,13.29788,1580],"13407":[52.5726,13.3509,1180],"13409":[52.5681,13.37168,910],"13435":[52.60206,13.3456,820],"13437":[52.59058,13.32846,1160],"13439":[52.59853,13.35873,830],"13465":[52.6399,13.28956,1590],"13467":[52.6171,13.3075,1350],"13469":[52.61192,13.34164,1550],"13503":[52.61218,13.24879,2300],"13505":[52.58391,13.2404,1820],"13507":[52.57627,13.27337,1670],"13509":[52.58914,13.30071,1200],"13581":[52.53105,13.17937,1120],"13583":[52.54366,13.18232,860],"13585":[52.54773,13.2049,920],"13587":[52.5769,13.1856,2350],"13589":[52.55753,13.16791,1480],"13591":[52.53455,13.14068,1690],"13593":[52.51471,13.16747,1210],"13595":[52.51163,13.19648,1290],"13597":[52.52726,13.21949,1350],"13599":[52.54753,13.23596,1520],"13627":[52.5399,13.29941,1240],"13629":[52.54219,13.26637,1380],"14050":[52.52097,13.26861,910],"14052":[52.51593,13.25607,860],"14053":[52.51536,13.2382,680],"14055":[52.50467,13.24475,1580],"14057":[52.50725,13.28794,580],"14059":[52.52054,13.28791,940],"14089":[52.47078,13.15165,2800],"14109":[52.41974,13.144,2820],"14129":[52.44628,13.2026,2540],"14163":[52.43688,13.23855,1380],"14165":[52.41755,13.25351,1030],"14167":[52.42116,13.27656,1350],"14169":[52.44967,13.25722,1270],"14193":[52.48313,13.23652,2560],"14195":[52.4589,13.28292,1600],"14197":[52.47336,13.31179,710],"14199":[52.47766,13.29507,870]};
+// Copied from content/<lang>/print/_numbers.md: keep them the same.
+const NUMS = {
+  en: [["Fire brigade and ambulance", "112"], ["Police", "110"], ["Medical on-call service (not an emergency)", "116117"],
+       ["Poison line Berlin", "030 19240"], ["Police, non-emergency", "030 4664 4664"], ["Stromnetz Berlin power faults (free)", "0800 211 2525"],
+       ["FM radio, news and official announcements", "93.1", "rbb24 Inforadio, or 88.8 rbb 88.8, or 95.8 radioeins"]],
+  de: [["Feuerwehr und Rettungsdienst", "112"], ["Polizei", "110"], ["Ärztlicher Bereitschaftsdienst (kein Notfall)", "116117"],
+       ["Giftnotruf Berlin", "030 19240"], ["Polizei, kein Notfall", "030 4664 4664"], ["Stromnetz Berlin, Störungen (kostenlos)", "0800 211 2525"],
+       ["UKW-Radio, Nachrichten und amtliche Durchsagen", "93,1", "rbb24 Inforadio, sonst 88,8 rbb 88.8, 95,8 radioeins"]],
+  en_note: "Only for a real emergency (a fire, a serious injury or illness, a crime) when 112 and 110 don't work: go to the nearest open emergency centre (Kat-Leuchtturm), fire station or police station, or stop a police car or fire engine. For a medical emergency, go to a hospital. The power cut itself is not an emergency.",
+  de_note: "Bei einem echten Notfall (Feuer, schwere Verletzung oder Erkrankung, Straftat), wenn 112 und 110 nicht erreichbar sind: Geh zum nächsten geöffneten Katastrophenschutz-Leuchtturm (Kat-Leuchtturm), zu einer Feuer- oder Polizeiwache. Oder halte einen Streifenwagen oder ein Feuerwehrauto an. Bei einem medizinischen Notfall geh ins Krankenhaus. Der Stromausfall selbst ist kein Notfall."
+};
+const prBtn = document.getElementById("pr"), sheet = document.getElementById("sheet");
+const PIN_HTML = '<svg width="30" height="42" viewBox="0 0 30 42"><path d="M15 1.5C7.5 1.5 1.5 7.5 1.5 14.9 1.5 25 15 40.5 15 40.5S28.5 25 28.5 14.9C28.5 7.5 22.5 1.5 15 1.5z" fill="#111" stroke="#fff" stroke-width="2"/><circle cx="15" cy="15" r="5.5" fill="#fff"/></svg>';
+const pinIcon = () => L.divIcon({ className: "pin-icon", html: PIN_HTML, iconSize: [30, 42], iconAnchor: [15, 41] });
+let pin = null, pinCode = "", pmap = null, pBase = null, pLabels = null, pLayer = null, sheetTimer = 0;
+function nearestCode(la, lo) {
+  let b = "", bd = Infinity;
+  for (const k in PLZ) { const d = hav(la, lo, PLZ[k][0], PLZ[k][1]); if (d < bd) { bd = d; b = k; } }
+  return bd < 5000 ? b : "";
+}
+function setPin(la, lo, code) {
+  pinCode = code || nearestCode(la, lo);
+  if (!pin) {
+    pin = L.marker([la, lo], { icon: pinIcon(), draggable: true, autoPan: true, keyboard: false, zIndexOffset: 9000, title: t("Your area. Drag me closer to your street; tap for what's nearest.") })
+      .on("dragend", scheduleSheet)
+      .on("click", () => { nearAt = Date.now(); const p = pin.getLatLng(); nearest(p.lat, p.lng, t("Nearest to the pin")); })
+      .addTo(map);
+  } else pin.setLatLng([la, lo]);
+  prBtn.hidden = false;
+  document.documentElement.classList.add("has-pin");
+  scheduleSheet();
+}
+function goPostcode(code) {
+  const p = PLZ[code];
+  if (!p) return say(t("Not a Berlin postcode: ") + code, 4000);
+  closeNear();
+  map.fitBounds(L.latLng(p[0], p[1]).toBounds(Math.max(700, p[2] * 2.2)), { maxZoom: 16 });
+  setPin(p[0], p[1], code);
+  q.value = code;
+  say(t("Drag the black pin closer to your street, then press Print my area. Your postcode stays on this device."), 9000);
+}
+function scheduleSheet() { clearTimeout(sheetTimer); sheetTimer = setTimeout(buildSheet, 60); }
+// the k nearest points of some kinds, as [distance, point]
+function nearestOf(la, lo, kinds, k, ok) {
+  const out = [];
+  for (const p of PTS) if (kinds.includes(p[2]) && (!ok || ok(p))) out.push([hav(la, lo, p[0], p[1]), p]);
+  return out.sort((a, b) => a[0] - b[0]).slice(0, k);
+}
+const AE = p => /with A&E|mit Notaufnahme|Has an emergency department|Hat eine Notaufnahme/.test(p[3] + " " + p[4]);
+// address and a short status from the details text (English or, after translation, German)
+function addrOf(p) {
+  const d = p[4] || "";
+  if (p[2] === "centre") return d.split(" (")[0];
+  // drop the sentences the map adds after the address (status, tests, A&E)
+  const a = d.replace(/(^|\.\s*)(Status (on|laut) OpenStreetMap|Tested by hand|Am [\d.]+ von Hand|Has an emergency|Hat eine Notaufnahme|Emergency department not|Notaufnahme in den).*$/, "").trim();
+  return a.replace(/\.$/, "");
+}
+function statusOf(p) {
+  const d = p[4] || "";
+  let m = d.match(/Status (?:on|laut) OpenStreetMap: ([^.]+)\./);
+  const tested = d.match(/(Tested by hand on [^:]+: [^.]+|Am [\d.]+ von Hand getestet: [^.]+)/);
+  if (tested) return tested[1];
+  return m ? (DE ? "OSM-Status: " : "OSM status: ") + m[1] : "";
+}
+function nameOf(p) {
+  if (p[2] === "bbk") { const id = (p[3].match(/\(BBK\)\s*(\S+)/) || [])[1]; return t("Federal emergency well") + (id ? " " + id : ""); }
+  if (p[2] === "pump") return p[3];
+  return p[3].replace(/^[^:]*: ?/, "");
+}
+function buildSheet() {
+  clearTimeout(sheetTimer);
+  if (!pin) return;
+  const { lat, lng } = pin.getLatLng();
+  if (!pinCode || hav(lat, lng, PLZ[pinCode][0], PLZ[pinCode][1]) > PLZ[pinCode][2] * 2) pinCode = nearestCode(lat, lng) || pinCode;
+  let n = 0;
+  const item = ([d, p], label) => ({ n: ++n, d, p, label });
+  const pumps = nearestOf(lat, lng, ["bbk", "pump"], 6).map(x => item(x));
+  const cents = nearestOf(lat, lng, ["centre"], 3).map(x => item(x));
+  const others = [["hospital", "Hospital with A&E", AE], ["fire_station", "Fire station"], ["police", "Police"], ["pharmacy", "Pharmacy"]]
+    .map(([k, l, ok]) => { const x = nearestOf(lat, lng, [k], 1, ok)[0]; return x && item(x, t(l)); }).filter(Boolean);
+  const all = pumps.concat(cents, others);
+
+  const badge = it => "<span class='pn' style='background:" + STY[it.p[2]][1] + "'>" + it.n + "</span>";
+  const dist = it => fmt(it.d) + " " + dir(lat, lng, it.p[0], it.p[1]) + "<small class='off" + it.n + "'>" + t("off this map") + "</small>";
+  const row = (it, title, sub) => "<tr><td class='k'>" + badge(it) + "</td><td>" + title + (sub ? "<small>" + sub + "</small>" : "") + "</td><td class='d'>" + dist(it) + "</td></tr>";
+  const pumpRows = pumps.map(it => row(it, esc(nameOf(it.p)), esc([addrOf(it.p), statusOf(it.p)].filter(Boolean).join(" · ")))).join("");
+  const centRows = cents.map(it => row(it, esc(nameOf(it.p)), esc(addrOf(it.p)) +
+    (/Not yet marked|noch nicht als bereit/.test(it.p[4] || "") ? " · <span class='warn'>" + t("not yet listed as ready") + "</span>" : ""))).join("");
+  const otherRows = others.map(it => row(it, "<b>" + esc(it.label) + "</b>: " + esc(nameOf(it.p)), esc(addrOf(it.p)))).join("");
+  const today = new Date().toLocaleDateString(DE ? "de-DE" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+  sheet.querySelector("h1").textContent = pinCode ? t("Your area: around ") + pinCode : t("Your area");
+  sheet.querySelector(".hd span").textContent = t("Berlin Blackout emergency sheet") + " · " + t("Printed ") + today;
+  sheet.querySelector(".cap").textContent = t("Black pin: the spot you chose. Numbers match the lists below. Distances are in a straight line from the pin; on foot it is further.");
+  sheet.querySelector(".cols").innerHTML =
+    "<div><h2>" + t("Water: nearest street pumps") + "</h2><table>" + pumpRows + "</table><p class='note'>" +
+      t("About 30% of street pumps don't work. The water is not drinking water: boil it before drinking. Status as last recorded on OpenStreetMap.") + "</p></div>" +
+    "<div><h2>" + t("Emergency centres (Kat-Leuchttürme)") + "</h2><table>" + centRows + "</table><p class='note'>" +
+      t("In a long blackout some open; the radio says which. They pass on emergency calls when phones are down.") + "</p>" +
+      "<h2>" + t("Also nearest") + "</h2><table>" + otherRows + "</table></div>";
+  const nums = NUMS[LANG].filter(r => !r[2]), radio = NUMS[LANG].find(r => r[2]), half = Math.ceil(nums.length / 2);
+  const ntab = rs => "<table>" + rs.map(r => "<tr><td>" + esc(r[0]) + "</td><td class='d'><b>" + esc(r[1]) + "</b></td></tr>").join("") + "</table>";
+  sheet.querySelector(".nums").innerHTML = "<h2>" + t("Emergency numbers and radio") + "</h2><div class='grid'>" + ntab(nums.slice(0, half)) + ntab(nums.slice(half)) +
+    "</div><p class='radio'>" + esc(radio[0]) + ": <b>" + esc(radio[1]) + "</b> " + esc(radio[2]) + "</p><p class='note'>" + esc(NUMS[LANG + "_note"]) + "</p>";
+  sheet.querySelector(".foot").innerHTML = "<b>" + t("Made on your own device: your postcode and pin were not sent anywhere.") + "</b> " +
+    t("Map data © OpenStreetMap contributors (ODbL); pumps may be out of date. Emergency centres: Berlin Senate, November 2026. More: berlin-blackout.github.io");
+  // the map gets the height the text leaves on the page (276 mm, less a little for rounding)
+  const smap = document.getElementById("smap");
+  smap.style.height = Math.max(300, Math.min(500, 1035 - (sheet.scrollHeight - smap.offsetHeight))) + "px";
+  // the map: the pin and the pumps, plus the nearest centre and the other places while the streets stay readable
+  if (!pmap) {
+    pmap = L.map("smap", { zoomControl: false, attributionControl: false, dragging: false, touchZoom: false, scrollWheelZoom: false, doubleClickZoom: false,
+      boxZoom: false, keyboard: false, tapHold: false, fadeAnimation: false, zoomAnimation: false, markerZoomAnimation: false, inertia: false, zoomSnap: 0.25 });
+    pmap.setView([lat, lng], 15);
+    pmap.createPane("labels").style.zIndex = 450;
+    pBase = new BaseLayer({ maxNativeZoom: 18, ratio: 3 }).addTo(pmap);
+    pLabels = new LabelLayer(); pLabels._ratio = 3; pLabels._zBoost = 1; pLabels.addTo(pmap);
+    pLayer = L.layerGroup().addTo(pmap);
+  }
+  pmap.invalidateSize(false);
+  const fit = L.latLngBounds([[lat, lng]].concat(pumps.map(x => [x.p[0], x.p[1]]))), zf = b => pmap.getBoundsZoom(b.pad(0.1));
+  for (const it of [cents[0]].concat(others.slice().reverse())) {   // centre, then pharmacy, police, fire station, hospital
+    if (!it) continue;
+    const b = L.latLngBounds(fit.getSouthWest(), fit.getNorthEast()).extend([it.p[0], it.p[1]]);
+    if (zf(b) >= 14.5) fit.extend([it.p[0], it.p[1]]);
+  }
+  const z = Math.min(15.5, zf(fit));
+  if (z >= 14) pmap.setView(fit.getCenter(), z, { animate: false }); else pmap.setView([lat, lng], 14, { animate: false });
+  pLayer.clearLayers();
+  const vb = pmap.getBounds();
+  for (const it of all.slice().reverse()) {
+    it.on = vb.contains([it.p[0], it.p[1]]);
+    L.marker([it.p[0], it.p[1]], { icon: L.divIcon({ className: "pn-icon", html: "<span class='pn' style='background:" + STY[it.p[2]][1] + "'>" + it.n + "</span>", iconSize: [18, 18], iconAnchor: [9, 9] }),
+      interactive: false, keyboard: false, zIndexOffset: (20 - it.n) * 10 }).addTo(pLayer);
+  }
+  L.marker([lat, lng], { icon: pinIcon(), interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(pLayer);
+  // Chrome prints the transparent label canvas as an opaque sheet over the
+  // tiles, so the tiles and the labels are copied into one opaque canvas.
+  const box = pmap.getContainer(), R = box.getBoundingClientRect(), k = 3;
+  let snap = box.querySelector("canvas.snap");
+  if (!snap) { snap = document.createElement("canvas"); snap.className = "snap"; box.appendChild(snap); }
+  snap.width = Math.round(R.width * k); snap.height = Math.round(R.height * k);
+  const g = snap.getContext("2d"); g.fillStyle = "#f2efe9"; g.fillRect(0, 0, snap.width, snap.height);
+  const level = pBase._levels[pBase._tileZoom];
+  for (const el of [...(level ? level.el.querySelectorAll("canvas") : []), pLabels._c]) {
+    const r = el.getBoundingClientRect();
+    if (r.width) g.drawImage(el, (r.left - R.left) * k, (r.top - R.top) * k, r.width * k, r.height * k);
+  }
+
+  for (const it of all) { const c = sheet.querySelector(".off" + it.n); if (c) c.style.display = it.on ? "none" : ""; }
+}
+prBtn.onclick = () => { buildSheet(); setTimeout(() => window.print(), 250); };
+addEventListener("beforeprint", () => { if (pin && sheetTimer) buildSheet(); });
 
 // ---------- documents ----------
 // The emergency documents, built by build.py from the print sheets into
