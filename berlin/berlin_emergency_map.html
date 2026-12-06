@@ -798,7 +798,7 @@ html,body{height:100%;margin:0;font-family:-apple-system,Segoe UI,Helvetica,Aria
   <p>Works without internet. Tap a point for details. To list the nearest emergency centre, water pump, hospital and more: <b>press and hold</b> a spot (phone), <b>double-click</b> it (computer), or press <b>My location</b> and tap your dot.</p>
   <p><b>Keep it on your phone:</b> Android: Chrome menu ⋮, then <b>Add to home screen</b>. iPhone: Safari, <b>Share</b>, then <b>Add to Home Screen</b>. Then open the new icon once with internet and wait for <b>Ready offline</b>.</p>
   <p><span class="dot" style="background:#d7191c"></span><b>Emergency centres</b> (Katastrophenschutz-Leuchttürme): in a long blackout some may open; the radio says which. They pass on emergency calls when phones are down and give news. Don't count on charging, food or a bed.</p>
-  <p><span class="dot" style="background:#1a9641"></span><b>Federal emergency water pumps</b> and <span class="dot" style="background:#2b83ba"></span><b>other street pumps</b>: about 30% don't work. The water is not drinking water: boil it before drinking. <span class="dot" style="background:#888"></span>Grey: pumps reported broken (hidden at first).</p>
+  <p><span class="dot" style="background:#2b83ba"></span><b>Street pumps</b>: about 30% don't work. The water is not drinking water: boil it before drinking. <span class="dot" style="background:#888"></span>Grey: pumps reported broken (hidden at first).</p>
   <p><span class="dot" style="background:#1f4e9e"></span><b>Underground stations</b>: in an air-raid alarm, official advice is to go to a basement, underground station or underground car park.</p>
   <p><b>Search</b> (top left): a street, a postcode, a town or an emergency centre.</p>
   <p><b>Print my area</b>: press it, or search your postcode, and a box appears. Move and zoom the map until your area is inside the box, then press <b>Print my area</b> again for one A4 page of that area with its pumps, emergency centres and more. It is made on your device; nothing is sent anywhere.</p>
@@ -852,13 +852,12 @@ const T = {
   "My location": "Mein Standort", "Stop location": "Ortung stoppen", "Back to me": "Zu meinem Standort", "Layers": "Kartenebenen",
   "Install": "Installieren", "Not now": "Nicht jetzt", "Install this map": "Diese Karte installieren", "Close": "Schließen",
   "Zoom in": "Vergrößern", "Zoom out": "Verkleinern", "© OpenStreetMap contributors": "© OpenStreetMap-Mitwirkende",
-  "Emergency centres": "Kat-Leuchttürme", "Federal emergency wells (BBK)": "Notbrunnen des Bundes (BBK)",
-  "Other street pumps": "Andere Straßenbrunnen", "Pumps reported broken": "Als defekt gemeldete Brunnen",
+  "Emergency centres": "Kat-Leuchttürme", "Street pumps": "Straßenbrunnen", "Pumps reported broken": "Als defekt gemeldete Brunnen",
   "Hospitals": "Krankenhäuser", "Fire stations": "Feuerwachen", "Police": "Polizei", "Pharmacies": "Apotheken",
   "Drinking fountains (need mains pressure)": "Trinkbrunnen (nur mit Leitungsdruck)", "Supermarkets": "Supermärkte",
   "Hardware stores": "Baumärkte", "Underground stations (shelter in an air-raid alarm)": "U-Bahnhöfe (Schutz bei Luftalarm)",
   "U-Bahn and S-Bahn lines": "U- und S-Bahn-Linien", "U-Bahn and S-Bahn station names": "Namen der U- und S-Bahn-Stationen",
-  "Emergency centre": "Kat-Leuchtturm", "Federal emergency well": "Notbrunnen des Bundes", "Other street pump": "Anderer Straßenbrunnen",
+  "Emergency centre": "Kat-Leuchtturm", "Street pump": "Straßenbrunnen",
   "Hospital": "Krankenhaus", "Fire station": "Feuerwache", "Pharmacy": "Apotheke", "Supermarket": "Supermarkt",
   "Hardware store": "Baumarkt", "Underground station": "U-Bahnhof",
   " · not yet listed as ready": " · noch nicht als einsatzbereit gemeldet",
@@ -892,7 +891,7 @@ const T = {
   <p>Funktioniert ohne Internet. Tipp auf einen Punkt für Details. Was am nächsten liegt (Kat-Leuchtturm, Straßenbrunnen, Krankenhaus und mehr): eine Stelle <b>gedrückt halten</b> (Handy), <b>doppelklicken</b> (Computer), oder <b>Mein Standort</b> drücken und auf deinen Punkt tippen.</p>
   <p><b>Aufs Handy holen:</b> Android: Chrome-Menü ⋮, dann <b>Zum Startbildschirm hinzufügen</b>. iPhone: Safari, <b>Teilen</b>, dann <b>Zum Home-Bildschirm</b>. Öffne dann das neue Symbol einmal mit Internet und warte auf <b>Offline bereit</b>.</p>
   <p><span class="dot" style="background:#d7191c"></span><b>Katastrophenschutz-Leuchttürme</b>: Bei einem langen Stromausfall öffnen vielleicht einige; welche, sagt das Radio. Sie geben Notrufe weiter, wenn die Telefone nicht gehen, und informieren. Verlass dich dort nicht auf Strom zum Laden, Essen oder ein Bett.</p>
-  <p><span class="dot" style="background:#1a9641"></span><b>Notbrunnen des Bundes</b> und <span class="dot" style="background:#2b83ba"></span><b>andere Straßenbrunnen</b>: Rund 30&nbsp;% funktionieren nicht. Das Wasser ist kein Trinkwasser: vor dem Trinken abkochen. <span class="dot" style="background:#888"></span>Grau: als defekt gemeldete Brunnen (zuerst ausgeblendet).</p>
+  <p><span class="dot" style="background:#2b83ba"></span><b>Straßenbrunnen</b>: Rund 30&nbsp;% funktionieren nicht. Das Wasser ist kein Trinkwasser: vor dem Trinken abkochen. <span class="dot" style="background:#888"></span>Grau: als defekt gemeldete Brunnen (zuerst ausgeblendet).</p>
   <p><span class="dot" style="background:#1f4e9e"></span><b>U-Bahnhöfe</b>: Bei Luftalarm lautet die offizielle Empfehlung, in einen Keller, U-Bahnhof oder eine Tiefgarage zu gehen.</p>
   <p><b>Suche</b> (oben links): eine Straße, eine Postleitzahl, ein Ort oder ein Kat-Leuchtturm.</p>
   <p><b>Meine Gegend drucken</b>: Drück darauf oder such deine Postleitzahl, dann erscheint ein Rahmen. Verschieb und zoom die Karte, bis deine Gegend im Rahmen ist, und drück noch einmal <b>Meine Gegend drucken</b>. Du bekommst eine A4-Seite mit diesem Ausschnitt, seinen Brunnen, Kat-Leuchttürmen und mehr. Sie entsteht auf deinem Gerät; nichts wird gesendet.</p>
@@ -1240,11 +1239,13 @@ const LabelLayer = L.Layer.extend({
 const labelLayer = new LabelLayer().addTo(map);
 
 // ---------- points ----------
+// Federal (BBK) wells and the other street pumps differ only in who owns them;
+// for the reader they are the same, so the map shows them as one kind.
+for (const p of PTS) if (p[2] === "bbk") { p[2] = "pump"; p[3] = p[3].replace(/^Emergency well \(BBK\)/, "Street pump"); }
 if (DE) {
   const ST = { ok: "in Ordnung", unknown: "unbekannt", locked: "abgeschlossen", out_of_order: "außer Betrieb", missing_beam: "Schwengel fehlt", broken: "defekt", blocked: "blockiert" };
   const NAMES = [
     [/^Emergency centre: (.*) \(info point\)$/, "Kat-Leuchtturm: $1 (Infopunkt)"], [/^Emergency centre: /, "Kat-Leuchtturm: "],
-    [/^Emergency well \(BBK\)/, "Notbrunnen des Bundes (BBK)"],
     [/^Street pump (\S+) \(tested (\d+) Dec (\d+): works\)/, "Straßenbrunnen $1 (getestet am $2.12.$3: geht)"], [/^Street pump/, "Straßenbrunnen"],
     [/^Pump BROKEN: (\S+) \(tested (\d+) Dec (\d+)\)/, "Brunnen DEFEKT: $1 (getestet am $2.12.$3)"], [/^Pump BROKEN/, "Brunnen DEFEKT"],
     [/^Drinking fountain/, "Trinkbrunnen"], [/^Hospital with A&E/, "Krankenhaus mit Notaufnahme"], [/^Hospital/, "Krankenhaus"],
@@ -1269,8 +1270,8 @@ if (DE) {
   }
 }
 const STY = {
-  centre: [t("Emergency centres"), "#d7191c", 9, 1], bbk: [t("Federal emergency wells (BBK)"), "#1a9641", 6, 1],
-  pump: [t("Other street pumps"), "#2b83ba", 5, 1], broken: [t("Pumps reported broken"), "#888888", 4, 0],
+  centre: [t("Emergency centres"), "#d7191c", 9, 1],
+  pump: [t("Street pumps"), "#2b83ba", 5, 1], broken: [t("Pumps reported broken"), "#888888", 4, 0],
   hospital: [t("Hospitals"), "#8e0b2e", 8, 0], fire_station: [t("Fire stations"), "#f46d43", 6, 0],
   police: [t("Police"), "#4d4dff", 6, 0], pharmacy: [t("Pharmacies"), "#66bd63", 4, 0],
   fountain: [t("Drinking fountains (need mains pressure)"), "#00bcd4", 4, 0],
@@ -1287,7 +1288,7 @@ for (const [lat, lon, k, n, d] of PTS) {
     .bindPopup("<b>" + esc(n) + "</b>" + (d ? "<br>" + esc(d) : "")).addTo(groups[k]);
   if (k === "centre") centreMarkers.set(n.replace(/^[^:]*: /, ""), mk);
 }
-for (const k of ["centre", "bbk", "pump", "broken", "fountain", "hospital", "fire_station", "police", "pharmacy", "supermarket", "hardware", "ubahn"]) {
+for (const k of ["centre", "pump", "broken", "fountain", "hospital", "fire_station", "police", "pharmacy", "supermarket", "hardware", "ubahn"]) {
   const n = PTS.filter(p => p[2] === k).length;
   overlays['<span class="dot" style="background:' + STY[k][1] + '"></span>' + STY[k][0] + " (" + n + ")"] = groups[k];
   if (STY[k][3]) groups[k].addTo(map);
@@ -1328,14 +1329,14 @@ function nearest(lat, lon, title, live) {
   nearMe = false; closeDocs();
   nearLayer.clearLayers(); if (!live) map.closePopup();
   if (small()) lcEl.style.display = "none";
-  const rows = [["centre", "Emergency centre"], ["bbk", "Federal emergency well"], ["pump", "Other street pump"], ["hospital", "Hospital"], ["fire_station", "Fire station"], ["pharmacy", "Pharmacy"], ["supermarket", "Supermarket"], ["hardware", "Hardware store"], ["ubahn", "Underground station"]].map(([k, l]) => [k, t(l)]);
+  const rows = [["centre", "Emergency centre"], ["pump", "Street pump"], ["hospital", "Hospital"], ["fire_station", "Fire station"], ["pharmacy", "Pharmacy"], ["supermarket", "Supermarket"], ["hardware", "Hardware store"], ["ubahn", "Underground station"]].map(([k, l]) => [k, t(l)]);
   let html = "<div class='hd'><span>" + title + "</span><button class='x' aria-label='" + t("Close") + "'>×</button></div>";
   for (const [k, lab] of rows) {
     let best = null, bd = Infinity;
     for (const p of PTS) if (p[2] === k) { const d = hav(lat, lon, p[0], p[1]); if (d < bd) { bd = d; best = p; } }
     if (!best) continue;
-    const nm = best[3].replace(/^[^:]*: ?/, "");
-    let det = k === "ubahn" ? "" : (best[4] || "").split(/\. /)[0];
+    const nm = k === "pump" ? best[3].replace(/^(Street pump|Straßenbrunnen) ?/, "") : best[3].replace(/^[^:]*: ?/, "");
+    let det = k === "ubahn" ? "" : k === "pump" ? addrOf(best) : (best[4] || "").split(/\. /)[0];
     if (k === "centre") det = (best[4] || "").split(",")[0] + (/Not yet marked|noch nicht als bereit/.test(best[4] || "") ? t(" · not yet listed as ready") : "");
     html += "<div class='r'><span class='dot' style='background:" + STY[k][1] + ";margin-top:4px'></span><div class='n'>" + lab +
       "<small>" + esc([nm, det].filter(Boolean).join(" · ")) + "</small></div><div class='d'>" + fmt(bd) + " " + dir(lat, lon, best[0], best[1]) + "</div></div>";
@@ -1664,7 +1665,6 @@ function statusOf(p) {
   return DE ? "Als defekt gemeldet" : "Reported broken";
 }
 function nameOf(p) {
-  if (p[2] === "bbk") { const id = (p[3].match(/\(BBK\)\s*(\S+)/) || [])[1]; return t("Federal emergency well") + (id ? " " + id : ""); }
   if (p[2] === "pump") return p[3];
   return p[3].replace(/^[^:]*: ?/, "");
 }
@@ -1695,7 +1695,7 @@ function buildSheet() {
     return inn.length ? inn.slice(0, max).map(([d, p]) => ({ d, p, label }))
       : all.slice(0, 1).map(([d, p]) => ({ out: true, d, p, label }));
   };
-  const pumps = pick(["bbk", "pump"], Infinity), cents = pick(["centre"], 4);
+  const pumps = pick(["pump"], Infinity), cents = pick(["centre"], 4);
   const others = [["hospital", "Hospital with A&E", AE], ["fire_station", "Fire station"], ["police", "Police"], ["pharmacy", "Pharmacy"]]
     .map(([k, l, ok]) => pick([k], 1, t(l), ok)[0]).filter(Boolean);
 
@@ -1727,7 +1727,7 @@ function buildSheet() {
       "<div><h2>" + t("Help nearby") + "</h2><table>" + otherRows() + "</table></div>";
   };
   sheet.querySelector("h1").textContent = code ? t("Your area: around ") + code : t("Your area");
-  sheet.querySelector(".key").innerHTML = "<b>" + t("Key:") + "</b>" + [["bbk", "Federal emergency well"], ["pump", "Other street pump"], ["centre", "Emergency centre"],
+  sheet.querySelector(".key").innerHTML = "<b>" + t("Key:") + "</b>" + [["pump", "Street pump"], ["centre", "Emergency centre"],
     ["hospital", "Hospital"], ["fire_station", "Fire station"], ["police", "Police"], ["pharmacy", "Pharmacy"]]
     .map(([k, l]) => "<span><i style='background:" + STY[k][1] + "'></i>" + t(l) + "</span>").join("");
   const nums = NUMS[LANG].filter(r => !r[2]), radio = NUMS[LANG].find(r => r[2]), half = Math.ceil(nums.length / 2);

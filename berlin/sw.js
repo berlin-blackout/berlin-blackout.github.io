@@ -21,10 +21,10 @@
 //   for the map's "Ready offline" line; {type: "skip-waiting"} activates at once.
 
 // ---- release (written by build.py) ----
-const RELEASE = "a88d750ec634";
-const BYTES = 9367463;
+const RELEASE = "5ecc09d70693";
+const BYTES = 9367142;
 const FILES = {
-  "berlin_emergency_map.html": "80eb7f888415133609aea4777bc34e04022019117e8ab28c1138cb0b7ed47b10",
+  "berlin_emergency_map.html": "09085665a7088f4f8ffa474d1a33a56fbf29a12580a275d995eb65ffda19c22c",
   "manifest.webmanifest": "3ad4c70da964f7f07e0cc526f491d2c10b30a4e6110d35c18a9e8a5e73899c8d",
   "manifest-de.webmanifest": "645461b5f5798ff12fa5d0bbfaa10db1458fb090196c80a63040e6ce9800c8ba",
   "icon-192.png": "e37ee7555af3ee809a421cd1309292b382df63565e43d59d72a99120734bc69f",
