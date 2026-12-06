@@ -13,9 +13,9 @@ checked: 2026-12-06
 :::
 
 ::: choice
-[Put the map on your phone](src:map){.big}
+[Download Berlin emergency map](src:map){.big}
 
-Water pumps, emergency help points and where you are. Open it and add it to your home screen when it asks: then it works without internet.
+Water pumps, emergency help points and where you are, {{size:berlin/berlin_emergency_map.html}}. Open it and add it to your home screen when it asks: then it works without internet.
 :::
 
 ::: choice
