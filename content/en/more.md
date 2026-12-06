@@ -10,7 +10,7 @@ checked: 2026-12-06
 
 When mobile networks and internet fail, these still work between people nearby. Set them up and test them now, with the people you'd want to reach.
 
-- **MeshCore** sends short text messages over radio, not voice: it is not a walkie-talkie. You need a small radio (about €35-50, for example a Seeed Wio Tracker L1 Pro) paired with the free MeshCore app on your phone. One radio reaches about 0.5-2 km in the city, further from a high window. Berlin has several hundred fixed repeaters, which carry messages across the city, but in a long blackout those without batteries switch off, so expect contact within your area.
+- **MeshCore** sends short text messages over radio, not voice: it is not a walkie-talkie. You need a small radio, for example a Seeed Wio Tracker L1 Pro, paired with the free MeshCore app on your phone. It costs about €45 on [AliExpress](https://www.aliexpress.com/w/wholesale-wio-tracker-l1-pro.html) (about two weeks to arrive) or about €60 on [Amazon](https://www.amazon.de/s?k=Wio+Tracker+L1+Pro) (a couple of days). One radio reaches about 0.5-2 km in the city, further from a high window. Berlin has several hundred fixed repeaters, which carry messages across the city, but in a long blackout those without batteries switch off, so expect contact within your area.
   - Berlin settings: preset "EU/UK (Narrow)" (869.618 MHz, 62.5 kHz, SF8, CR8). Set the region to `de-bebb`, or some repeaters ignore your messages.
   - Test: send `test` in the `#test` channel; Berlin bots reply with the route your message took.
   - For your own group, use direct messages or a private channel; hashtag channels are public.
