@@ -18,7 +18,6 @@ Wenn Mobilfunk und Internet ausfallen, funktionieren diese Wege zwischen Mensche
   - Das Netz live ansehen: [Berliner Abdeckungskarte](https://ber.meshmapper.net/), [Berliner Nachrichten](https://analyzer.letsmesh.net/packets?region=BER). Fragen kannst du im [Berliner Mesh-Forum](https://forum.chaosmesh.net/) stellen; Treffen gibt es in der c-base.
 - **Bitchat** (kostenlose App, iPhone und Android) schickt Nachrichten per Bluetooth von Handy zu Handy. Jedes Handy mit der App gibt Nachrichten weiter. So reicht es über ein Haus oder ein paar Straßen, weiter, wo viele die App haben. Installier sie, bevor du sie brauchst.
 - **Briar** (kostenlos, nur Android) macht dasselbe über Bluetooth und WLAN, mit guter Sicherheit.
-- **PMR446-Funkgeräte** (etwa 30-50 € pro Paar, ohne Anmeldung) übertragen Sprache, über ein paar hundert Meter bis ein paar Kilometer. Die einfachste Lösung, um beim Einkaufen oder Wasserholen in Kontakt zu bleiben.
 
 ## Wikipedia offline {#wikipedia}
 

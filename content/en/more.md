@@ -18,7 +18,6 @@ When mobile networks and internet fail, these still work between people nearby. 
   - See the network live: [Berlin coverage map](https://ber.meshmapper.net/), [Berlin messages](https://analyzer.letsmesh.net/packets?region=BER). Ask questions on the [Berlin mesh forum](https://forum.chaosmesh.net/); meetups are at c-base.
 - **Bitchat** (free app, iPhone and Android) sends messages over Bluetooth from phone to phone. Every phone running it passes messages on, so it reaches a building or a few streets, further where many people use it. Install it before you need it.
 - **Briar** (free, Android only) does the same over Bluetooth and Wi-Fi, with good security.
-- **PMR446 walkie-talkies** (about €30-50 a pair, no licence needed) do voice, over a few hundred metres to a couple of kilometres. The simplest choice for staying in touch on a supply run.
 
 ## Offline Wikipedia {#wikipedia}
 
