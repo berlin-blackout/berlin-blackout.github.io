@@ -22,7 +22,7 @@ Water pumps, emergency help points and where you are. Open it and add it to your
 ::: choice
 [Save everything on your phone]({{zip_url}}){.big}
 
-One download (about {{zip_size}}) with everything here: the map of Berlin, the emergency sheet, the shopping list, what January 2026 was like, the radio stations, and short official guides on water, food, carbon monoxide, emergency toilets, insulin and stress. Works without internet: open the downloaded file, then "Start here".
+Everything here plus short official guides, in one {{zip_size}} download. Open it, then "Start here".
 :::
 <!-- /online -->
 <!-- offline -->
