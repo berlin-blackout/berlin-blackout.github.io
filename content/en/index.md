@@ -9,7 +9,7 @@ checked: 2026-12-06
 ::: choice
 [Print the emergency sheet](src:print){.big}
 
-What to do in a blackout, how to make water safe, and the emergency numbers and radio stations. {{pages:downloads/blackout-print-sheet.pdf}} pages.
+{{pages:downloads/blackout-print-sheet.pdf}} pages of basic information: the first things to do in a blackout, how to make water safe, emergency numbers, radio station frequencies and more.
 :::
 
 ::: choice
@@ -72,8 +72,9 @@ More water, food and power. Everything in level 1, plus:
 - A second 20,000 mAh power bank (about 6-8 phone charges with both): €30
 - 10 more litres of water, 20 litres in all: €5
 - 4 more days of food, 7 days in all: €20
+- Water purification tablets: €10
 
-**About €145.** Each extra person: about €45 more.
+**About €155.** Each extra person: about €45 more.
 :::
 
 ::: level
@@ -88,7 +89,6 @@ Two weeks of water and food, plus a way to cook, stay safe and recharge. Everyth
 - Battery carbon monoxide (CO) alarm: €15
 - Small foldable solar panel (about 20-30 W, USB) to recharge the power banks. In winter it only gives much on sunny days: €40
 - Power station of about 300 Wh (a week of phones, lights and radio; the solar panel can refill it slowly): €130-200
-- Water purification tablets: €10
 - Fire extinguisher, 2 kg powder: €15 (a foam one, €40-70, makes far less mess indoors)
 
 **About €445-515.** Each extra person: about €95 more.
