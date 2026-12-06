@@ -737,7 +737,7 @@ html,body{height:100%;margin:0;font-family:-apple-system,Segoe UI,Helvetica,Aria
 #sheet h2+table{margin-bottom:1mm}
 #sheet table{border-collapse:collapse;width:100%}
 #sheet td{padding:.7mm 1.2mm .7mm 0;vertical-align:top;border-top:1px solid #ddd}
-#sheet td.k{width:20px;padding-top:1mm}
+#sheet td.k{width:26px;padding:1mm 1.5mm .7mm 3px}
 #sheet td.d{white-space:nowrap;text-align:right;padding-right:0}
 #sheet td small{display:block;color:#333;font-size:8pt}
 #sheet .warn{color:#b3261e;font-weight:600}
@@ -830,7 +830,7 @@ const T = {
   "Not a Berlin postcode: ": "Keine Berliner Postleitzahl: ",
   "Printed ": "Gedruckt am ",
   "Berlin Blackout emergency sheet": "Berlin Blackout, Notfallblatt",
-  "About 30% of street pumps don't work. The water is not drinking water: boil it before drinking. Status from OpenStreetMap volunteers: test the pumps near you before you need them.": "Rund 30 % der Straßenbrunnen funktionieren nicht. Das Wasser ist kein Trinkwasser: vor dem Trinken abkochen. Status laut Freiwilligen bei OpenStreetMap: Teste die Brunnen in deiner Nähe, bevor du sie brauchst.",
+  "About 30% of street pumps don't work. The water is unfiltered ground water: treat it by boiling or adding water purification tablets. Status as last recorded on OpenStreetMap.": "Rund 30 % der Straßenbrunnen funktionieren nicht. Das Wasser ist ungefiltertes Grundwasser: Koch es ab oder nimm Tabletten zur Wasserentkeimung. Status wie zuletzt bei OpenStreetMap eingetragen.",
   "Emergency centres (Kat-Leuchttürme)": "Kat-Leuchttürme (Katastrophenschutz-Leuchttürme)",
   "In a long blackout some open; the radio says which. They pass on emergency calls when phones are down.": "Bei einem langen Stromausfall öffnen vielleicht einige; welche, sagt das Radio. Sie geben Notrufe weiter, wenn die Telefone nicht gehen.",
   "not yet listed as ready": "noch nicht als einsatzbereit gemeldet",
@@ -1700,7 +1700,7 @@ function buildSheet() {
   const fill = np => {
     sheet.querySelector(".cols").innerHTML =
       "<div><h2>" + t("Water: street pumps on this map") + "</h2><table>" + pumps.slice(0, np).map(pumpRow).join("") + "</table><p class='note'>" +
-        t("About 30% of street pumps don't work. The water is not drinking water: boil it before drinking. Status from OpenStreetMap volunteers: test the pumps near you before you need them.") + "</p></div>" +
+        t("About 30% of street pumps don't work. The water is unfiltered ground water: treat it by boiling or adding water purification tablets. Status as last recorded on OpenStreetMap.") + "</p></div>" +
       "<div><h2>" + t("Emergency centres (Kat-Leuchttürme)") + "</h2><table>" + centRows() + "</table><p class='note'>" +
         t("In a long blackout some open; the radio says which. They pass on emergency calls when phones are down.") + "</p>" +
         "<h2>" + t("Help nearby") + "</h2><table>" + otherRows() + "</table></div>";
