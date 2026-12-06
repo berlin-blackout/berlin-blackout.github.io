@@ -28,7 +28,7 @@ LANGS = {"en": ""}          # language -> output folder ("" = site root). German
 PAGES = ["index", "more"]
 # Print sheets also published as web pages: page name -> file in content/<lang>/print/
 PRINT_PAGES = {"january-2026": "case-study-jan-2026.md"}
-NAV = [("index.html", "Home"), ("berlin/berlin_emergency_map.html", "Map")]
+NAV = []   # the site name in the header links home
 SITE_URL = "https://blackout-berlin.github.io/"
 REPO_URL = "https://github.com/blackout-berlin/blackout-berlin.github.io"
 PACK_TAG = "offline-pack"
