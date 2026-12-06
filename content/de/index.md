@@ -4,7 +4,7 @@ short: Start
 checked: 2026-12-06
 ---
 
-<p class="lead">So bist du vorbereitet, wenn der Strom für Stunden oder Tage ausfällt.</p>
+<p class="lead">So bereitest du dich auf den nächsten Stromausfall vor, der mehrere Tage dauert.</p>
 
 ::: choice
 [Notfallblatt ausdrucken](src:print-de){.big}

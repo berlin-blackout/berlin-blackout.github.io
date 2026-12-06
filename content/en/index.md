@@ -4,7 +4,7 @@ short: Home
 checked: 2026-12-06
 ---
 
-<p class="lead">Get ready for a power cut that lasts hours or days.</p>
+<p class="lead">How to get ready for another power cut that lasts multiple days.</p>
 
 ::: choice
 [Print the emergency sheet](src:print){.big}
