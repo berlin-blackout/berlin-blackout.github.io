@@ -53,24 +53,26 @@ Start with level 1. It covers a short blackout like Berlin's in January 2026. Pr
 ::: level
 ### Level 1: three days
 
+The basics for a short blackout.
+
 - Battery or wind-up FM radio: €20
 - Torch or head torch that recharges by USB-C: €10
 - Power bank, 20,000 mAh (about 4 phone charges), charged: €30
 - Drinking water, 10 litres: €5
 - Food you can eat cold for 3 days (tins, oats, nuts, peanut butter, crackers, dried fruit): €15
+- Wet wipes, hand sanitiser, heavy-duty bin bags (about 60 litres), women's sanitary products: €10
 
-**About €80.** Each extra person: about €20 more for food and water.
+**About €90.** Each extra person: about €20 more for food and water.
 :::
 
 ::: level
 ### Level 2: one week
 
-Level 1, plus:
+More water, food and power. Everything in level 1, plus:
 
 - A second power bank, or a 40,000 mAh one instead (about 8 phone charges): €25 more
 - 10 more litres of water, 20 litres in all: €5
 - 4 more days of food, 7 days in all: €20
-- Wet wipes, hand sanitiser, strong bin bags (about 60 litres), tampons or pads if used: €10
 
 **About €140.** Each extra person: about €45 more.
 :::
@@ -78,7 +80,7 @@ Level 1, plus:
 ::: level
 ### Level 3: two weeks
 
-Level 2, plus:
+Two weeks of water and food, plus a way to cook, stay safe and recharge. Everything in level 2, plus:
 
 - 20 more litres of water, 40 litres in all: €10
 - 7 more days of food, 14 days in all: €35
