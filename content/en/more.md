@@ -10,19 +10,19 @@ checked: 2026-12-06
 
 When mobile networks and internet fail, these still work between people nearby. Set them up and test them now, with the people you'd want to reach.
 
-- **MeshCore** sends short text messages over radio, not voice: it is not a walkie-talkie. You need a small radio, for example a Seeed Wio Tracker L1 Pro, paired with the free MeshCore app on your phone. It costs about €45 on [AliExpress](https://www.aliexpress.com/w/wholesale-wio-tracker-l1-pro.html) (about two weeks to arrive) or about €60 on [Amazon](https://www.amazon.de/s?k=Wio+Tracker+L1+Pro) (a couple of days). One radio reaches about 0.5-2 km in the city, further from a high window. Berlin has several hundred fixed repeaters, which carry messages across the city, but in a long blackout those without batteries switch off, so expect contact within your area.
+- **MeshCore** sends short text messages over radio, not voice: it is not a walkie-talkie. You need a small radio, for example a Seeed Wio Tracker L1 Pro, paired with the free MeshCore app on your phone. It costs about €45 on AliExpress (about two weeks to arrive) or about €60 on Amazon (a couple of days). One radio reaches about 0.5-2 km in the city, further from a high window. Berlin has several hundred fixed repeaters, which carry messages across the city, but in a long blackout those without batteries switch off, so expect contact within your area.
   - Berlin settings: preset "EU/UK (Narrow)" (869.618 MHz, 62.5 kHz, SF8, CR8). Set the region to `de-bebb`, or some repeaters ignore your messages.
   - Test: send `test` in the `#test` channel; Berlin bots reply with the route your message took.
   - For your own group, use direct messages or a private channel; hashtag channels are public.
   - Save the app and firmware offline and turn off auto-update, so an update can't break it when you need it.
-  - See the network live: [Berlin coverage map](https://ber.meshmapper.net/), [Berlin messages](https://analyzer.letsmesh.net/packets?region=BER). Ask questions on the [Berlin mesh forum](https://forum.chaosmesh.net/); meetups are at c-base.
+  - To see the network live, search for "MeshMapper Berlin" (coverage) or "LetsMesh analyzer" (messages). Questions go to the Berlin mesh forum, chaosmesh; meetups are at c-base.
 - **Bitchat** (free app, iPhone and Android) sends messages over Bluetooth from phone to phone. Every phone running it passes messages on, so it reaches a building or a few streets, further where many people use it. Install it before you need it.
 - **Briar** (free, Android only) does the same over Bluetooth and Wi-Fi, with good security.
 - **PMR446 walkie-talkies** (about €30-50 a pair, no licence needed) do voice, over a few hundred metres to a couple of kilometres. The simplest choice for staying in touch on a supply run.
 
 ## Offline Wikipedia {#wikipedia}
 
-Install the free [Kiwix app](src:kiwix-apps). In the app, or at [library.kiwix.org](src:kiwix-library), download "Wikipedia medicine" (about 1 GB, text only) or the most-read Wikipedia articles (about 2.6 GB). They work without internet.
+Install the free Kiwix app. In the app, download "Wikipedia medicine" (about 1 GB, text only) or the most-read Wikipedia articles (about 2.6 GB). They work without internet.
 
 ## Map data {#data}
 
