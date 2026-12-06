@@ -12,7 +12,6 @@ checked: 2026-12-06
 What to do in a blackout, how to make water safe, and the emergency numbers and radio stations. {{pages:downloads/blackout-print-sheet.pdf}} pages.
 :::
 
-<!-- online -->
 ::: choice
 [Put the map on your phone](src:map){.big}
 
@@ -22,28 +21,8 @@ Water pumps, emergency help points and where you are. Open it and add it to your
 ::: choice
 [Save everything on your phone]({{zip_url}}){.big}
 
-Everything here plus short official guides, in one {{zip_size}} download. Open it, then "Start here".
+The emergency sheet, the map and short official guides, in one {{zip_size}} download.
 :::
-<!-- /online -->
-<!-- offline -->
-::: choice
-[Open the map](src:map){.big}
-
-Emergency centres, water pumps, hospitals, fire and police stations near you. Works without internet.
-:::
-
-### Also in this download
-
-- [Berlin radio frequencies](src:radio): every FM station, plus shortwave and medium wave for news from outside Berlin. 2 pages.
-- [Food during a power cut](src:food-charts): which fridge and freezer foods to keep or throw out.
-- [Making water safe](src:cdc-water): boiling and disinfecting water. 1 page.
-- [Carbon monoxide poisoning](src:cdc-co): the signs, and how to prevent it. 1 page.
-- [Emergency toilet from two buckets](src:twin-bucket). 1 page.
-- [Insulin in an emergency](src:fda-insulin): how long it keeps without a fridge.
-- [Power cut checklist](src:fema-outage): before, during and after. 1 page.
-- [Are You Ready?](src:fema-ready): a longer general guide (US).
-- [Doing What Matters in Times of Stress](src:who-dwm): an illustrated guide to coping with stress.
-<!-- /offline -->
 
 ::: choice
 [Shopping list](#shopping){.big}

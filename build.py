@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """Builds the Blackout Berlin site from the Markdown in content/.
 
-  python3 build.py              -> index.html, more.html and start-offline.html (needs pandoc)
+  python3 build.py              -> index.html and more.html (needs pandoc)
   python3 build.py pdfs         -> the print sheets in downloads/ from content/<lang>/print/ (needs pandoc and WeasyPrint)
   python3 build.py check        -> every local link and download in the built pages exists
   python3 build.py pack OUT     -> OUT/blackout-berlin-offline.zip and its checksum list, from content/pack.txt (Python only)
 
 Links to sources are written as [text](src:KEY) or [text](src:KEY#page=N) and resolved from content/sources.tsv.
-Local targets are relative paths. The front page is also built as start-offline.html, the start page inside the zip:
-the parts between <!-- online --> and <!-- /online --> appear only online, <!-- offline --> parts only in the zip.
+Local targets are relative paths. The zip (content/pack.txt) holds the PDFs and the map under plain numbered names, no web page.
 Pages are built on a laptop and committed; GitHub Pages serves them as they are.
 """
 import csv
@@ -27,7 +26,6 @@ ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 LANGS = {"en": ""}          # language -> output folder ("" = site root). German later: "de": "de/"
 PAGES = ["index", "more"]
-OFFLINE_START = ("index", "start-offline")   # page built a second time for the zip, and its output name
 NAV = [("index.html", "Home"), ("berlin/berlin_emergency_map.html", "Map")]
 SITE_URL = "https://blackout-berlin.github.io/"
 REPO_URL = "https://github.com/blackout-berlin/blackout-berlin.github.io"
@@ -158,7 +156,7 @@ def build():
     stats = {"zip_url": ZIP_URL, "zip_size": human_size(zip_bytes([f for f in files if (ROOT / f[0]).is_file()]))}
     for lang, outdir in LANGS.items():
         prefix = "../" * outdir.count("/")
-        jobs = [(name, name, False) for name in PAGES] + [(OFFLINE_START[0], OFFLINE_START[1], True)]
+        jobs = [(name, name, False) for name in PAGES]
         for name, outname, offline in jobs:
             meta, md = front_matter((CONTENT / lang / f"{name}.md").read_text(encoding="utf-8"))
             body = pandoc(fill(variant(md, offline), src, stats))
@@ -223,11 +221,6 @@ def check():
             bad.append(f"{f} is packed but has no entry in RIGHTS.md")
     dests = [d for _, d in pack_files()]
     zipped = set(dests)
-    start = (ROOT / f"{OFFLINE_START[1]}.html").read_text(encoding="utf-8")
-    for href in re.findall(r'(?:href|src)="([^"]+)"', start):
-        href = urllib.parse.unquote(html.unescape(href).split("#")[0])
-        if href and is_local(href) and href not in zipped:
-            bad.append(f"start page inside the zip links to {href}, which is not in the zip")
     for b in bad:
         print("BROKEN", b, file=sys.stderr)
     if bad:
