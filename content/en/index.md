@@ -19,7 +19,7 @@ Water pumps, emergency help points and where you are. Open it and add it to your
 :::
 
 ::: choice
-[Save everything on your phone]({{zip_url}}){.big}
+[Useful things to download now]({{zip_url}}){.big}
 
 The emergency sheet, the map and short official guides, in one {{zip_size}} download.
 :::
