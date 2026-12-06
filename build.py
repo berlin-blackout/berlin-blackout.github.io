@@ -35,8 +35,6 @@ PACK_TAG = "offline-pack"
 ZIP_NAME = "blackout-berlin-offline.zip"
 MANIFEST_NAME = "blackout-berlin-offline-MANIFEST.txt"
 ZIP_URL = f"{REPO_URL}/releases/download/{PACK_TAG}/{ZIP_NAME}"
-WARNING = ("Claude Opus 5.5, an AI model, wrote this entire guide. I am not responsible for your safety. "
-           "Treat it as an unreviewed guide that may be incorrect. Still, it is better than nothing.")
 
 
 def sources():
@@ -145,7 +143,6 @@ def page_html(meta, body, name, lang, prefix, offline=False):
 <header class="site"><a class="name" href="{prefix}{home}">Blackout Berlin</a><nav>{nav}</nav></header>
 <main>
 <h1>{html.escape(meta["title"])}</h1>
-<p class="warn">{WARNING}</p>
 {body}
 </main>
 <footer class="site">
