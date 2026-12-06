@@ -34,7 +34,3 @@ Install the free [Kiwix app](src:kiwix-apps). In the app, or at [library.kiwix.o
 
 - [Where every file comes from, and its licence](src:rights)
 - [Leaflet licence](src:leaflet) (the map is drawn with Leaflet)
-
-## How this site is built {#build}
-
-The text is Markdown in `content/en/`, turned into these pages and the PDFs by `build.py`; the download for phones is built from `content/pack.txt` on every change. Details in the [README on GitHub](https://github.com/blackout-berlin/blackout-berlin.github.io#readme).
