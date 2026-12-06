@@ -8,8 +8,11 @@
 //   copy, say) is fetched once more past all caches; if that fails too, the
 //   install fails and the browser tries again on a later visit, resuming where
 //   it stopped. The release in use is not touched, so files are never mixed.
-// - A new release waits until the app is next opened with no window on the old
-//   one, or until the page asks for it (the "Update ready" button).
+// - A new release takes over as soon as it is saved in full (skipWaiting, then
+//   clients.claim): an open window of the old release keeps its page, and the
+//   next load or link to the map gets the new one. (Waiting for every old
+//   window to close meant a reload never updated, so a link that needs the new
+//   page, such as the front page's ?print=1, kept opening the old one.)
 // - Activate: check this release's cache is complete (repairing it from the
 //   network if not). Only then delete this app's other caches (names starting
 //   with "berlin-map-"), keeping any live newer release. If it cannot be
@@ -21,10 +24,10 @@
 //   for the map's "Ready offline" line; {type: "skip-waiting"} activates at once.
 
 // ---- release (written by build.py) ----
-const RELEASE = "cc11299f7f5d";
-const BYTES = 9259852;
+const RELEASE = "38d10ff64ddd";
+const BYTES = 9272473;
 const FILES = {
-  "berlin_emergency_map.html": "7ba2d09a33f6cf67cb129087fc860f535ed160fed4db7fe1be5553b8ef82c154",
+  "berlin_emergency_map.html": "ee3f3234b1cdad59b4ed22d7f124aabaef96ec97afe07b123e3e7a4a76f4ff90",
   "manifest.webmanifest": "3ad4c70da964f7f07e0cc526f491d2c10b30a4e6110d35c18a9e8a5e73899c8d",
   "manifest-de.webmanifest": "645461b5f5798ff12fa5d0bbfaa10db1458fb090196c80a63040e6ce9800c8ba",
   "icon-192.png": "e37ee7555af3ee809a421cd1309292b382df63565e43d59d72a99120734bc69f",
@@ -147,6 +150,7 @@ self.addEventListener("install", e => e.waitUntil((async () => {
   const reg = self.registration;
   try { await prune([reg.active, reg.waiting]); } catch (err) {}   // abandoned releases, before they eat the quota
   await fill();
+  await self.skipWaiting();
 })().catch(async err => {
   const quota = !!err && err.name === "QuotaExceededError";
   for (const c of await self.clients.matchAll({ type: "window", includeUncontrolled: true }))
