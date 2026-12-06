@@ -13,15 +13,15 @@ checked: 2026-12-06
 :::
 
 ::: choice
-[Aufs Handy holen](src:map-de){.big}
+[Offline-Karte und das Wichtigste](src:map-de){.big}
 
 Die Karte mit Straßenbrunnen und Katastrophenschutz-Leuchttürmen, wo du gerade bist, und die Notfall-Dokumente ({{app_size}}). Öffne sie und leg sie auf den Startbildschirm, wenn sie danach fragt. Öffne dann das neue Symbol einmal mit Internet und warte, bis „Offline bereit“ dasteht: Ab dann funktioniert alles ohne Internet.
 :::
 
 ::: choice
-[Alles für den Laptop]({{zip_url}}){.big}
+[Weitere Dateien zum Herunterladen]({{zip_url}}){.big}
 
-Das Notfallblatt, die Karte und Ratgeber zu Erster Hilfe, Medikamenten, Wasser, Essen und mehr, alles in einem Download ({{zip_size}}). Die meisten Ratgeber sind auf Englisch.
+Für Laptop oder Handy: das Notfallblatt, die Karte und Ratgeber zu Erster Hilfe, Medikamenten, Wasser, Essen und mehr, alles in einem Download ({{zip_size}}). Die meisten Ratgeber sind auf Englisch.
 :::
 
 ::: choice

@@ -13,15 +13,15 @@ checked: 2026-12-06
 :::
 
 ::: choice
-[Put it on your phone](src:map){.big}
+[Offline map and most important information](src:map){.big}
 
 The map of water pumps and emergency help points, where you are, and the emergency documents ({{app_size}}). Open it and add it to your home screen when it asks. Then open the new icon once with internet and wait until it says "Ready offline": from then on it works without internet.
 :::
 
 ::: choice
-[Everything, for a laptop]({{zip_url}}){.big}
+[More files to download]({{zip_url}}){.big}
 
-The emergency sheet, the map, and guides on first aid, medicines, water, food and more, in one {{zip_size}} download.
+For laptops or phones: the emergency sheet, the map, and guides on first aid, medicines, water, food and more, in one {{zip_size}} download.
 :::
 
 ::: choice
