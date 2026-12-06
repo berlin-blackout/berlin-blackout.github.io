@@ -738,6 +738,7 @@ html:not(.print-mode) #start,html.print-mode #q,html.print-mode #loc,html.print-
 #frame .go{pointer-events:auto;position:absolute;left:50%;top:100%;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:26px;padding:10px 26px;background:#d7191c;color:#fff;font:700 17px/1.2 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.45)}
 #frame .go:disabled{background:#8a8a8a;cursor:not-allowed;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 #pr.open{background:#fff;color:#111}
+html.print-mode #frame .hint{top:auto;bottom:100%;left:0;right:0;margin:0 auto 12px;width:fit-content!important;max-width:100%;padding:10px 20px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.3);font:700 20px/1.25 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;text-align:center;justify-content:center}
 #frame .x{pointer-events:auto;border:0;background:#eee;border-radius:50%;width:30px;height:30px;font-size:18px;line-height:30px;cursor:pointer;padding:0;flex:0 0 auto}
 .pn-icon{background:none;border:0}
 .pn{display:inline-block;box-sizing:border-box;min-width:18px;height:18px;padding:0 3px;border-radius:9px;border:1.5px solid #fff;box-shadow:0 0 0 1px #000;color:#fff;font:bold 10.5px/15px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;text-align:center;text-shadow:0 0 2px #000,0 0 1px #000}
@@ -1608,13 +1609,17 @@ function layoutFrame() {
   const top = document.getElementById("top").getBoundingClientRect().bottom + 10;
   const blEl = document.getElementById("bl"), bl = blEl.offsetParent ? blEl.getBoundingClientRect().top : H;
   const bottom = Math.max(top + 120, Math.min(H - 10, bl - 6));
+  // the hint sits below the box (32 px leave room for the print button); on the
+  // print screen it is a big line above the box instead
+  const above = PRINT_MODE, gap = 12;
   let w = Math.min(W - 24, 900);
-  for (let pass = 0; pass < 2; pass++) {   // the hint below the frame wraps by the frame's width
+  for (let pass = 0; pass < 2; pass++) {   // the hint wraps by the frame's width
     hintEl.style.width = w + "px";
-    const avail = bottom - top - hintEl.offsetHeight - 32;
+    const avail = bottom - top - hintEl.offsetHeight - 32 - (above ? gap : 0);
     w = Math.min(W - 24, 900, avail * A);
   }
-  const h = w / A, hh = hintEl.offsetHeight + 32, y = top + Math.max(0, (bottom - top - h - hh) / 2);
+  const hint = hintEl.offsetHeight + (above ? gap : 0), h = w / A, hh = hint + 32;
+  const y = top + (above ? hint : 0) + Math.max(0, (bottom - top - h - hh) / 2);
   Object.assign(frameEl.style, { left: (W - w) / 2 + "px", top: y + "px", width: w + "px", height: h + "px" });
   hintEl.style.width = w + "px";
 }
