@@ -2,41 +2,41 @@
 title: "Wasser trinkbar machen"
 ---
 
-<p class="sub">Nimm zuerst gelagertes Wasser oder Wasser aus Flaschen. Wasser aus Straßenbrunnen, Regentonnen oder anderen unsicheren Quellen bereitest du auf, bevor du es trinkst, damit kochst, dir die Zähne putzt oder Lebensmittel wäschst. Folge immer den Anweisungen der Behörden: Sie sagen vielleicht, welche Brunnen du nutzen sollst und wie du das Wasser aufbereitest.</p>
+<p class="sub">Nimm zuerst deinen Wasservorrat oder Wasser aus Flaschen. Wasser aus Straßenbrunnen, Regentonnen oder unsicheren Quellen musst du aufbereiten, bevor du es trinkst, damit kochst, dir die Zähne putzt oder Lebensmittel wäschst. Halte dich an die behördlichen Anweisungen: Sie können festlegen, welche Brunnen du nutzen und wie du das Wasser behandeln sollst.</p>
 
-# Zuerst: Ist es klar?
+# Zuerst: Ist das Wasser klar?
 
-- **Trübes Wasser muss sich erst absetzen.** Lass es stehen, bis der Schmutz unten ist, und gieß das klare Wasser dann durch ein sauberes Tuch, einen Kaffeefilter oder Küchenpapier ab. Schmutz schützt Keime vor dem Abkochen und besonders vor Tabletten.
-- **Zeichen für Chemikalien:** ein seltsamer Geruch, eine Färbung, ein öliger Film, oder Wasser aus einem Hochwasser oder aus der Nähe eines Industrieunfalls. **Nicht trinken, auch nicht aufbereitet.** Abkochen und Tabletten entfernen keine Chemikalien, keinen Kraftstoff und keine Schwermetalle.
+- **Lass trübes Wasser erst stehen.** Wenn der Schmutz abgesunken ist, gieß das klare Wasser durch ein sauberes Tuch, einen Kaffeefilter oder Küchenpapier ab. Schmutz schützt Keime beim Abkochen und besonders bei der Behandlung mit Tabletten.
+- **Hinweise auf Chemikalien:** seltsamer Geruch, Verfärbung, öliger Film. Ebenso Wasser aus Überschwemmungen oder nahe einem Industrieunfall. **Nicht trinken, auch nicht aufbereitet.** Abkochen und Tabletten entfernen weder Chemikalien noch Kraftstoff oder Schwermetalle.
 
 # Abkochen: geht überall
 
-1. Klares Wasser **sprudelnd kochen** lassen (große Blasen) und **1 Minute** weiterkochen.
-2. Mit Deckel abkühlen lassen. In einem sauberen Gefäß mit Deckel aufbewahren.
+1. Bring klares Wasser zum **sprudelnden Kochen** (große Blasen). Lass es **1 Minute** weiterkochen.
+2. Lass es mit Deckel abkühlen. Bewahre es in einem sauberen Gefäß mit Deckel auf.
 3. Abkochen tötet Bakterien, Viren und Parasiten. Es ist die beste Methode.
 
-**Wo kochen:** Ein Gasherd geht bei einem Stromausfall oft noch (mit einem Streichholz anzünden). Ein Campingkocher nur draußen, auf einem offenen Balkon oder im Freien, nie drinnen: Er erzeugt Kohlenmonoxid.
+**Wo abkochen:** Ein Gasherd funktioniert oft auch ohne Strom (mit Streichholz anzünden). Campingkocher nur draußen benutzen, auf einem offenen Balkon oder im Freien, nie drinnen. Sie setzen Kohlenmonoxid frei.
 
 # Tabletten: genau nach Packungsangabe
 
-Tabletten sind verschieden: im Wirkstoff, in der Wassermenge pro Tablette und in der Wartezeit. Lies die Packung jetzt, solange du Licht hast, und schreib die Dosis groß darauf, wenn die Schrift klein ist.
+Tabletten unterscheiden sich in Wirkstoff, Wassermenge pro Tablette und Wartezeit. Lies die Packung jetzt, solange du Licht hast. Ist die Schrift klein, schreib die Dosierung groß darauf.
 
-- **Schluck nie eine Tablette** und gib nie eine ganze Tablette in ein Glas, außer die Packung sagt das. Die meisten Tabletten sind für einen oder mehrere Liter gedacht.
-- Nur **klares Wasser** verwenden (siehe oben).
-- **Kaltes Wasser braucht länger.** Halte dich an die Angaben für kaltes Wasser. Stehen keine auf der Packung, koch das Wasser lieber ab.
-- Tabletten töten die meisten Bakterien und Viren. Chlortabletten, die häufigste Sorte, wirken **schlecht gegen Cryptosporidium**, einen Darmparasiten. Wenn die Behörden davor warnen, koch lieber ab.
+- **Schluck die Tabletten nie.** Gib nie eine ganze Tablette in ein Glas, wenn es nicht auf der Packung steht. Die meisten sind für einen oder mehrere Liter gedacht.
+- Verwende nur **klares Wasser** (siehe oben).
+- **Bei kaltem Wasser dauert es länger.** Halte dich an die Packungsangaben für kaltes Wasser. Fehlen sie, koch es lieber ab.
+- Tabletten töten die meisten Bakterien und Viren. Die üblichen Chlortabletten wirken **schlecht gegen Cryptosporidium**, einen Darmparasiten. Warnen die Behörden davor, koch das Wasser stattdessen ab.
 - Tabletten entfernen **keine Chemikalien**.
-- Nach dem Aufbereiten das Gefäß zuschrauben und kippen, damit aufbereitetes Wasser über das Gewinde am Deckel läuft.
-- Tabletten trocken, verschlossen und außer Reichweite von Kindern aufbewahren. Aufs Haltbarkeitsdatum achten.
+- Schraub das Gefäß danach zu. Kipp es so, dass behandeltes Wasser über das Deckelgewinde läuft.
+- Bewahre Tabletten trocken, verschlossen und für Kinder unzugänglich auf. Achte aufs Haltbarkeitsdatum.
 
 # Filter
 
-Die meisten tragbaren Mikrofilter entfernen Bakterien und Parasiten wie Giardia und Cryptosporidium, aber Viren nicht zuverlässig. Richte dich nach der geprüften Filterleistung und benutze den Filter so, wie der Hersteller es sagt. Desinfiziere das gefilterte Wasser danach mit einer Tablette oder durch Abkochen, wegen der Viren.
+Die meisten tragbaren Mikrofilter entfernen Bakterien und Parasiten wie Giardia und Cryptosporidium. Viren entfernen sie nicht zuverlässig. Beachte die geprüfte Filterleistung und die Anleitung des Herstellers. Gegen Viren musst du das gefilterte Wasser danach mit einer Tablette oder durch Abkochen desinfizieren.
 
 # Wasser lagern
 
 - Lagere Leitungswasser in sauberen, geschlossenen Behältern, kühl und dunkel. Tausch es alle sechs Monate aus.
-- Aufbereitetes Wasser bleibt in einem sauberen, geschlossenen Behälter ein paar Tage sicher. Ist es älter, bereite es noch einmal auf.
-- Unbehandeltes Brunnenwasser reicht zum Toilettespülen und Bodenwischen. Halte es getrennt vom Trinkwasser.
+- Aufbereitetes Wasser bleibt in einem sauberen, geschlossenen Behälter ein paar Tage trinkbar. Bereite es danach erneut auf.
+- Unbehandeltes Brunnenwasser kannst du zum Toilettenspülen und Bodenwischen nehmen. Halte es vom Trinkwasser getrennt.
 
-<p class="src">Quellen: US CDC, „Make water safe during an emergency" (2022), zu 1 Minute Abkochen, Desinfektion und Chemikalien; US CDC Yellow Book, „Water disinfection for travelers", zu Filtern; Berliner Wasserbetriebe: Straßenbrunnen liefern kein Trinkwasser. Zusammengestellt im Dezember 2026 mit einem KI-Modell (Claude), nicht von Fachleuten geprüft. Allgemeine Hinweise: Folge den Anweisungen der Behörden und der Packungsangabe deines Produkts. Mehr auf berlin-blackout.github.io/de/</p>
+<p class="src">Quellen: US CDC, „Make water safe during an emergency“ (2022), zu 1 Minute Abkochen, Desinfektion und Chemikalien; US CDC Yellow Book, „Water disinfection for travelers“, zu Filtern; Berliner Wasserbetriebe: Straßenbrunnen liefern kein Trinkwasser. Zusammengestellt im Dezember 2026 mit KI (Claude), nicht von Fachleuten geprüft. Allgemeine Hinweise: Beachte behördliche Anweisungen und die Packungsangaben deines Produkts. Mehr auf berlin-blackout.github.io/de/</p>

@@ -27,7 +27,7 @@ title: "Berlin blackout: the first 48 hours"
 
 Central heating, district heating, gas boilers (Gastherme) and electric heaters all need electricity, so most homes lose heating and hot water. A tiled or wood stove (Kachelofen, Kaminofen) keeps working: use it as normal, with dry wood and a CO alarm.
 
-- **Pick one room,** ideally small. Close its doors, hang blankets over windows and doors, put rugs on the floor.
+- **Live in one small room,** all of you together, day and night, instead of spreading out across the flat. Your body heat keeps it warmer. Close its doors, hang blankets over windows and doors, put rugs on the floor.
 - **Layers:** hats, thermal underwear, several thin layers. Sleep in a hat, under all the duvets, together if you can.
 - **Never** use a barbecue, charcoal, generator or camping stove indoors, on an enclosed balcony or in a garage, even with a window open. They give off carbon monoxide, which you can't see or smell. If anyone gets a headache, dizziness, nausea, weakness or confusion, or a CO alarm sounds: get everyone out into fresh air, **call 112**, and don't go back in. A battery CO alarm is a good buy.
 - **Air the room** for a few minutes a few times a day, with the window wide open.

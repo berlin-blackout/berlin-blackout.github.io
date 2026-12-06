@@ -5,61 +5,61 @@ title: "Stromausfall in Berlin: die ersten 48 Stunden"
 # In der ersten Stunde
 
 - **Nur bei dir?** Schau aus dem Fenster und in den Sicherungskasten. Ist auch die Straße dunkel, ist der Ausfall größer.
-- **Licht:** Taschen- und Stirnlampen, keine Kerzen. Kerzen verursachen Brände.
-- **Ausschalten:** Herd, Backofen, Bügeleisen, Heizlüfter und alles, was einen Brand auslösen kann, wenn der Strom zurückkommt. Lass eine Lampe an, damit du merkst, wann er wieder da ist.
-- **Jetzt Wasser abfüllen,** solange es noch läuft: saubere Flaschen und Töpfe zum Trinken, Badewanne und Eimer zum Spülen und Waschen, beides getrennt. Die Wasserwerke haben Notstrom für etwa 36 Stunden, aber niemand weiß, wie lange bei dir noch Wasser aus dem Hahn kommt. In Hochhäusern brauchen die oberen Stockwerke oft elektrische Pumpen, dort kann das Wasser sofort ausfallen; unten kommt meist weiter kaltes Wasser, solange die Leitung in der Straße Druck hat.
-- **Kühl- und Gefrierschrank:** zu lassen. Ein geschlossener Kühlschrank bleibt etwa 4 Stunden kalt, ein voller Gefrierschrank etwa 48, ein halb voller etwa 24.
-- **Handy:** Energiesparmodus an, Helligkeit runter, SMS statt Anrufe. Das Netz hält vielleicht Minuten, vielleicht Stunden.
+- **Licht:** Nimm Taschen- oder Stirnlampen. Kerzen können Brände auslösen.
+- **Ausschalten:** Herd, Backofen, Bügeleisen, Heizlüfter und alles, was einen Brand auslösen kann, wenn der Strom wiederkommt. Lass eine Lampe an, damit du es merkst.
+- **Jetzt Wasser abfüllen,** solange es läuft: Trinkwasser in saubere Flaschen und Töpfe, Wasser zum Spülen und Waschen in Badewanne und Eimer. Getrennt halten. Die Wasserwerke haben Notstrom für etwa 36 Stunden. Wie lange bei dir Wasser kommt, weiß niemand. In Hochhäusern kommt es oft nur mit elektrischen Pumpen nach oben. Dort kann es sofort ausfallen. Unten kommt meist weiter kaltes Wasser, solange Druck auf der Straßenleitung ist.
+- **Kühl- und Gefrierschrank:** Lass die Türen zu. Ein geschlossener Kühlschrank bleibt etwa 4 Stunden kalt, ein voller Gefrierschrank etwa 48, ein halb voller etwa 24.
+- **Handy:** Energiesparmodus an, Helligkeit runter, SMS statt Anrufe. Das Netz kann nach Minuten oder Stunden ausfallen.
 - **Ruf nicht 112 oder 110 an, um den Stromausfall zu melden.** Halte die Leitungen für Notfälle frei.
 - **Keinen Aufzug nehmen.** Er kann zwischen zwei Etagen stecken bleiben.
-- **Radio:** UKW-Radio mit Batterie oder Kurbel. Zuerst **93,1 (rbb24 Inforadio)** für Nachrichten und amtliche Durchsagen, sonst 88,8 (rbb 88.8) oder 95,8 (radioeins). In einer schweren Krise kann das Inforadio auf allen rbb-Sendern laufen.
+- **Radio:** UKW-Radio mit Batterie oder Kurbel. Zuerst **93,1 (rbb24 Inforadio)** für Nachrichten und amtliche Durchsagen, sonst 88,8 (rbb 88.8) oder 95,8 (radioeins). In einer schweren Krise kann Inforadio auf allen rbb-Sendern laufen.
 
 # Informationen und Hilfe
 
-- **Katastrophenschutz-Leuchttürme:** Bei einem langen, großflächigen Ausfall können die Bezirke einige öffnen, nicht automatisch, und manche gelisteten Orte sind noch nicht bereit. Welche offen sind, sagt das Radio. Es gibt dort Informationen, und sie können Notrufe weitergeben, wenn die Telefone nicht gehen. Verlass dich dort nicht auf Strom zum Laden, medizinische Hilfe, Essen, Wasser oder ein Bett. Alle Standorte sind auf der Offline-Karte.
-- **Ein echter Notfall ohne Handynetz** (Feuer, schwere Verletzung oder Erkrankung, Straftat): Geh zu einem geöffneten Leuchtturm, einer Feuerwache oder Polizeiwache, oder halte einen Streifenwagen oder ein Feuerwehrauto an.
-- **Sirenen:** Ein einminütiger auf- und abschwellender Heulton bedeutet **Gefahr** (nicht nur bei Stromausfall): Geh rein, schließ Fenster und Türen, Radio an, Anweisungen folgen. Ein einminütiger Dauerton bedeutet **Entwarnung**.
-- **Warnungen aufs Handy:** Cell Broadcast braucht ein funktionierendes Mobilfunknetz, die NINA-App braucht Internet. Bei einem langen Stromausfall verlass dich auf Radio, Sirenen und Lautsprecherdurchsagen.
-- **Nachrichten ohne Netz:** Die kostenlose App Bitchat schickt Textnachrichten per Bluetooth von Handy zu Handy, innerhalb eines Hauses oder ein paar Straßen weit. Installier sie, bevor du sie brauchst. Ein MeshCore-Funkgerät (etwa 35-50 €) schickt kurze Textnachrichten, keine Sprache, über etwa 0,5-2 km.
-- **Bargeld und Papier:** Kartenzahlung und Geldautomaten gehen vielleicht nicht: Bargeld bereithalten, Nummern und Medikamente auf Papier.
+- **Katastrophenschutz-Leuchttürme:** Bei einem langen, großflächigen Ausfall können die Bezirke einige öffnen. Das passiert nicht automatisch. Manche verzeichneten Orte sind noch nicht bereit. Welche offen sind, hörst du im Radio. Sie geben Infos und Notrufe weiter, wenn Telefone ausfallen. Rechne dort nicht mit Strom zum Laden, medizinischer Hilfe, Essen, Wasser oder einem Bett. Alle Standorte sind auf der Offline-Karte.
+- **Ein echter Notfall ohne Handynetz** (Feuer, schwere Verletzung oder Erkrankung, Straftat): Geh zu einem geöffneten Leuchtturm, einer Feuer- oder Polizeiwache. Oder halte einen Streifenwagen oder ein Feuerwehrauto an.
+- **Sirenen:** Ein einminütiger auf- und abschwellender Heulton bedeutet **Gefahr** (nicht nur bei Stromausfall): Geh rein, schließ Fenster und Türen, stell das Radio an und folge den Anweisungen. Ein einminütiger Dauerton bedeutet **Entwarnung**.
+- **Warnungen aufs Handy:** Cell Broadcast braucht Mobilfunk, die NINA-App Internet. Bei einem langen Stromausfall verlass dich auf Radio, Sirenen und Lautsprecherdurchsagen.
+- **Nachrichten ohne Netz:** Die kostenlose App Bitchat sendet Textnachrichten per Bluetooth von Handy zu Handy, im selben Haus oder ein paar Straßen weit. Installier sie vorher. Ein MeshCore-Funkgerät (etwa 35-50 €) sendet nur kurze Textnachrichten, keine Sprache, über etwa 0,5-2 km.
+- **Bargeld und Papier:** Kartenzahlung und Geldautomaten können ausfallen. Halte Bargeld bereit. Notiere Telefonnummern und Medikamente.
 
 # Warm bleiben
 
-Zentralheizung, Fernwärme, Gastherme und Elektroheizung brauchen Strom, meist fallen also Heizung und Warmwasser aus. Kachel- und Kaminöfen funktionieren weiter: wie gewohnt heizen, mit trockenem Holz und einem CO-Melder.
+Zentralheizung, Fernwärme, Gastherme und Elektroheizung brauchen Strom. Meist fallen also Heizung und Warmwasser aus. Kachel- und Kaminöfen funktionieren weiter: wie gewohnt mit trockenem Holz heizen, CO-Melder nutzen.
 
-- **Ein Raum,** am besten ein kleiner: Türen zu, Decken vor Fenster und Türen, Teppiche auf den Boden.
-- **Schichten:** Mütze, Thermowäsche, mehrere dünne Lagen. Schlaf mit Mütze unter allen Decken, am besten zusammen.
-- **Niemals** Grill, Holzkohle, Generator oder Campingkocher drinnen benutzen, auch nicht auf einem geschlossenen Balkon, in der Garage oder bei offenem Fenster: Sie erzeugen Kohlenmonoxid, das man weder sieht noch riecht. Bei Kopfschmerzen, Schwindel, Übelkeit, Schwäche oder Verwirrtheit oder wenn ein CO-Melder piept: alle raus an die frische Luft, **112 anrufen**, nicht wieder reingehen. Ein CO-Melder mit Batterie lohnt sich.
+- **Ein kleiner Raum für alle:** Bleib dort mit den anderen, Tag und Nacht. Eure Körperwärme hält ihn wärmer, als wenn ihr euch auf die Wohnung verteilt. Türen zu, Decken vor Fenster und Türen, Teppiche auf den Boden.
+- **Schichten:** Mütze, Thermowäsche, mehrere dünne Lagen. Schlaf mit Mütze unter allen Decken, möglichst zusammen.
+- **Niemals** Grill, Holzkohle, Generator oder Campingkocher drinnen benutzen. Auch nicht auf einem geschlossenen Balkon, in der Garage oder bei offenem Fenster. Sie setzen unsichtbares, geruchloses Kohlenmonoxid frei. Bei Kopfschmerzen, Schwindel, Übelkeit, Schwäche, Verwirrtheit oder piependem CO-Melder: alle raus an die frische Luft, **112 anrufen**, nicht wieder rein. Ein CO-Melder mit Batterie lohnt sich.
 - **Lüften:** ein paar Mal am Tag für ein paar Minuten, Fenster weit auf.
-- **Wenn es zu kalt wird,** besonders für Babys, Ältere oder Kranke: Kommt bei jemandem außerhalb des betroffenen Gebiets unter, oder geht in einen Wärmeraum, den das Radio durchsagt. Ein Leuchtturm ist nicht unbedingt beheizt.
-- **Wenn du gehst,** nimm Medikamente, warme Kleidung, Handy und Powerbank, Ausweis, Schlüssel und Bargeld mit.
-- **Wenn der Strom zurück ist** und die Heizung nicht, sag der Hausverwaltung oder dem Vermieter Bescheid.
+- **Wenn es zu kalt wird,** besonders für Babys, ältere oder kranke Menschen: Geh zu jemandem außerhalb des betroffenen Gebiets oder in einen im Radio genannten Wärmeraum. Ein Leuchtturm ist nicht unbedingt beheizt.
+- **Wenn du gehst,** nimm Medikamente, warme Kleidung, Handy, Powerbank, Ausweis, Schlüssel und Bargeld mit.
+- **Wenn der Strom wieder da ist** und die Heizung ausbleibt, sag der Hausverwaltung oder dem Vermieter Bescheid.
 
 # Wasser und Toilette
 
 - **Trinken:** mindestens 2 Liter pro Person und Tag, dazu Wasser zum Waschen und für Haustiere.
-- **Straßenbrunnen (Notbrunnen):** Berlin hat etwa 2.000 (auf der Offline-Karte), aber rund 30 % funktionieren nicht, und bei einem Test von fünf gaben nur drei Wasser. **Probier die Brunnen in deiner Nähe jetzt aus.** Ein funktionierender Brunnen kann **etwa eine Minute gleichmäßiges Pumpen** brauchen, bis Wasser kommt. Es ist kein Trinkwasser: Nimm zuerst dein gelagertes Wasser und folge den Behörden, welche Brunnen du nutzen sollst und wie du das Wasser aufbereitest. Klares Wasser eine Minute sprudelnd kochen tötet Keime, Entkeimungstabletten wirken genau nach Packungsangabe, aber **beides entfernt keine Chemikalien**.
-- **Toilette:** Solange das Abwasser normal abläuft, spül sparsam mit einem Eimer Brauchwasser, wenn der Spülkasten nicht mehr voll läuft. Staut sich Abwasser zurück, laufen Toiletten und Abflüsse im Keller und Erdgeschoss zuerst über. Staut es sich, gehen die Abflüsse nicht mehr oder heißt es, nicht spülen: **Toilette nicht mehr benutzen.** Nimm zwei Eimer, einen für Urin, einen mit Beutel für Festes, und deck jedes Mal mit Sägespänen oder Katzenstreu ab. Beutel zubinden, weg von Wohnräumen lagern, bis sie abgeholt werden. Nie Streu, Feuchttücher oder Beutel ins Klo werfen.
-- **Hygiene:** Hände waschen vor dem Essen und nach der Toilette; Handdesinfektion und Feuchttücher bereithalten.
+- **Straßenbrunnen (Notbrunnen):** Berlin hat etwa 2.000 (auf der Offline-Karte). Rund 30 % funktionieren nicht. Bei einem Test lieferten von fünf nur drei Wasser. **Probier die Brunnen in deiner Nähe jetzt aus.** Es kann **etwa eine Minute gleichmäßiges Pumpen** dauern, bis Wasser kommt. Es ist kein Trinkwasser. Nimm zuerst deinen Wasservorrat. Beachte Behördenhinweise zur Auswahl der Brunnen und zur Wasseraufbereitung. Klares Wasser eine Minute sprudelnd abzukochen tötet Keime. Entkeimungstabletten wirken nur bei genauer Anwendung nach Packungsangabe. Doch **beides entfernt keine Chemikalien**.
+- **Toilette:** Fließt Abwasser normal ab, spül sparsam mit einem Eimer, wenn der Spülkasten leer bleibt. Dafür brauchst du kein Trinkwasser. Bei Rückstau laufen Toiletten und Abflüsse im Keller und Erdgeschoss zuerst über. Staut sich Abwasser, läuft es nicht ab oder sollst du nicht spülen: **Toilette nicht mehr benutzen.** Nimm zwei Eimer: einen für Urin, einen mit Beutel für Stuhl. Streu nach jeder Benutzung Sägespäne oder Katzenstreu darüber. Lagere die zugebundenen Beutel abseits der Wohnräume bis zur Abholung. Nie Streu, Feuchttücher oder Beutel ins Klo werfen.
+- **Hygiene:** Wasch dir vor dem Essen und nach der Toilette die Hände. Halte Desinfektionsmittel für die Hände und Feuchttücher bereit.
 
 # Essen
 
-- **Verderbliches:** Iss das Essen aus dem Kühlschrank in den ersten 4 Stunden. Danach wirf Fleisch, Fisch, Milchprodukte, Eier und Reste weg, außer du weißt, dass sie bei 4 °C oder kälter geblieben sind. Tiefkühlkost, die noch Eiskristalle hat, kann gekocht oder wieder eingefroren werden. Probier nie, ob etwas noch gut ist.
-- **Danach** Essen, das nicht gekocht werden muss: Brot, Cracker, Konserven, Nüsse, Erdnussbutter, Müsli, Trockenobst.
-- **Kochen:** Ein Gasherd geht oft noch (mit Streichholz anzünden). Drinnen nur Geräte für drinnen, etwa ein Fondue-Set. Campingkocher und Grill nur draußen, auf offenem Balkon oder im Freien. Nie mit Herd oder Ofen heizen.
+- **Verderbliches:** Iss Kühlschrankvorräte in den ersten 4 Stunden. Wirf danach Fleisch, Fisch, Milchprodukte, Eier und Reste weg, wenn du nicht sicher bist, dass sie bei 4 °C oder kälter blieben. Tiefkühlkost mit Eiskristallen kannst du kochen oder wieder einfrieren. Teste Essen nie durch Probieren.
+- **Danach** iss, was nicht gekocht werden muss: Brot, Cracker, Konserven, Nüsse, Erdnussbutter, Müsli, Trockenobst.
+- **Kochen:** Ein Gasherd funktioniert oft noch (mit Streichholz anzünden). Drinnen nur dafür geeignete Geräte nutzen, etwa ein Fondue-Set. Campingkocher und Grill nur draußen, auf einem offenen Balkon oder im Freien. Nie mit Herd oder Backofen heizen.
 
 # Gesundheit und Medikamente
 
-- **Medikamentenliste** pro Person auf Papier: Wirkstoff, Dosis, Allergien, Arzt, Apotheke. Dazu ein Vorrat deiner regelmäßigen Medikamente für 1-2 Wochen.
-- **Insulin:** Viele Sorten halten bei Raumtemperatur etwa 28 Tage, je nach Produkt. Schau in den Beipackzettel.
-- **Medizinische Geräte, die Strom brauchen** (Sauerstoff, Beatmung, Dialyse): Vereinbare vorher mit dem Anbieter einen Notstrom- und Notfallplan. Hol bei einem Ausfall früh Hilfe, bevor die Akkus leer sind; bei Lebensgefahr 112. Leuchttürme bieten keine Pflege und keinen Strom für Geräte.
-- **Unterkühlung:** unkontrolliertes Zittern, Stolpern, Verwirrtheit, verwaschene Sprache, ungewöhnliche Schläfrigkeit. Bei den letzten drei: 112 anrufen, ohne Telefon Hilfe holen. Langsam aufwärmen; warme, süße Getränke nur, wenn die Person ganz wach ist und schlucken kann.
-- **Durchfall:** Trinklösung aus 1 Liter sauberem Wasser, einem halben gestrichenen Teelöffel Salz und 8 gestrichenen Teelöffeln Zucker; vor dem Zucker muss sie weniger salzig schmecken als Tränen. Apotheken verkaufen fertige Beutel.
+- **Medikamentenliste** pro Person auf Papier: Wirkstoff, Dosis, Allergien, Arzt, Apotheke. Dazu Medikamente, die du regelmäßig nimmst, für 1-2 Wochen.
+- **Insulin:** Viele Sorten halten bei Raumtemperatur etwa 28 Tage, je nach Produkt. Lies den Beipackzettel.
+- **Medizinische Geräte, die Strom brauchen** (Sauerstoff, Beatmung, Dialyse): Mach vorher mit dem Anbieter einen Notstrom- und Notfallplan. Hol früh medizinische Hilfe, bevor die Akkus leer sind. Bei Lebensgefahr 112 anrufen. Leuchttürme bieten weder Pflege noch Strom für Geräte.
+- **Unterkühlung:** unkontrolliertes Zittern, Stolpern, Verwirrtheit, undeutliches Sprechen, ungewöhnliche Schläfrigkeit. Bei den letzten drei: 112 anrufen. Ohne Telefon Hilfe holen. Langsam aufwärmen. Warme, süße Getränke nur geben, wenn die Person ganz wach ist und schlucken kann.
+- **Durchfall:** Trinklösung: 1 Liter sauberes Wasser, ein halber gestrichener Teelöffel Salz, 8 gestrichene Teelöffel Zucker. Vor der Zuckerzugabe muss sie weniger salzig als Tränen schmecken. Fertige Beutel gibt es in Apotheken.
 
 # Aufeinander achten
 
-- **Schau nach Nachbarn,** vor allem Älteren, Alleinlebenden, Familien mit Babys und allen, die keine Treppen schaffen.
-- **Stress ist normal.** Behalte einen festen Tagesablauf, schlaf, iss, rede mit anderen.
-- **Wenn der Strom zurück ist,** aber Wasser oder Toilette nicht: Hausverwaltung oder Berliner Wasserbetriebe anrufen, verstopfte Toilette nicht spülen.
+- **Schau nach Nachbarn,** besonders Älteren, Alleinlebenden, Familien mit Babys und allen, die keine Treppen schaffen.
+- **Stress ist normal.** Behalte einen festen Tagesablauf bei. Schlaf, iss und rede mit anderen.
+- **Wenn der Strom zurück ist,** aber Wasser oder Toilette noch nicht funktionieren: Ruf die Hausverwaltung oder Berliner Wasserbetriebe an. Spül keine verstopfte Toilette.
 
-<p class="src">Quellen: Senat und Bezirke; Berliner Wasserbetriebe; rbb; BBK; US CDC (Lebensmittel, Wasser, CO); US FDA (Insulin); MedlinePlus (Unterkühlung); Hesperian, Where There Is No Doctor 2025, S. 152 (Trinklösung). Geprüft im Dezember 2026. Mit KI (Claude) geschrieben, nicht von Fachleuten geprüft. Keine medizinische Beratung: Folge den Behörden. berlin-blackout.github.io/de/</p>
+<p class="src">Quellen: Senat und Bezirke; Berliner Wasserbetriebe; rbb; BBK; US CDC (Lebensmittel, Wasser, CO); US FDA (Insulin); MedlinePlus (Unterkühlung); Hesperian, Where There Is No Doctor 2025, S. 152 (Trinklösung). Geprüft im Dezember 2026. Mit KI (Claude) geschrieben, nicht von Fachleuten geprüft. Keine medizinische Beratung: Beachte die behördlichen Hinweise. berlin-blackout.github.io/de/</p>
