@@ -717,10 +717,13 @@ html,body{height:100%;margin:0;font-family:-apple-system,Segoe UI,Helvetica,Aria
 /* print my area: a frame over the map (what is inside gets printed) and a one-page A4 sheet kept off screen until printed */
 #pr{background:#111;color:#fff;font-weight:600}
 #frame{position:absolute;z-index:900;box-sizing:border-box;border:2.5px solid #111;border-radius:3px;box-shadow:0 0 0 200vmax rgba(20,20,20,.22);pointer-events:none}
-#frame .hint{position:absolute;left:0;top:100%;margin-top:6px;box-sizing:border-box;display:flex;gap:8px;align-items:center;background:#fff;border-radius:6px;padding:6px 6px 6px 10px;font-size:13px;line-height:1.3;box-shadow:0 1px 5px rgba(0,0,0,.35)}
+#frame .hint{position:absolute;left:0;top:100%;margin-top:32px;box-sizing:border-box;display:flex;gap:8px;align-items:center;background:#fff;border-radius:6px;padding:6px 6px 6px 10px;font-size:13px;line-height:1.3;box-shadow:0 1px 5px rgba(0,0,0,.35)}
 #frame .hint span{flex:1;min-width:0}
-#frame .hint.far span{color:#b3261e;font-weight:600}
-#pr:disabled{background:#8a8a8a;cursor:not-allowed}
+#frame .toofar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:86%;box-sizing:border-box;padding:12px 20px;border-radius:10px;background:rgba(255,255,255,.82);color:#b3261e;font:700 clamp(17px,3.2vw,28px)/1.25 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;text-align:center;box-shadow:0 1px 6px rgba(0,0,0,.3);display:none}
+#frame.far .toofar{display:block}
+#frame .go{pointer-events:auto;position:absolute;left:50%;top:100%;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:26px;padding:10px 26px;background:#d7191c;color:#fff;font:700 17px/1.2 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+#frame .go:disabled{background:#8a8a8a;cursor:not-allowed;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+#pr.open{background:#fff;color:#111}
 #frame .x{pointer-events:auto;border:0;background:#eee;border-radius:50%;width:30px;height:30px;font-size:18px;line-height:30px;cursor:pointer;padding:0;flex:0 0 auto}
 .pn-icon{background:none;border:0}
 .pn{display:inline-block;box-sizing:border-box;min-width:18px;height:18px;padding:0 3px;border-radius:9px;border:1.5px solid #fff;box-shadow:0 0 0 1px #000;color:#fff;font:bold 10.5px/15px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;text-align:center;text-shadow:0 0 2px #000,0 0 1px #000}
@@ -740,6 +743,8 @@ html,body{height:100%;margin:0;font-family:-apple-system,Segoe UI,Helvetica,Aria
 #sheet .pumps .note{margin-top:.8mm}
 #smap .sbar{position:absolute;left:7px;bottom:7px;z-index:1000;background:rgba(255,255,255,.88);padding:2px 6px 4px;font:bold 10px/1.2 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#000}
 #smap .sbar div{height:5px;border:1.5px solid #000;border-top:0;margin-top:1px}
+#smap .edge{position:absolute;z-index:1000;display:flex;align-items:center;gap:3px;background:rgba(255,255,255,.94);border:1px solid #222;border-radius:11px;padding:2px 7px 2px 4px;font:bold 10.5px/1 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#000;white-space:nowrap}
+#smap .edge .pn{min-width:17px;height:17px;line-height:14px;font-size:9.5px}
 #smap .narr{position:absolute;right:7px;top:7px;z-index:1000;width:26px;height:36px;background:rgba(255,255,255,.88);border-radius:4px}
 #sheet .cols{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
 #sheet h2{font-size:10.5pt;margin:0 0 .8mm}
@@ -801,12 +806,12 @@ html,body{height:100%;margin:0;font-family:-apple-system,Segoe UI,Helvetica,Aria
   <p><span class="dot" style="background:#2b83ba"></span><b>Street pumps</b>: about 30% don't work. The water is not drinking water: boil it before drinking. <span class="dot" style="background:#888"></span>Grey: pumps reported broken (hidden at first).</p>
   <p><span class="dot" style="background:#1f4e9e"></span><b>Underground stations</b>: in an air-raid alarm, official advice is to go to a basement, underground station or underground car park.</p>
   <p><b>Search</b> (top left): a street, a postcode, a town or an emergency centre.</p>
-  <p><b>Print my area</b>: press it, or search your postcode, and a box appears. Move and zoom the map until your area is inside the box, then press <b>Print my area</b> again for one A4 page of that area with its pumps, emergency centres and more. It is made on your device; nothing is sent anywhere.</p>
+  <p><b>Print my area</b>: press it, or search your postcode, and a box appears. Move and zoom the map until your area is inside the box, then press <b>Print this area</b> under the box for one A4 page of that area with its pumps, emergency centres and more. It is made on your device; nothing is sent anywhere.</p>
   <p>Emergency: 112 (fire, ambulance), 110 (police). News: battery radio, Inforadio 93.1 FM.</p>
   <p style="color:#666">Map data © OpenStreetMap contributors (ODbL); pumps may be out of date. Emergency centres: Berlin Senate, November 2026. Drawn with Leaflet.</p>
 </details>
 </div>
-<div id="frame" hidden><div class="hint"><span>Move and zoom the map until your area is inside the box, then press Print my area. Nothing is sent anywhere.</span><button class="x" aria-label="Close the print box">×</button></div></div>
+<div id="frame" hidden><div class="toofar">Zoom in more to print this area</div><button class="go">Print this area</button><div class="hint"><span>Move and zoom the map until your area is inside the box. Nothing is sent anywhere.</span><button class="x" aria-label="Close the print box">×</button></div></div>
 <div id="sheet" aria-hidden="true"><div class="hd"><h1></h1></div><div id="smap"></div><div class="key"></div><div class="pumps"></div><div class="cols"></div><div class="nums"></div><div class="foot"></div></div>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -833,13 +838,14 @@ const DE = LANG === "de";
 const T = {
   "Find a street, postcode, town or emergency centre": "Straße, PLZ, Ort, Kat-Leuchtturm",
   "Print my area": "Meine Gegend drucken", "Your area: around ": "Deine Gegend: rund um ", "Your area": "Deine Gegend",
-  "Move and zoom the map until your area is inside the box, then press Print my area. Nothing is sent anywhere.": "Verschieb und zoom die Karte, bis deine Gegend im Rahmen ist. Drück dann „Meine Gegend drucken“. Es wird nichts gesendet.",
-  "Close the print box": "Druckrahmen schließen", "Key:": "Legende:", "Zoom in further to print.": "Zoom weiter hinein, um zu drucken.",
+  "Move and zoom the map until your area is inside the box. Nothing is sent anywhere.": "Verschieb und zoom die Karte, bis deine Gegend im Rahmen ist. Es wird nichts gesendet.",
+  "Close the print box": "Druckrahmen schließen", "Key:": "Legende:", "Zoom in more to print this area": "Zoom weiter hinein, um diesen Ausschnitt zu drucken", "Print this area": "Diesen Ausschnitt drucken",
+  "Close print box": "Druckrahmen schließen",
   "outside this map": "außerhalb der Karte", "Help nearby": "Hilfe in der Nähe",
   "Pump for about a minute before water comes.": "Pumpe etwa eine Minute lang, bis Wasser kommt.",
   "Sirens: a rising and falling tone means danger: go inside, close windows, turn on the radio. A steady tone means all clear.": "Sirenen: Ein auf- und abschwellender Heulton heißt Gefahr: rein ins Haus, Fenster schließen, Radio einschalten. Ein Dauerton heißt Entwarnung.",
   " more street pumps in the framed area are not shown here; zoom in to list them all.": " weitere Straßenbrunnen im Rahmen sind hier nicht aufgeführt; zoom hinein, um alle aufzulisten.",
-  "Water: street pumps on this map": "Wasser: Straßenbrunnen auf dieser Karte",
+  "Water: street pumps on this map": "Wasser: Straßenbrunnen auf dieser Karte", "Water: nearest street pumps": "Wasser: nächste Straßenbrunnen",
   "Made on your own device: nothing about you or your area was sent anywhere.": "Auf deinem eigenen Gerät erstellt: Nichts über dich oder deine Gegend wurde gesendet.",
   "Not a Berlin postcode: ": "Keine Berliner Postleitzahl: ",
   "About 30% of street pumps don't work. The water is unfiltered ground water: treat it by boiling or adding water purification tablets. Status as last recorded on OpenStreetMap.": "Rund 30 % der Straßenbrunnen funktionieren nicht. Das Wasser ist ungefiltertes Grundwasser: Koch es ab oder nimm Tabletten zur Wasserentkeimung. Status wie zuletzt bei OpenStreetMap eingetragen.",
@@ -894,7 +900,7 @@ const T = {
   <p><span class="dot" style="background:#2b83ba"></span><b>Straßenbrunnen</b>: Rund 30&nbsp;% funktionieren nicht. Das Wasser ist kein Trinkwasser: vor dem Trinken abkochen. <span class="dot" style="background:#888"></span>Grau: als defekt gemeldete Brunnen (zuerst ausgeblendet).</p>
   <p><span class="dot" style="background:#1f4e9e"></span><b>U-Bahnhöfe</b>: Bei Luftalarm lautet die offizielle Empfehlung, in einen Keller, U-Bahnhof oder eine Tiefgarage zu gehen.</p>
   <p><b>Suche</b> (oben links): eine Straße, eine Postleitzahl, ein Ort oder ein Kat-Leuchtturm.</p>
-  <p><b>Meine Gegend drucken</b>: Drück darauf oder such deine Postleitzahl, dann erscheint ein Rahmen. Verschieb und zoom die Karte, bis deine Gegend im Rahmen ist, und drück noch einmal <b>Meine Gegend drucken</b>. Du bekommst eine A4-Seite mit diesem Ausschnitt, seinen Brunnen, Kat-Leuchttürmen und mehr. Sie entsteht auf deinem Gerät; nichts wird gesendet.</p>
+  <p><b>Meine Gegend drucken</b>: Drück darauf oder such deine Postleitzahl, dann erscheint ein Rahmen. Verschieb und zoom die Karte, bis deine Gegend im Rahmen ist, und drück <b>Diesen Ausschnitt drucken</b> unter dem Rahmen. Du bekommst eine A4-Seite mit diesem Ausschnitt, seinen Brunnen, Kat-Leuchttürmen und mehr. Sie entsteht auf deinem Gerät; nichts wird gesendet.</p>
   <p>Notruf: 112 (Feuerwehr, Rettungsdienst), 110 (Polizei). Nachrichten: Batterieradio, Inforadio UKW 93,1.</p>
   <p style="color:#666">Kartendaten © OpenStreetMap-Mitwirkende (ODbL); Brunnen können veraltet sein. Kat-Leuchttürme: Berliner Senat, November 2026. Gezeichnet mit Leaflet.</p>`
 };
@@ -906,7 +912,9 @@ if (DE) {
   document.getElementById("q").placeholder = t("Find a street, postcode, town or emergency centre");
   document.getElementById("loc").textContent = t("My location");
   document.getElementById("pr").textContent = t("Print my area");
-  document.querySelector("#frame .hint span").textContent = t("Move and zoom the map until your area is inside the box, then press Print my area. Nothing is sent anywhere.");
+  document.querySelector("#frame .hint span").textContent = t("Move and zoom the map until your area is inside the box. Nothing is sent anywhere.");
+  document.querySelector("#frame .toofar").textContent = t("Zoom in more to print this area");
+  document.querySelector("#frame .go").textContent = t("Print this area");
   document.querySelector("#frame .x").setAttribute("aria-label", t("Close the print box"));
   document.getElementById("lay").textContent = t("Layers");
   document.getElementById("docs").textContent = t("Documents");
@@ -1537,7 +1545,7 @@ const NUMS = {
   de_note: "Bei einem echten Notfall (Feuer, schwere Verletzung oder Erkrankung, Straftat), wenn 112 und 110 nicht erreichbar sind: Geh zum nächsten geöffneten Katastrophenschutz-Leuchtturm (Kat-Leuchtturm), zu einer Feuer- oder Polizeiwache. Oder halte einen Streifenwagen oder ein Feuerwehrauto an. Bei einem medizinischen Notfall geh ins Krankenhaus. Der Stromausfall selbst ist kein Notfall."
 };
 const prBtn = document.getElementById("pr"), sheet = document.getElementById("sheet");
-const frameEl = document.getElementById("frame"), hintEl = frameEl.querySelector(".hint");
+const frameEl = document.getElementById("frame"), hintEl = frameEl.querySelector(".hint"), goBtn = frameEl.querySelector(".go");
 const MAP_W = 190, MAP_H = 105;   // mm, the printed map (#smap); the frame has the same proportions
 // The widest area that still prints readably: at 2.5 km across (about 1:13,000)
 // the printed map names every street and the pumps stand apart. Wider, and
@@ -1582,10 +1590,10 @@ function layoutFrame() {
   let w = Math.min(W - 24, 900);
   for (let pass = 0; pass < 2; pass++) {   // the hint below the frame wraps by the frame's width
     hintEl.style.width = w + "px";
-    const avail = bottom - top - hintEl.offsetHeight - 6;
+    const avail = bottom - top - hintEl.offsetHeight - 32;
     w = Math.min(W - 24, 900, avail * A);
   }
-  const h = w / A, hh = hintEl.offsetHeight + 6, y = top + Math.max(0, (bottom - top - h - hh) / 2);
+  const h = w / A, hh = hintEl.offsetHeight + 32, y = top + Math.max(0, (bottom - top - h - hh) / 2);
   Object.assign(frameEl.style, { left: (W - w) / 2 + "px", top: y + "px", width: w + "px", height: h + "px" });
   hintEl.style.width = w + "px";
 }
@@ -1597,9 +1605,9 @@ function showFrame() {
 function frameMetres() { const f = frameView(); return hav(f.centre.lat, f.bounds.getWest(), f.centre.lat, f.bounds.getEast()); }
 function checkFrame() {
   const far = !frameEl.hidden && frameMetres() > MAX_FRAME_M;
-  prBtn.disabled = far;
-  hintEl.classList.toggle("far", far);
-  hintEl.querySelector("span").textContent = t(far ? "Zoom in further to print." : "Move and zoom the map until your area is inside the box, then press Print my area. Nothing is sent anywhere.");
+  goBtn.disabled = far;
+  frameEl.classList.toggle("far", far);
+  prBtn.textContent = t(frameEl.hidden ? "Print my area" : "Close print box"); prBtn.classList.toggle("open", !frameEl.hidden);
 }
 map.on("moveend zoomend", checkFrame);
 function hideFrame() {
@@ -1695,29 +1703,33 @@ function buildSheet() {
     return inn.length ? inn.slice(0, max).map(([d, p]) => ({ d, p, label }))
       : all.slice(0, 1).map(([d, p]) => ({ out: true, d, p, label }));
   };
-  const pumps = pick(["pump"], Infinity), cents = pick(["centre"], 4);
+  // pumps: all inside; with fewer than 3 inside, also the 3 nearest outside
+  const allPumps = nearestOf(lat, lng, ["pump"]), pumpsIn = allPumps.filter(inside).map(([d, p]) => ({ d, p }));
+  const pumpsOut = pumpsIn.length < 3 ? allPumps.filter(x => !inside(x)).slice(0, 3).map(([d, p]) => ({ out: true, d, p })) : [];
+  const cents = pick(["centre"], 4);
   const others = [["hospital", "Hospital with A&E", AE], ["fire_station", "Fire station"], ["police", "Police"], ["pharmacy", "Pharmacy"]]
     .map(([k, l, ok]) => pick([k], 1, t(l), ok)[0]).filter(Boolean);
 
-  const badge = it => "<span class='pn' style='background:" + STY[it.p[2]][1] + "'>" + (it.out ? "–" : it.n) + "</span>";
+  const badge = it => "<span class='pn' style='background:" + STY[it.p[2]][1] + "'>" + it.n + "</span>";
   const where = it => it.out ? "<span class='out'>" + t("outside this map") + "</span><small>" + fmt(it.d) + " " + dir(lat, lng, it.p[0], it.p[1]) + "</small>" : "";
   const row = (it, title, sub) => "<tr" + (it.out ? " class='o'" : "") + "><td class='k'>" + badge(it) + "</td><td>" + title + (sub ? "<small>" + sub + "</small>" : "") + "</td><td class='d'>" + where(it) + "</td></tr>";
   // one line per pump: number, address (or its name), status; hand tests shortened
   const short = st => st.replace(/^Tested by hand on (\d+ \w+) \d+: gives water$/, "Works (tested $1)").replace(/^Tested by hand on (\d+ \w+) \d+: no water$/, "No water (tested $1)")
     .replace(/^Am (\d+\.\d+\.)\d+ von Hand getestet: gibt Wasser$/, "Geht (getestet $1)").replace(/^Am (\d+\.\d+\.)\d+ von Hand getestet: kein Wasser$/, "Kein Wasser (getestet $1)");
-  const pumpLine = it => "<div class='pe'>" + badge(it) + "<span class='a'>" + esc(addrOf(it.p) || nameOf(it.p)) + "</span><span class='s'>" + esc(short(statusOf(it.p))) + "</span></div>";
+  const pumpLine = it => "<div class='pe'>" + badge(it) + "<span class='a'>" + esc(addrOf(it.p) || nameOf(it.p)) + "</span><span class='s'>" + esc(short(statusOf(it.p))) +
+    (it.out ? " · <i>" + t("outside this map") + "</i>, " + fmt(it.d) + " " + dir(lat, lng, it.p[0], it.p[1]) : "") + "</span></div>";
   const centRows = () => cents.map(it => row(it, esc(nameOf(it.p)), esc(addrOf(it.p)) +
     (/Not yet marked|noch nicht als bereit/.test(it.p[4] || "") ? " · <span class='warn'>" + t("not yet listed as ready") + "</span>" : ""))).join("");
   const otherRows = () => others.map(it => row(it, "<b>" + esc(it.label) + "</b>: " + esc(nameOf(it.p)), esc(addrOf(it.p)))).join("");
   let shown = [];
   const fill = (np, font, cols) => {
-    // numbers: the listed pumps first, then the centres and the other places inside the map
-    shown = pumps.slice(0, np).concat(cents, others).filter(it => !it.out);
+    // numbers: the listed pumps first, then the centres and the other places (inside or outside the map)
+    const pl = pumpsIn.slice(0, np).concat(pumpsOut);
+    shown = pl.concat(cents, others);
     shown.forEach((it, i) => { it.n = i + 1; });
-    const inn = pumps.filter(it => !it.out), more = inn.length - Math.min(np, inn.length);
-    sheet.querySelector(".pumps").innerHTML = "<h2>" + t("Water: street pumps on this map") + "</h2>" +
-      (pumps[0] && pumps[0].out ? "<table>" + row(pumps[0], esc(nameOf(pumps[0].p)), esc([addrOf(pumps[0].p), statusOf(pumps[0].p)].filter(Boolean).join(" · "))) + "</table>"
-        : "<div class='plist' style='font-size:" + font + "pt;column-count:" + cols + "'>" + pumps.slice(0, np).map(pumpLine).join("") + "</div>") +
+    const more = pumpsIn.length - np;
+    sheet.querySelector(".pumps").innerHTML = "<h2>" + t(pumpsOut.length ? "Water: nearest street pumps" : "Water: street pumps on this map") + "</h2>" +
+      "<div class='plist' style='font-size:" + font + "pt;column-count:" + (pumpsOut.length ? 1 : cols) + "'>" + pl.map(pumpLine).join("") + "</div>" +
       "<p class='note'>" + (more ? "<b>" + more + t(" more street pumps in the framed area are not shown here; zoom in to list them all.") + "</b> " : "") +
         t("About 30% of street pumps don't work. The water is unfiltered ground water: treat it by boiling or adding water purification tablets. Status as last recorded on OpenStreetMap.") +
         " " + t("Pump for about a minute before water comes.") + "</p>";
@@ -1740,7 +1752,7 @@ function buildSheet() {
   // One page (277 mm of content): all pumps, in two then three columns and a
   // slightly smaller font; only as a last resort the nearest ones.
   const fits = () => sheet.scrollHeight <= 1040;
-  const all = pumps.filter(it => !it.out).length;
+  const all = pumpsIn.length;
   let done = false;
   for (const [font, cols] of [[8.5, 2], [8.5, 3], [7.8, 3], [7.2, 3]]) { fill(all, font, cols); if (fits()) { done = true; break; } }
   if (!done) { let np = all; while (np > 6 && !fits()) fill(--np, 7.2, 3); }
@@ -1748,7 +1760,7 @@ function buildSheet() {
   // markers: the numbered places only (the lowest number on top)
   pLayer.clearLayers();
   if (areaCode) L.polygon(plzRings(areaCode), areaStyle(2)).addTo(pLayer);
-  for (const it of shown.slice().reverse())
+  for (const it of shown.filter(it => !it.out).reverse())
     L.marker([it.p[0], it.p[1]], { icon: L.divIcon({ className: "pn-icon", html: badge(it), iconSize: [18, 18], iconAnchor: [9, 9] }),
       interactive: false, keyboard: false, zIndexOffset: (500 - it.n) * 10 }).addTo(pLayer);
   // scale bar (the largest round length up to about a fifth of the width) and north arrow
@@ -1759,6 +1771,32 @@ function buildSheet() {
   if (!sb) { sb = L.DomUtil.create("div", "sbar", box0); L.DomUtil.create("div", "narr", box0).innerHTML =
     '<svg width="26" height="36" viewBox="0 0 26 36"><text x="13" y="11" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold">N</text><path d="M13 13 L19 33 L13 28 L7 33 Z" fill="#000"/></svg>'; }
   sb.innerHTML = (len >= 1000 ? len / 1000 + " km" : len + " m") + "<div style='width:" + Math.round(len / mpp) + "px'></div>";
+  // Places outside the map: a label at the edge, in their direction from the
+  // centre, with an arrow, their number and the distance. Labels that would
+  // overlap (or cover the scale bar or north arrow) slide along the edge.
+  for (const el of box0.querySelectorAll(".edge")) el.remove();
+  const B0 = box0.getBoundingClientRect(), rel = el => { const r = el.getBoundingClientRect(); return [r.left - B0.left, r.top - B0.top, r.right - B0.left, r.bottom - B0.top]; };
+  const taken = [rel(sb), rel(box0.querySelector(".narr"))];
+  for (const it of shown.filter(it => !it.out)) { const q = pmap.latLngToContainerPoint([it.p[0], it.p[1]]); taken.push([q.x - 10, q.y - 10, q.x + 10, q.y + 10]); }
+  const free = b => taken.every(o => b[2] + 3 <= o[0] || b[0] >= o[2] + 3 || b[3] + 3 <= o[1] || b[1] >= o[3] + 3);
+  const cx = sz.x / 2, cy = sz.y / 2, M = 5;
+  for (const it of shown.filter(it => it.out)) {
+    const pt = pmap.latLngToContainerPoint([it.p[0], it.p[1]]), dx = pt.x - cx, dy = pt.y - cy;
+    const el = L.DomUtil.create("div", "edge", box0);
+    el.innerHTML = "<svg width='13' height='13' viewBox='0 0 14 14' style='transform:rotate(" + Math.atan2(dy, dx).toFixed(3) + "rad)'><path d='M1 4.5h7V1l5.5 6L8 13V9.5H1z' fill='#000'/></svg>" +
+      badge(it) + "<b>" + fmt(it.d) + "</b>";
+    const w = el.offsetWidth, h = el.offsetHeight, hx = cx - w / 2 - M, hy = cy - h / 2 - M;
+    const kx = dx ? hx / Math.abs(dx) : Infinity, ky = dy ? hy / Math.abs(dy) : Infinity, side = kx < ky;   // side: left or right edge
+    const k = Math.min(kx, ky), x0 = cx + dx * k, y0 = cy + dy * k;
+    const at = i => {   // 0, +1, -1, +2, -2 ... label sizes along the edge
+      const off = (i % 2 ? 1 : -1) * Math.ceil(i / 2);
+      return side ? [x0, Math.max(h / 2 + M, Math.min(sz.y - h / 2 - M, y0 + off * (h + 3)))] : [Math.max(w / 2 + M, Math.min(sz.x - w / 2 - M, x0 + off * (w + 4))), y0];
+    };
+    let x = x0, y = y0;
+    for (let i = 0; i < 40; i++) { [x, y] = at(i); if (free([x - w / 2, y - h / 2, x + w / 2, y + h / 2])) break; }
+    taken.push([x - w / 2, y - h / 2, x + w / 2, y + h / 2]);
+    el.style.left = Math.round(x - w / 2) + "px"; el.style.top = Math.round(y - h / 2) + "px";
+  }
   // Chrome prints the transparent label canvas as an opaque sheet over the
   // tiles, so the tiles and the labels are copied into one opaque canvas.
   const box = pmap.getContainer(), R = box.getBoundingClientRect(), k = 3;
@@ -1773,7 +1811,8 @@ function buildSheet() {
   }
 }
 // first press: show the frame; then: print what is in it
-prBtn.onclick = () => { if (frameEl.hidden) return showFrame(); checkFrame(); if (prBtn.disabled) return; buildSheet(); setTimeout(() => window.print(), 250); };
+prBtn.onclick = () => frameEl.hidden ? showFrame() : hideFrame();
+goBtn.onclick = () => { checkFrame(); if (goBtn.disabled) return; buildSheet(); setTimeout(() => window.print(), 250); };
 addEventListener("beforeprint", () => { if (!frameEl.hidden && Date.now() - builtAt > 2000) buildSheet(); });
 
 // ---------- documents ----------
