@@ -60,6 +60,7 @@ The basics for the first three days.
 - Drinking water, 10 litres: €5
 - Food you can eat cold for 3 days (tins, oats, nuts, peanut butter, crackers, dried fruit): €15
 - Wet wipes, hand sanitiser, heavy-duty bin bags (about 60 litres), women's sanitary products: €10
+- Plus any food or supplies your pets need for the same time
 
 **About €90.** Each extra person: about €20 more for food and water.
 :::
@@ -73,6 +74,7 @@ More water, food and power. Everything in level 1, plus:
 - 10 more litres of water, 20 litres in all: €5
 - 4 more days of food, 7 days in all: €20
 - Water purification tablets: €10
+- Plus any food or supplies your pets need for the same time
 
 **About €155.** Each extra person: about €45 more.
 :::
@@ -90,11 +92,12 @@ Two weeks of water and food, plus a way to cook, stay safe and recharge. Everyth
 - Small foldable solar panel (about 20-30 W, USB) to recharge the power banks. In winter it only gives much on sunny days: €40
 - Power station of about 300 Wh (a week of phones, lights and radio; the solar panel can refill it slowly): €130-200
 - Fire extinguisher, 2 kg powder: €15 (a foam one, €40-70, makes far less mess indoors)
+- Plus any food or supplies your pets need for the same time
 
 **About €445-515.** Each extra person: about €95 more.
 :::
 
 How far power goes: a phone battery holds about 15-20 Wh. A 20,000 mAh power bank holds about 74 Wh, which is about 3-4 full phone charges after losses.
 
-Whatever level: warm bedding, cash in small notes, a week or two of any medicines you take, and somewhere warm to go that takes your pets. If you have pets: their food, and cat litter, for as many days as your level.
+Whatever level: warm bedding, cash in small notes, a week or two of any medicines you take, and somewhere warm to go that takes your pets.
 
