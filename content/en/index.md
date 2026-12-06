@@ -94,7 +94,7 @@ Two weeks of water and food, plus a way to cook, stay safe and recharge. Everyth
 **About €445-515.** Each extra person: about €95 more.
 :::
 
-How far power goes: a phone battery holds about 15-20 Wh. A 20,000 mAh power bank holds about 74 Wh (it says so on the label), which is about 3-4 full phone charges after losses.
+How far power goes: a phone battery holds about 15-20 Wh. A 20,000 mAh power bank holds about 74 Wh, which is about 3-4 full phone charges after losses.
 
 Whatever level: warm bedding, cash in small notes, a week or two of any medicines you take, and somewhere warm to go that takes your pets. If you have pets: their food, and cat litter, for as many days as your level.
 
