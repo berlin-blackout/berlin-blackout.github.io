@@ -15,7 +15,7 @@ checked: 2026-12-06
 ::: choice
 [Aufs Handy holen](src:map-de){.big}
 
-Die Karte mit Straßenbrunnen und Katastrophenschutz-Leuchttürmen, wo du gerade bist, und die Notfall-Dokumente ({{app_size}}). Öffne sie und leg sie auf den Startbildschirm, wenn sie danach fragt: Dann funktioniert alles ohne Internet.
+Die Karte mit Straßenbrunnen und Katastrophenschutz-Leuchttürmen, wo du gerade bist, und die Notfall-Dokumente ({{app_size}}). Öffne sie und leg sie auf den Startbildschirm, wenn sie danach fragt. Öffne dann das neue Symbol einmal mit Internet und warte, bis „Offline bereit“ dasteht: Ab dann funktioniert alles ohne Internet.
 :::
 
 ::: choice
@@ -82,11 +82,13 @@ Mehr Wasser, Essen und Strom. Alles aus Stufe 1, dazu:
 - Eine zweite Powerbank mit 20.000 mAh (mit beiden etwa 6-8 Handyladungen): 30 €
 - 10 Liter Wasser mehr, insgesamt 20 Liter: 5 €
 - Essen für 4 weitere Tage, insgesamt 7 Tage: 20 €
-- Tabletten zur Wasserentkeimung mit Chlordioxid, für wenn dein Wasservorrat aufgebraucht ist. Sie wirken auch gegen Parasiten. Nicht die mit nur Silber, die halten nur sauberes Wasser frisch: 10 €
+- Tabletten zur Wasserentkeimung mit Chlor, für wenn dein Wasservorrat aufgebraucht ist. Sie töten Bakterien, aber nicht alle Parasiten zuverlässig: 10 €\*
 - Dazu Futter und was deine Haustiere sonst für diese Zeit brauchen
 - Bargeld: insgesamt 500 € pro Person
 
 **Etwa 150 €.** Jede weitere Person: etwa 45 € mehr.
+
+<p class="note">\* Eine Packung für etwa 600 Liter kostet etwa 20 €, weit mehr, als ein Haushalt braucht. Teil sie dir also mit Freunden. Wenn die Behörden vor Parasiten im Wasser warnen, koch das Wasser stattdessen ab.</p>
 :::
 
 ::: level

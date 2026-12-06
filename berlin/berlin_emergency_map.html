@@ -741,7 +741,7 @@ html,body{height:100%;margin:0;font-family:-apple-system,Segoe UI,Helvetica,Aria
 <details id="info" class="panel">
   <summary>About this map</summary>
   <p>Works without internet. Tap a point for details. To list the nearest emergency centre, water pump, hospital and more: <b>press and hold</b> a spot (phone), <b>double-click</b> it (computer), or press <b>My location</b> and tap your dot.</p>
-  <p><b>Keep it on your phone:</b> Android: Chrome menu ⋮, then <b>Add to home screen</b>. iPhone: Safari, <b>Share</b>, then <b>Add to Home Screen</b>.</p>
+  <p><b>Keep it on your phone:</b> Android: Chrome menu ⋮, then <b>Add to home screen</b>. iPhone: Safari, <b>Share</b>, then <b>Add to Home Screen</b>. Then open the new icon once with internet and wait for <b>Ready offline</b>.</p>
   <p><span class="dot" style="background:#d7191c"></span><b>Emergency centres</b> (Katastrophenschutz-Leuchttürme): in a long blackout some may open; the radio says which. They pass on emergency calls when phones are down and give news. Don't count on charging, food or a bed.</p>
   <p><span class="dot" style="background:#1a9641"></span><b>Federal emergency water pumps</b> and <span class="dot" style="background:#2b83ba"></span><b>other street pumps</b>: about 30% don't work. The water is not drinking water: boil it before drinking. <span class="dot" style="background:#888"></span>Grey: pumps reported broken (hidden at first).</p>
   <p><span class="dot" style="background:#1f4e9e"></span><b>Underground stations</b>: in an air-raid alarm, official advice is to go to a basement, underground station or underground car park.</p>
@@ -801,7 +801,8 @@ const T = {
   "No GPS fix yet. Still trying; it's quicker outdoors or by a window.": "Noch keine GPS-Ortung. Die Suche läuft weiter; draußen oder am Fenster geht es schneller.",
   "error ": "Fehler ", "no fix after 2 minutes": "nach 2 Minuten keine Ortung",
   "Install this map so it opens without internet, GPS included.": "Installier diese Karte, dann öffnet sie auch ohne Internet, mit GPS.",
-  "To use this map without internet: tap Share, then Add to Home Screen.": "So geht die Karte ohne Internet: Tippe auf Teilen, dann auf „Zum Home-Bildschirm“.",
+  "To use this map without internet: tap Share, then Add to Home Screen. Then open the new icon once with internet and wait for “Ready offline”.": "So geht die Karte ohne Internet: Tippe auf Teilen, dann auf „Zum Home-Bildschirm“. Öffne dann das neue Symbol einmal mit Internet und warte auf „Offline bereit“.",
+  "Saved in this browser. After adding it to your home screen, open the icon once with internet.": "In diesem Browser gespeichert. Wenn du die Karte auf den Startbildschirm legst, öffne das Symbol einmal mit Internet.",
   "Documents": "Dokumente", "Ready offline": "Offline bereit",
   "Open once with internet to save for offline use": "Einmal mit Internet öffnen, um sie offline zu speichern",
   "Saving for offline use…": "Wird für die Offline-Nutzung gespeichert…",
@@ -814,7 +815,7 @@ const T = {
   "Not enough free storage space to save the map for offline use.": "Zu wenig freier Speicher, um die Karte offline zu speichern.",
   about: `<summary>Über diese Karte</summary>
   <p>Funktioniert ohne Internet. Tipp auf einen Punkt für Details. Was am nächsten liegt (Kat-Leuchtturm, Straßenbrunnen, Krankenhaus und mehr): eine Stelle <b>gedrückt halten</b> (Handy), <b>doppelklicken</b> (Computer), oder <b>Mein Standort</b> drücken und auf deinen Punkt tippen.</p>
-  <p><b>Aufs Handy holen:</b> Android: Chrome-Menü ⋮, dann <b>Zum Startbildschirm hinzufügen</b>. iPhone: Safari, <b>Teilen</b>, dann <b>Zum Home-Bildschirm</b>.</p>
+  <p><b>Aufs Handy holen:</b> Android: Chrome-Menü ⋮, dann <b>Zum Startbildschirm hinzufügen</b>. iPhone: Safari, <b>Teilen</b>, dann <b>Zum Home-Bildschirm</b>. Öffne dann das neue Symbol einmal mit Internet und warte auf <b>Offline bereit</b>.</p>
   <p><span class="dot" style="background:#d7191c"></span><b>Katastrophenschutz-Leuchttürme</b>: Bei einem langen Stromausfall öffnen vielleicht einige; welche, sagt das Radio. Sie geben Notrufe weiter, wenn die Telefone nicht gehen, und informieren. Verlass dich dort nicht auf Strom zum Laden, Essen oder ein Bett.</p>
   <p><span class="dot" style="background:#1a9641"></span><b>Notbrunnen des Bundes</b> und <span class="dot" style="background:#2b83ba"></span><b>andere Straßenbrunnen</b>: Rund 30&nbsp;% funktionieren nicht. Das Wasser ist kein Trinkwasser: vor dem Trinken abkochen. <span class="dot" style="background:#888"></span>Grau: als defekt gemeldete Brunnen (zuerst ausgeblendet).</p>
   <p><span class="dot" style="background:#1f4e9e"></span><b>U-Bahnhöfe</b>: Bei Luftalarm lautet die offizielle Empfehlung, in einen Keller, U-Bahnhof oder eine Tiefgarage zu gehen.</p>
@@ -1459,7 +1460,9 @@ map.on("click", () => { if (Date.now() - nearAt > 700) closeDocs(); });
 // map and its documents on the device as one release, so the home-screen icon
 // opens them with no internet, GPS included. The small line above "About this
 // map" says "Ready offline" only when this page is run by the worker and the
-// worker has checked that every file of its release is saved; it turns into
+// worker has checked that every file of its release is saved (in a browser tab
+// it says "Saved in this browser" instead: an iPhone's home-screen app has its
+// own storage, so it must be opened once with internet itself); it turns into
 // "Update ready" once a new release is saved in full. Opened as a file (the
 // zip), all this is skipped: the file works offline as it is.
 (() => {
@@ -1479,6 +1482,8 @@ map.on("click", () => { if (Date.now() - nearAt > 700) closeDocs(); });
     if (reg && reg.waiting && sw.controller) return show("upd", t("Update ready, tap to reload"));
     const s = sw.controller ? await ask(sw.controller) : null;
     if (n !== seq) return;
+    const app = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    if (s && s.ok && !app) return show("ok", "✓ " + t("Saved in this browser. After adding it to your home screen, open the icon once with internet."));
     if (s && s.ok) return show("ok", "✓ " + t("Ready offline"), t("Saved on this device") + ": " + (s.bytes / 1e6).toFixed(1) + " MB, " +
       t("release") + " " + s.release + (persisted === false ? ". " + t("The browser may clear it if storage runs low.") : ""));
     if (failed) return show("no", failed);
@@ -1529,7 +1534,7 @@ map.on("click", () => { if (Date.now() - nearAt > 700) closeDocs(); });
   go.onclick = async () => { if (!ev) return; ev.prompt(); try { await ev.userChoice; } catch (e) {} ev = null; hide(); };
   addEventListener("appinstalled", hide);
   const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  if (ios) setTimeout(() => show(t("To use this map without internet: tap Share, then Add to Home Screen.")), 2500);
+  if (ios) setTimeout(() => show(t("To use this map without internet: tap Share, then Add to Home Screen. Then open the new icon once with internet and wait for “Ready offline”.")), 2500);
 })();
 </script>
 </body>

@@ -2,27 +2,31 @@
 //
 // A release is the set of files listed below, each with its SHA-256; build.py
 // writes that block, the rest of this file is edited by hand.
-// - Install: fetch every file of the release, check its hash, and keep it in a
-//   cache named after the release. A file that does not match (say, a stale copy
-//   from a CDN) is fetched once more past all caches; if it still does not match,
-//   or anything fails, the install fails and the browser tries again on a later
-//   visit. The release in use is not touched, so files are never mixed.
+// - Install: first delete caches of abandoned releases (keeping the active one
+//   and any other live, waiting one). Then fetch every file of this release and
+//   check its hash. A file that fails to load or does not match (a stale CDN
+//   copy, say) is fetched once more past all caches; if that fails too, the
+//   install fails and the browser tries again on a later visit, resuming where
+//   it stopped. The release in use is not touched, so files are never mixed.
 // - A new release waits until the app is next opened with no window on the old
 //   one, or until the page asks for it (the "Update ready" button).
-// - Activate: delete this app's caches of older releases (names starting with
-//   "berlin-map-"), nothing else.
-// - Fetch: the release's files come from its cache, ignoring ?lang=... and #...;
+// - Activate: check this release's cache is complete (repairing it from the
+//   network if not). Only then delete this app's other caches (names starting
+//   with "berlin-map-"), keeping any live newer release. If it cannot be
+//   repaired (offline), nothing is deleted and pages come from the newest
+//   older release that is complete, until this one is.
+// - Fetch: the release's files come from the cache, ignoring ?lang=... and #...;
 //   anything else (the CSV and GPX downloads) goes to the network as normal.
-// - Messages: {type: "status"} answers whether every file is in the cache, for
-//   the map's "Ready offline" line; {type: "skip-waiting"} activates at once.
+// - Messages: {type: "status"} answers whether the release in use is complete,
+//   for the map's "Ready offline" line; {type: "skip-waiting"} activates at once.
 
 // ---- release (written by build.py) ----
-const RELEASE = "a9431438c697";
-const BYTES = 9224366;
+const RELEASE = "efc428896c14";
+const BYTES = 9225417;
 const FILES = {
-  "berlin_emergency_map.html": "0fec4e4776123097c7687af073896e30b6b0ce4b65b9a0a22d6baba5654ccd1a",
-  "manifest.webmanifest": "b4c33119ab094ae38dd4cafa838c60c3889b5f19d77664b0dc7917798c4157b2",
-  "manifest-de.webmanifest": "1c8b9b6f01b86780b51e84dddb381dfbf7d4b129e2eaf9c0b265d2382f699e74",
+  "berlin_emergency_map.html": "ed82a756962372c27e7c4b0cd460180903c577180309a4430bce2ccb7468a849",
+  "manifest.webmanifest": "3ad4c70da964f7f07e0cc526f491d2c10b30a4e6110d35c18a9e8a5e73899c8d",
+  "manifest-de.webmanifest": "645461b5f5798ff12fa5d0bbfaa10db1458fb090196c80a63040e6ce9800c8ba",
   "icon-192.png": "e37ee7555af3ee809a421cd1309292b382df63565e43d59d72a99120734bc69f",
   "icon-512.png": "6c2225a504ca34afc2c57ff22967b106b0619763ee9d7b9cb6d52a3e4ff4190c",
   "docs/app.css": "ef91c8eca34491bd894c0cfe02d5b74ba31b1d83608395f32883fb5f0f934e02",
@@ -44,40 +48,106 @@ const KEYS = new Map(Object.keys(FILES).map(p => [abs(p), p]));
 const TYPES = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", png: "image/png", webmanifest: "application/manifest+json" };
 const hex = buf => Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, "0")).join("");
 
-// One file of the release, or null if what came back is not this release's version.
+// One file of the release as a Response, or a reason why not.
 async function get(p, pastCaches) {
-  const r = await fetch(pastCaches ? abs(p) + "?release=" + RELEASE : abs(p), { cache: pastCaches ? "reload" : "default" });
-  if (!r.ok) throw new Error(p + ": HTTP " + r.status);
-  const body = await r.arrayBuffer();
-  if (hex(await crypto.subtle.digest("SHA-256", body)) !== FILES[p]) return null;
-  return new Response(body, { headers: { "Content-Type": r.headers.get("Content-Type") || TYPES[p.split(".").pop()] || "application/octet-stream" } });
+  try {
+    const r = await fetch(pastCaches ? abs(p) + "?release=" + RELEASE : abs(p), { cache: pastCaches ? "reload" : "default" });
+    if (!r.ok) return "HTTP " + r.status;
+    const body = await r.arrayBuffer();
+    if (hex(await crypto.subtle.digest("SHA-256", body)) !== FILES[p]) return "not this release's version";
+    return new Response(body, { headers: { "Content-Type": r.headers.get("Content-Type") || TYPES[p.split(".").pop()] || "application/octet-stream" } });
+  } catch (err) { return String((err && err.message) || err); }
 }
 
-// Puts every missing file into the release's cache (a failed install resumes
-// where it stopped), then checks they are all there.
+// How many files of the release are missing from a cache (all, if there is no such cache).
+async function missingIn(name) {
+  if (!(await caches.has(name))) return KEYS.size;
+  const cache = await caches.open(name);
+  let n = 0;
+  for (const key of KEYS.keys()) if (!(await cache.match(key))) n++;
+  return n;
+}
+
+// Puts every missing file into this release's cache, then checks they are all there.
 async function fill() {
   const cache = await caches.open(CACHE);
   for (const [key, p] of KEYS) {
     if (await cache.match(key)) continue;
-    const r = (await get(p, false)) || (await get(p, true));
-    if (!r) throw new Error(p + " does not match release " + RELEASE);
-    await cache.put(key, r);
+    let r = await get(p, false);
+    if (typeof r === "string") r = await get(p, true);
+    if (typeof r === "string") throw new Error(p + ": " + r);
+    await cache.put(key, r);   // may throw QuotaExceededError
   }
-  const s = await status();
-  if (!s.ok) throw new Error(s.missing + " files of release " + RELEASE + " are missing from the cache");
+  const n = await missingIn(CACHE);
+  if (n) throw new Error(n + " files of release " + RELEASE + " are missing from the cache");
 }
+
+// The caches another live worker of this registration uses: its own release and
+// the one it serves from (undefined if it does not answer, e.g. an older worker).
+function releaseOf(w) {
+  return new Promise(done => {
+    const ch = new MessageChannel(), timer = setTimeout(() => done(undefined), 3000);
+    ch.port1.onmessage = e => { clearTimeout(timer); const d = e.data || {}; done(d.own ? [d.own, d.release] : undefined); };
+    try { w.postMessage({ type: "status" }, [ch.port2]); } catch (err) { clearTimeout(timer); done(undefined); }
+  });
+}
+
+// Deletes this app's caches other than this release's and those of the other live workers named.
+// If any of them cannot say which release it holds, deletes nothing.
+async function prune(others) {
+  const keep = new Set([CACHE]);
+  for (const w of others.filter(Boolean)) {
+    const r = await releaseOf(w);
+    if (!r) return;
+    for (const x of r) if (x) keep.add(PREFIX + x);
+  }
+  for (const k of await caches.keys()) if (k.startsWith(PREFIX) && !keep.has(k)) await caches.delete(k);
+}
+
+// The cache pages are served from: this release's if complete, otherwise the
+// newest complete older one (a repair failed offline), otherwise this one anyway.
+let serving = null;
+function servingCache() {
+  if (!serving) serving = (async () => {
+    if (!(await missingIn(CACHE))) return CACHE;
+    const others = (await caches.keys()).filter(k => k.startsWith(PREFIX) && k !== CACHE).reverse();   // newest first
+    for (const k of others) if (!(await missingIn(k))) return k;
+    return CACHE;
+  })();
+  return serving;
+}
+
+// Only the active worker serves pages, so only it falls back or repairs.
+let activated = false;
+const isActive = () => activated || (self.serviceWorker ? ["activating", "activated"].includes(self.serviceWorker.state)
+  : !(self.registration.installing || self.registration.waiting));
 
 async function status() {
-  let missing = KEYS.size;
-  if (await caches.has(CACHE)) {
-    const cache = await caches.open(CACHE);
-    missing = 0;
-    for (const key of KEYS.keys()) if (!(await cache.match(key))) missing++;
+  if (!isActive()) {
+    const missing = await missingIn(CACHE);
+    return { ok: missing === 0, own: RELEASE, release: RELEASE, bytes: BYTES, missing };
   }
-  return { ok: missing === 0, release: RELEASE, bytes: BYTES, missing };
+  const name = await servingCache();
+  const missing = await missingIn(name);
+  if (name !== CACHE && navigator.onLine) repair();   // try again to complete this release
+  return { ok: missing === 0, own: RELEASE, release: name.slice(PREFIX.length), bytes: BYTES, missing, fallback: name !== CACHE };
 }
 
-self.addEventListener("install", e => e.waitUntil(fill().catch(async err => {
+let repairing = null;
+function repair() {
+  if (!repairing) repairing = fill().then(async () => {
+    serving = null;
+    const reg = self.registration;
+    await prune([reg.installing, reg.waiting]);
+  }).catch(() => {}).then(() => { repairing = null; });
+  return repairing;
+}
+
+self.addEventListener("install", e => e.waitUntil((async () => {
+  const reg = self.registration;
+  try { await prune([reg.active, reg.waiting]); } catch (err) {}   // abandoned releases, before they eat the quota
+  await fill();
+})().catch(async err => {
   const quota = !!err && err.name === "QuotaExceededError";
   for (const c of await self.clients.matchAll({ type: "window", includeUncontrolled: true }))
     c.postMessage({ type: "install-failed", quota, release: RELEASE, message: String((err && err.message) || err) });
@@ -85,8 +155,9 @@ self.addEventListener("install", e => e.waitUntil(fill().catch(async err => {
 })));
 
 self.addEventListener("activate", e => e.waitUntil((async () => {
-  try { await fill(); } catch (err) {}   // normally nothing left to do; repairs a cache emptied by a race between releases
-  for (const k of await caches.keys()) if (k.startsWith(PREFIX) && k !== CACHE) await caches.delete(k);
+  activated = true;
+  await repair();   // normally nothing to repair; prunes only once this release is complete
+  serving = null;
   await self.clients.claim();
 })()));
 
@@ -101,7 +172,7 @@ self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   const key = u.origin + u.pathname;   // one cached copy per file: ?lang=de and the plain address share it
   if (!KEYS.has(key)) return;
-  e.respondWith(caches.open(CACHE).then(c => c.match(key))
+  e.respondWith(servingCache().then(name => caches.open(name)).then(c => c.match(key))
     .then(hit => hit || fetch(e.request))
     .catch(() => new Response("Offline, and this file is not saved on this device yet.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } })));
 });

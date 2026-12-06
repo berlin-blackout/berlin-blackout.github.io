@@ -15,7 +15,7 @@ checked: 2026-12-06
 ::: choice
 [Put it on your phone](src:map){.big}
 
-The map of water pumps and emergency help points, where you are, and the emergency documents ({{app_size}}). Open it and add it to your home screen when it asks: then it works without internet.
+The map of water pumps and emergency help points, where you are, and the emergency documents ({{app_size}}). Open it and add it to your home screen when it asks. Then open the new icon once with internet and wait until it says "Ready offline": from then on it works without internet.
 :::
 
 ::: choice
@@ -82,11 +82,13 @@ More water, food and power. Everything in level 1, plus:
 - A second 20,000 mAh power bank (about 6-8 phone charges with both): €30
 - 10 more litres of water, 20 litres in all: €5
 - 4 more days of food, 7 days in all: €20
-- Water purification tablets with chlorine dioxide, for when your stored water runs out. They also work against parasites. Not the silver-only kind, which only keeps clean water fresh: €10
+- Water purification tablets with chlorine, for when your stored water runs out. They kill bacteria, but not all parasites reliably: €10\*
 - Plus any food or supplies your pets need for the same time
 - Cash: €500 per person in all
 
 **About €150.** Each extra person: about €45 more.
+
+<p class="note">\* A pack that treats about 600 litres costs about €20, far more than one household needs, so split one with friends. If the authorities warn about parasites in the water, boil it instead.</p>
 :::
 
 ::: level
