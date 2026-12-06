@@ -4,7 +4,7 @@ A short website for anyone in Berlin on what to do in a long power cut, plus the
 https://blackout-berlin.github.io/
 
 - `index.html`: the front page: one PDF to print, one download for phones, and a shopping list.
-- `more.html`: "More, for the keen", linked only from the footer: the radio card, official guides, map data, licences.
+- `more.html`: "More, for the nerdy", linked only from the footer: the radio card, official guides, map data, licences.
 - `berlin/berlin_emergency_map.html`: the offline map (a single HTML file; edited by hand, not built).
 - `start-offline.html`: the front page as built for the start page inside the download (`Start here.html`).
 
