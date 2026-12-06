@@ -1,7 +1,7 @@
-# Blackout Berlin
+# Berlin Blackout
 
 A short website for anyone in Berlin on what to do in a long power cut, plus the files worth downloading before one:
-https://blackout-berlin.github.io/
+https://berlin-blackout.github.io/
 
 - `index.html`: the front page: one PDF to print, one download for phones, and a shopping list.
 - `nerds.html`: "More, for the nerdy", linked only from the footer: the radio card, official guides, map data, licences.
@@ -25,7 +25,7 @@ python3 build.py pack dist  # both downloads for phones and their checksum lists
 - `{{size:path}}`, `{{pages:path}}`, `{{zip_url}}` and `{{zip_size}}` in the Markdown are filled in by the build.
 - Each page has a `checked:` date in its front matter, shown at the bottom of the page.
 - A third-party file goes into `downloads/` only if its licence allows sharing, with an entry in `downloads/RIGHTS.md`. `build.py check` fails otherwise.
-- What differs per language (pages made from print sheets, PDF names, bundles, pack list, zip name, footer words) is in `L10N` in `build.py`. German PDFs: `notfallblatt-stromausfall.pdf` and `stromausfall-januar-2026.pdf`; German pack list: `content/pack-de.txt`, giving `blackout-berlin-offline-de.zip`. A change to the English text needs the same change in `content/de/`, and the German emergency sheet must stay at 3 pages: if it runs over, tighten the wording.
+- What differs per language (pages made from print sheets, PDF names, bundles, pack list, zip name, footer words) is in `L10N` in `build.py`. German PDFs: `notfallblatt-stromausfall.pdf` and `stromausfall-januar-2026.pdf`; German pack list: `content/pack-de.txt`, giving `berlin-blackout-offline-de.zip`. A change to the English text needs the same change in `content/de/`, and the German emergency sheet must stay at 3 pages: if it runs over, tighten the wording.
 - The workflow `.github/workflows/offline-pack.yml` rebuilds both zips on every push to `main` and uploads them to the `offline-pack` release.
 
 The earlier generator (`outage_guide.py`, with its offline-library downloader) is in the git history.

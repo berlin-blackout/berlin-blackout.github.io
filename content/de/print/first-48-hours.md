@@ -62,4 +62,4 @@ Zentralheizung, Fernwärme, Gastherme und Elektroheizung brauchen Strom, meist f
 - **Stress ist normal.** Behalte einen festen Tagesablauf, schlaf, iss, rede mit anderen.
 - **Wenn der Strom zurück ist,** aber Wasser oder Toilette nicht: Hausverwaltung oder Berliner Wasserbetriebe anrufen, verstopfte Toilette nicht spülen.
 
-<p class="src">Quellen: Senat und Bezirke; Berliner Wasserbetriebe; rbb; BBK; US CDC (Lebensmittel, Wasser, CO); US FDA (Insulin); MedlinePlus (Unterkühlung); Hesperian, Where There Is No Doctor 2025, S. 152 (Trinklösung). Geprüft im Dezember 2026. Mit KI (Claude) geschrieben, nicht von Fachleuten geprüft. Keine medizinische Beratung: Folge den Behörden. blackout-berlin.github.io/de/</p>
+<p class="src">Quellen: Senat und Bezirke; Berliner Wasserbetriebe; rbb; BBK; US CDC (Lebensmittel, Wasser, CO); US FDA (Insulin); MedlinePlus (Unterkühlung); Hesperian, Where There Is No Doctor 2025, S. 152 (Trinklösung). Geprüft im Dezember 2026. Mit KI (Claude) geschrieben, nicht von Fachleuten geprüft. Keine medizinische Beratung: Folge den Behörden. berlin-blackout.github.io/de/</p>

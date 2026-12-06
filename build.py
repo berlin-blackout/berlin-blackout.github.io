@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Builds the Blackout Berlin site from the Markdown in content/.
+"""Builds the Berlin Blackout site from the Markdown in content/.
 
   python3 build.py              -> the pages, English at the root and German in de/ (needs pandoc)
   python3 build.py pdfs         -> the print sheets in downloads/ from content/<lang>/print/ (needs pandoc and WeasyPrint)
   python3 build.py check        -> every local link and download in the built pages exists
-  python3 build.py pack OUT [LANG] -> OUT/blackout-berlin-offline.zip and OUT/blackout-berlin-offline-de.zip with their
+  python3 build.py pack OUT [LANG] -> OUT/berlin-blackout-offline.zip and OUT/berlin-blackout-offline-de.zip with their
                                    checksum lists, from content/pack.txt and content/pack-de.txt (Python only)
 
 Links to sources are written as [text](src:KEY) or [text](src:KEY#page=N) and resolved from content/sources.tsv.
@@ -29,8 +29,8 @@ CONTENT = ROOT / "content"
 LANGS = {"en": "", "de": "de/"}   # language -> output folder ("" = site root)
 PAGES = ["index", "nerds"]
 NAV = []   # the site name in the header links home
-SITE_URL = "https://blackout-berlin.github.io/"
-REPO_URL = "https://github.com/blackout-berlin/blackout-berlin.github.io"
+SITE_URL = "https://berlin-blackout.github.io/"
+REPO_URL = "https://github.com/berlin-blackout/berlin-blackout.github.io"
 PACK_TAG = "offline-pack"
 MONTHS_DE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
 
@@ -44,8 +44,8 @@ L10N = {
         "pdf_names": {},
         "bundles": [("blackout-print-sheet.pdf", "Berlin blackout: what to do",
                      ["_numbers.md", "first-48-hours.md", "|", "making-water-safe.md"])],
-        "pack": "pack.txt", "zip": "blackout-berlin-offline.zip", "manifest": "blackout-berlin-offline-MANIFEST.txt",
-        "manifest_head": "Blackout Berlin download for phones, built {date}",
+        "pack": "pack.txt", "zip": "berlin-blackout-offline.zip", "manifest": "berlin-blackout-offline-MANIFEST.txt",
+        "manifest_head": "Berlin Blackout download for phones, built {date}",
         "switch": "Deutsch", "checked": "Last checked {date}.", "more": "More, for the nerdy", "online": "Online at",
     },
     "de": {
@@ -53,8 +53,8 @@ L10N = {
         "pdf_names": {"case-study-jan-2026.md": "stromausfall-januar-2026.pdf"},
         "bundles": [("notfallblatt-stromausfall.pdf", "Stromausfall in Berlin: was tun",
                      ["_numbers.md", "first-48-hours.md", "|", "making-water-safe.md"])],
-        "pack": "pack-de.txt", "zip": "blackout-berlin-offline-de.zip", "manifest": "blackout-berlin-offline-de-MANIFEST.txt",
-        "manifest_head": "Blackout Berlin, Download fürs Handy, erstellt am {date}",
+        "pack": "pack-de.txt", "zip": "berlin-blackout-offline-de.zip", "manifest": "berlin-blackout-offline-de-MANIFEST.txt",
+        "manifest_head": "Berlin Blackout, Download fürs Handy, erstellt am {date}",
         "switch": "English", "checked": "Zuletzt geprüft am {date}.", "more": "Mehr für Nerds", "online": "Online unter",
     },
 }
@@ -195,7 +195,7 @@ def page_html(meta, body, name, lang, prefix, offline=False, key=None):
 <link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png">{alt}
 </head><body>
 <!-- Built by build.py from {source}. Edit that file, not this one. -->
-<header class="site"><a class="name" href="{home}">Blackout Berlin</a><nav>{nav}</nav></header>
+<header class="site"><a class="name" href="{home}">Berlin Blackout</a><nav>{nav}</nav></header>
 <main>
 <h1>{html.escape(meta["title"])}</h1>
 {body}
@@ -300,7 +300,7 @@ def write_zip(fileobj, files):
     with zipfile.ZipFile(fileobj, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for f, dest in files:
             kind = zipfile.ZIP_STORED if f.endswith((".pdf", ".png")) else zipfile.ZIP_DEFLATED
-            z.write(ROOT / f, f"blackout-berlin/{dest}", compress_type=kind)
+            z.write(ROOT / f, f"berlin-blackout/{dest}", compress_type=kind)
 
 
 def pack(out, langs=None):
@@ -315,7 +315,7 @@ def pack(out, langs=None):
         lines = [t["manifest_head"].format(date=today), f"From {REPO_URL}", "", "sha256  bytes  file in the zip"]
         for f, dest in files:
             data = (ROOT / f).read_bytes()
-            lines.append(f"{hashlib.sha256(data).hexdigest()}  {len(data)}  blackout-berlin/{dest}")
+            lines.append(f"{hashlib.sha256(data).hexdigest()}  {len(data)}  berlin-blackout/{dest}")
         manifest = "\n".join(lines) + "\n"
         zname = t["zip"]
         tmp = out / (zname + ".part")

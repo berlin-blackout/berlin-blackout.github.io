@@ -62,4 +62,4 @@ Central heating, district heating, gas boilers (Gastherme) and electric heaters 
 - **Stress is normal.** Keep a routine, sleep, eat, talk to people.
 - **After the power returns,** if water or toilets still don't work, contact the building management or Berliner Wasserbetriebe, and don't flush a blocked toilet.
 
-<p class="src">Sources: Berlin Senate and districts; Berliner Wasserbetriebe; rbb; BBK; US CDC (food, water, CO); US FDA (insulin); MedlinePlus (hypothermia); Hesperian, Where There Is No Doctor 2025, p. 152 (rehydration drink). Checked December 2026. Written with an AI model (Claude), not reviewed by experts. Not medical advice: follow the authorities. blackout-berlin.github.io</p>
+<p class="src">Sources: Berlin Senate and districts; Berliner Wasserbetriebe; rbb; BBK; US CDC (food, water, CO); US FDA (insulin); MedlinePlus (hypothermia); Hesperian, Where There Is No Doctor 2025, p. 152 (rehydration drink). Checked December 2026. Written with an AI model (Claude), not reviewed by experts. Not medical advice: follow the authorities. berlin-blackout.github.io</p>

@@ -24,6 +24,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view offline-pack >/dev/null 2>&1 || gh release create offline-pack --title "Offline pack" \
-            --notes "The Blackout Berlin emergency sheet, map and guides as one download for phones, in English (blackout-berlin-offline.zip) and German (blackout-berlin-offline-de.zip). Rebuilt on every change."
-          gh release upload offline-pack dist/blackout-berlin-offline.zip dist/blackout-berlin-offline-MANIFEST.txt \
-            dist/blackout-berlin-offline-de.zip dist/blackout-berlin-offline-de-MANIFEST.txt --clobber
+            --notes "The Berlin Blackout emergency sheet, map and guides as one download for phones, in English (berlin-blackout-offline.zip) and German (berlin-blackout-offline-de.zip). Rebuilt on every change."
+          gh release upload offline-pack dist/berlin-blackout-offline.zip dist/berlin-blackout-offline-MANIFEST.txt \
+            dist/berlin-blackout-offline-de.zip dist/berlin-blackout-offline-de-MANIFEST.txt --clobber
