@@ -32,7 +32,7 @@ What to buy for three days, one week or two weeks, with prices.
 
 ## What the January 2026 Lichterfelde blackout was like
 
-- A terrorist attack cut power to about 100,000 people in south-west Berlin for nearly five days, in winter. The official estimates were very inaccurate: the first said power would be back within a day.
+- A [terrorist attack](https://en.wikipedia.org/wiki/2026_arson_attack_on_the_Berlin_power_grid) cut power to about 100,000 people in south-west Berlin for five days, in winter. The official estimates were very inaccurate: the first said power would be back within a day.
 - Heating stopped with the power, because gas boilers and district heating need electricity for their pumps and controls. Some homes fell below 5 °C, and cold was the main reason people left home.
 - Mobile phones, internet and landlines failed together.
 - Many people had no battery radio, power bank or camping stove, and missed them. Almost half got their news from the radio, second only to friends and neighbours.
@@ -45,9 +45,13 @@ What to buy for three days, one week or two weeks, with prices.
 
 <p class="more">[More on what January 2026 was like](january-2026.html)</p>
 
+## Water
+
+Berlin's waterworks need electricity. Their emergency generators keep water flowing for about 36 hours in a citywide blackout, and tall buildings with electric pumps can lose water at once. So when the power goes out, fill pots, bottles and the bath while the taps still run.
+
 ## Shopping list {#shopping}
 
-Start with level 1. Berlin's blackout in January 2026 lasted nearly five days, which level 2 covers. Prices are rough German prices in December 2026, for one person.
+Start with level 1. Berlin's blackout in January 2026 lasted five days, which level 2 covers. Prices are rough German prices in December 2026, for one person.
 
 ::: level
 ### Level 1: three days
@@ -61,6 +65,7 @@ The basics for the first three days.
 - Food you can eat cold for 3 days (tins, oats, nuts, peanut butter, crackers, dried fruit, chocolate): €15
 - Wet wipes, hand sanitiser, heavy-duty bin bags (about 60 litres), women's sanitary products: €10
 - Plus any food or supplies your pets need for the same time
+- Cash in small notes: €300 per person (not counted in the total)
 
 **About €90.** Each extra person: about €20 more for food and water.
 :::
@@ -75,6 +80,7 @@ More water, food and power. Everything in level 1, plus:
 - 4 more days of food, 7 days in all: €20
 - Water purification tablets: €10
 - Plus any food or supplies your pets need for the same time
+- Cash: €500 per person in all
 
 **About €155.** Each extra person: about €45 more.
 :::
@@ -94,11 +100,12 @@ Two weeks of water and food, plus a way to cook, stay safe and recharge. Everyth
 - Power station of about 300 Wh (a week of phones, lights and radio; the solar panel can refill it slowly): €130-200
 - Fire extinguisher, 2-6 kg (powder is cheaper, €15, but foam ones, €60, are much easier to clean up after)
 - Plus any food or supplies your pets need for the same time
+- Cash: €800 per person in all
 
 **About €450-520.** Each extra person: about €95 more.
 :::
 
 How far power goes: a phone battery holds about 15-20 Wh. A 20,000 mAh power bank holds about 74 Wh, which is about 3-4 full phone charges after losses.
 
-Whatever level: warm bedding, cash in small notes, a week or two of any medicines you take, and somewhere warm to go that takes your pets.
+Whatever level: warm bedding, a week or two of any medicines you take, and somewhere warm to go that takes your pets.
 

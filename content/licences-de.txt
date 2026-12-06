@@ -1,0 +1,17 @@
+Über diese Dateien
+
+Das Notfallblatt, das Blatt zum Januar 2026 und die Radiokarte wurden für
+blackout-berlin.github.io mit einem KI-Modell (Claude) geschrieben und nicht von Fachleuten geprüft.
+Druck sie aus und gib sie gern weiter.
+
+Die Karte nutzt Daten von OpenStreetMap, (c) OpenStreetMap-Mitwirkende, unter der
+Open Database License (ODbL): https://www.openstreetmap.org/copyright
+Die Katastrophenschutz-Leuchttürme stammen aus der öffentlichen Liste des Berliner Senats (November 2026).
+Die Karte wird mit Leaflet gezeichnet; dessen Lizenz steht in leaflet-lizenz.txt in diesem Ordner.
+
+Die US-Ratgeber (CDC, FEMA, FDA, FoodSafety.gov) sind gemeinfreie Werke der US-Regierung, und das
+Merkblatt zur Eimer-Toilette darf nicht-kommerziell mit Quellenangabe kopiert werden. Die BBK-Broschüren,
+der Erste-Hilfe-Ratgeber des ERC, Where There Is No Doctor und die Zusammenfassung der Befragung gehören
+ihren Herausgebern und sind ohne eigene Lizenz enthalten; auf Wunsch nehmen wir sie heraus. Quellen,
+Lizenzen und Hinweise stehen (auf Englisch) in "herkunft-jeder-datei (auf Englisch).md" in diesem Ordner.
+Dass diese Seite sie nutzt, heißt nicht, dass die Herausgeber sie unterstützen.

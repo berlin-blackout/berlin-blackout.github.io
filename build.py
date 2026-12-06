@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Builds the Blackout Berlin site from the Markdown in content/.
 
-  python3 build.py              -> index.html and more.html (needs pandoc)
+  python3 build.py              -> the pages, English at the root and German in de/ (needs pandoc)
   python3 build.py pdfs         -> the print sheets in downloads/ from content/<lang>/print/ (needs pandoc and WeasyPrint)
   python3 build.py check        -> every local link and download in the built pages exists
-  python3 build.py pack OUT     -> OUT/blackout-berlin-offline.zip and its checksum list, from content/pack.txt (Python only)
+  python3 build.py pack OUT [LANG] -> OUT/blackout-berlin-offline.zip and OUT/blackout-berlin-offline-de.zip with their
+                                   checksum lists, from content/pack.txt and content/pack-de.txt (Python only)
 
 Links to sources are written as [text](src:KEY) or [text](src:KEY#page=N) and resolved from content/sources.tsv.
-Local targets are relative paths. The zip (content/pack.txt) holds the PDFs and the map under plain numbered names, no web page.
+Local targets in sources.tsv are relative to the site root; the build adds "../" for pages in de/.
+Each language has its own print pages, PDFs and zip (L10N below). The zip (content/pack.txt) holds the PDFs and the map under plain numbered names, no web page.
 Pages are built on a laptop and committed; GitHub Pages serves them as they are.
 """
 import csv
@@ -24,17 +26,58 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
-LANGS = {"en": ""}          # language -> output folder ("" = site root). German later: "de": "de/"
+LANGS = {"en": "", "de": "de/"}   # language -> output folder ("" = site root)
 PAGES = ["index", "more"]
-# Print sheets also published as web pages: page name -> file in content/<lang>/print/
-PRINT_PAGES = {"january-2026": "case-study-jan-2026.md"}
 NAV = []   # the site name in the header links home
 SITE_URL = "https://blackout-berlin.github.io/"
 REPO_URL = "https://github.com/blackout-berlin/blackout-berlin.github.io"
 PACK_TAG = "offline-pack"
-ZIP_NAME = "blackout-berlin-offline.zip"
-MANIFEST_NAME = "blackout-berlin-offline-MANIFEST.txt"
-ZIP_URL = f"{REPO_URL}/releases/download/{PACK_TAG}/{ZIP_NAME}"
+MONTHS_DE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
+
+# What differs between the languages. print_pages: print sheets also published as web pages (page name -> file in
+# content/<lang>/print/); a page and its translation share that file, which is how the language switch pairs them.
+# pdf_names: sheet -> PDF name in downloads/ (default: the sheet's own name). bundles: one PDF to print, made from
+# several sheets: (output name, title, parts; "|" = new page). pack: the file list for the download for phones.
+L10N = {
+    "en": {
+        "print_pages": {"january-2026": "case-study-jan-2026.md"},
+        "pdf_names": {},
+        "bundles": [("blackout-print-sheet.pdf", "Berlin blackout: what to do",
+                     ["_numbers.md", "first-48-hours.md", "|", "making-water-safe.md"])],
+        "pack": "pack.txt", "zip": "blackout-berlin-offline.zip", "manifest": "blackout-berlin-offline-MANIFEST.txt",
+        "manifest_head": "Blackout Berlin download for phones, built {date}",
+        "switch": "Deutsch", "checked": "Last checked {date}.", "more": "More, for the nerdy", "online": "Online at",
+    },
+    "de": {
+        "print_pages": {"januar-2026": "case-study-jan-2026.md"},
+        "pdf_names": {"case-study-jan-2026.md": "stromausfall-januar-2026.pdf"},
+        "bundles": [("notfallblatt-stromausfall.pdf", "Stromausfall in Berlin: was tun",
+                     ["_numbers.md", "first-48-hours.md", "|", "making-water-safe.md"])],
+        "pack": "pack-de.txt", "zip": "blackout-berlin-offline-de.zip", "manifest": "blackout-berlin-offline-de-MANIFEST.txt",
+        "manifest_head": "Blackout Berlin, Download fürs Handy, erstellt am {date}",
+        "switch": "English", "checked": "Zuletzt geprüft am {date}.", "more": "Mehr für Nerds", "online": "Online unter",
+    },
+}
+
+
+def zip_url(lang):
+    return f"{REPO_URL}/releases/download/{PACK_TAG}/{L10N[lang]['zip']}"
+
+
+def fmt_date(iso, lang):
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.day}. {MONTHS_DE[d.month - 1]} {d.year}" if lang == "de" else d.strftime("%-d %B %Y")
+
+
+def site_pages(lang):
+    """(page name, key shared with its translation) for every page of one language."""
+    return [(n, n) for n in PAGES] + [(n, f) for n, f in L10N[lang]["print_pages"].items()]
+
+
+def counterpart(lang, key):
+    """The other language and the name of its page with the same key."""
+    other = next(l for l in LANGS if l != lang)
+    return other, next(n for n, k in site_pages(other) if k == key)
 
 
 def sources():
@@ -55,10 +98,10 @@ def human_size(n):
     return f"{n / 1e6:.1f} MB" if n < 10e6 else f"{round(n / 1e6)} MB"
 
 
-def pack_files():
-    """(file in the repo, path inside the zip) for each line of content/pack.txt; "a -> b" renames."""
+def pack_files(lang="en"):
+    """(file in the repo, path inside the zip) for each line of the language's pack list; "a -> b" renames."""
     out = []
-    for line in (CONTENT / "pack.txt").read_text(encoding="utf-8").splitlines():
+    for line in (CONTENT / L10N[lang]["pack"]).read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if line and not line.startswith("#"):
             src, _, dest = line.partition(" -> ")
@@ -79,7 +122,7 @@ def zip_bytes(files):
     return buf.tell()
 
 
-def resolve(md, src, used):
+def resolve(md, src, used, prefix=""):
     def link(m):
         key, anchor = m.group(1), m.group(2) or ""
         assert key in src, f"unknown source key {key!r}"
@@ -87,7 +130,8 @@ def resolve(md, src, used):
         if anchor:
             assert anchor.startswith("#page=") and target.split("?")[0].endswith(".pdf"), f"page anchor on a non-PDF: {key}{anchor}"
         if is_local(target):
-            assert (ROOT / target).is_file(), f"missing local file for {key}: {target}"
+            assert (ROOT / target.split("?")[0]).is_file(), f"missing local file for {key}: {target}"
+            target = prefix + target
         if key not in used:
             used.append(key)
         return f"({target}{anchor})"
@@ -99,7 +143,7 @@ def pdf_pages(path):
     return re.search(r"^Pages:\s+(\d+)", out, re.M).group(1)
 
 
-def fill(md, src, stats):
+def fill(md, src, stats, prefix=""):
     def size(m):
         p = ROOT / m.group(1)
         assert p.is_file(), f"size of missing file {m.group(1)}"
@@ -109,7 +153,7 @@ def fill(md, src, stats):
     for k, v in stats.items():
         md = md.replace("{{" + k + "}}", v)
     used = []
-    md = resolve(md, src, used)
+    md = resolve(md, src, used, prefix)
     left = re.findall(r"\{\{[^}]*\}\}", md)
     assert not left, f"unfilled placeholders: {left}"
     return md
@@ -126,27 +170,38 @@ def variant(md, offline):
     return re.sub(rf"<!-- /?{keep} -->\n?", "", md)
 
 
-def page_html(meta, body, name, lang, prefix, offline=False):
+def page_html(meta, body, name, lang, prefix, offline=False, key=None):
+    t = L10N[lang]
     current = ' aria-current="page"'
     home = "Start%20here.html" if offline else "index.html"   # the start page's name inside the zip
-    nav = " ".join(f'<a href="{prefix}{home if href == "index.html" else href}"{current if href == name + ".html" else ""}>{text}</a>'
+    nav = " ".join(f'<a href="{home if href == "index.html" else href}"{current if href == name + ".html" else ""}>{text}</a>'
                    for href, text in NAV)
-    checked = datetime.date.fromisoformat(meta["checked"]).strftime("%-d %B %Y")
-    more = (f'Online at <a href="{SITE_URL}">{SITE_URL}</a>' if offline
-            else "" if name == "more" else f'<a href="{prefix}more.html">More, for the nerdy</a>')
+    alt = ""
+    if not offline:   # the same page in the other language
+        other, oname = counterpart(lang, key or name)
+        ohref = prefix + LANGS[other] + oname + ".html"
+        nav += f'<a class="lang" href="{ohref}" hreflang="{other}" lang="{other}">{t["switch"]}</a>'
+        alt = f'\n<link rel="alternate" hreflang="{other}" href="{ohref}">'
+    checked = fmt_date(meta["checked"], lang)
+    more = (f'{t["online"]} <a href="{SITE_URL}">{SITE_URL}</a>' if offline
+            else "" if name == "more" else f'<a href="more.html">{t["more"]}</a>')
+    source = f"content/{lang}/print/{key}" if key and key != name else f"content/{lang}/{name}.md"
     return f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(meta["title"])}</title>
 <link rel="stylesheet" href="{prefix}style.css">
+<link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{prefix}favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png">{alt}
 </head><body>
-<!-- Built by build.py from content/{lang}/{name}.md. Edit that file, not this one. -->
-<header class="site"><a class="name" href="{prefix}{home}">Blackout Berlin</a><nav>{nav}</nav></header>
+<!-- Built by build.py from {source}. Edit that file, not this one. -->
+<header class="site"><a class="name" href="{home}">Blackout Berlin</a><nav>{nav}</nav></header>
 <main>
 <h1>{html.escape(meta["title"])}</h1>
 {body}
 </main>
 <footer class="site">
-<p>Last checked {checked}. {more}</p>
+<p>{t["checked"].format(date=checked)} {more}</p>
 </footer>
 </body></html>
 """
@@ -154,34 +209,33 @@ def page_html(meta, body, name, lang, prefix, offline=False):
 
 def build():
     src = sources()
-    files = pack_files()
-    stats = {"zip_url": ZIP_URL, "zip_size": human_size(zip_bytes([f for f in files if (ROOT / f[0]).is_file()]))}
     for lang, outdir in LANGS.items():
         prefix = "../" * outdir.count("/")
-        jobs = [(name, name, False) for name in PAGES] + [(name, name, False) for name in PRINT_PAGES]
+        files = pack_files(lang)
+        stats = {"zip_url": zip_url(lang), "zip_size": human_size(zip_bytes([f for f in files if (ROOT / f[0]).is_file()]))}
+        print_pages = L10N[lang]["print_pages"]
         checked = front_matter((CONTENT / lang / "index.md").read_text(encoding="utf-8"))[0]["checked"]
-        for name, outname, offline in jobs:
-            if name in PRINT_PAGES:
-                meta, md = front_matter((CONTENT / lang / "print" / PRINT_PAGES[name]).read_text(encoding="utf-8"))
+        for name, key in site_pages(lang):
+            offline = False
+            if name in print_pages:
+                meta, md = front_matter((CONTENT / lang / "print" / print_pages[name]).read_text(encoding="utf-8"))
                 meta.setdefault("checked", checked)
                 md = md.replace("\n# ", "\n## ")
             else:
                 meta, md = front_matter((CONTENT / lang / f"{name}.md").read_text(encoding="utf-8"))
-            body = pandoc(fill(variant(md, offline), src, stats))
-            out = ROOT / outdir / f"{outname}.html"
-            out.write_text(page_html(meta, body, name, lang, prefix, offline), encoding="utf-8")
+            body = pandoc(fill(variant(md, offline), src, stats, prefix))
+            out = ROOT / outdir / f"{name}.html"
+            out.parent.mkdir(exist_ok=True)
+            out.write_text(page_html(meta, body, name, lang, prefix, offline, key), encoding="utf-8")
             print(f"wrote {out.relative_to(ROOT)}")
 
 
-# One PDF to print, made from several sheets: (output name, title, parts in content/<lang>/print/; "|" = new page).
-BUNDLES = [("blackout-print-sheet.pdf", "Berlin blackout: what to do",
-            ["_numbers.md", "first-48-hours.md", "|", "making-water-safe.md"])]
 BUNDLE_ONLY = {"first-48-hours.md", "making-water-safe.md"}   # shipped only inside the bundle, not as their own PDFs
 PAGE_BREAK = '\n\n<div style="page-break-before: always"></div>\n\n'
 
 
-def run_pandoc_pdf(md_text, out):
-    subprocess.run(["pandoc", "-f", "markdown-smart", "--pdf-engine=weasyprint", "--standalone",
+def run_pandoc_pdf(md_text, out, lang="en"):
+    subprocess.run(["pandoc", "-f", "markdown-smart", "--pdf-engine=weasyprint", "--standalone", "-M", f"lang={lang}",
                     "--css", str(CONTENT / "print.css"), "-o", str(out)], input=md_text, text=True, check=True)
     print(f"wrote {out.relative_to(ROOT)}")
 
@@ -190,11 +244,12 @@ def pdfs():
     """Each sheet in content/<lang>/print/*.md becomes a PDF, except parts of bundles (BUNDLE_ONLY and files starting with _)."""
     for lang in LANGS:
         folder = CONTENT / lang / "print"
+        names = L10N[lang]["pdf_names"]
         for md in sorted(folder.glob("[!_]*.md")):
             if md.name in BUNDLE_ONLY:
                 continue
-            run_pandoc_pdf(md.read_text(encoding="utf-8"), ROOT / "downloads" / (md.stem + ".pdf"))
-        for name, title, parts in BUNDLES:
+            run_pandoc_pdf(md.read_text(encoding="utf-8"), ROOT / "downloads" / names.get(md.name, md.stem + ".pdf"), lang)
+        for name, title, parts in L10N[lang]["bundles"]:
             bodies = []
             for part in parts:
                 if part == "|":
@@ -206,29 +261,32 @@ def pdfs():
                     text = f"# {meta['title']} {{.sheet}}\n\n" + text.replace("\n# ", "\n## ")
                 bodies.append(text)
             md = f'---\ntitle: "{title}"\n---\n\n' + "\n\n".join(bodies)
-            run_pandoc_pdf(md, ROOT / "downloads" / name)
+            run_pandoc_pdf(md, ROOT / "downloads" / name, lang)
 
 
 def check():
     bad = []
     for lang, outdir in LANGS.items():
-        for name in list(PAGES) + list(PRINT_PAGES):
+        for name, _ in site_pages(lang):
             page = ROOT / outdir / f"{name}.html"
             for href in re.findall(r'(?:href|src)="([^"]+)"', page.read_text(encoding="utf-8")):
                 href = html.unescape(href)
                 if is_local(href) and not href.startswith("#"):
-                    target = (page.parent / href.split("#")[0]).resolve()
+                    target = (page.parent / re.split(r"[?#]", href)[0]).resolve()
                     if not target.exists():
-                        bad.append(f"{page.name}: {href}")
+                        bad.append(f"{outdir}{page.name}: {href}")
     rights = (ROOT / "downloads/RIGHTS.md").read_text(encoding="utf-8")
     for f in sorted((ROOT / "downloads").iterdir()):
         if f.name != "RIGHTS.md" and f"`{f.name}`" not in rights:
             bad.append(f"downloads/{f.name} has no entry in RIGHTS.md")
-    for f, dest in pack_files():
-        if f.startswith("downloads/") and f"`{Path(f).name}`" not in rights:
-            bad.append(f"{f} is packed but has no entry in RIGHTS.md")
-    dests = [d for _, d in pack_files()]
-    zipped = set(dests)
+    for lang in LANGS:
+        dests = []
+        for f, dest in pack_files(lang):
+            dests.append(dest)
+            if f.startswith("downloads/") and f"`{Path(f).name}`" not in rights:
+                bad.append(f"{f} is packed ({L10N[lang]['pack']}) but has no entry in RIGHTS.md")
+        if len(set(dests)) != len(dests):
+            bad.append(f"{L10N[lang]['pack']} puts two files at the same path")
     for b in bad:
         print("BROKEN", b, file=sys.stderr)
     if bad:
@@ -244,25 +302,28 @@ def write_zip(fileobj, files):
             z.write(ROOT / f, f"blackout-berlin/{dest}", compress_type=kind)
 
 
-def pack(out):
-    files = pack_files()
-    missing = [f for f, _ in files if not (ROOT / f).is_file()]
-    assert not missing, f"files promised in content/pack.txt are missing: {missing}"
+def pack(out, langs=None):
     check()
-    today = datetime.date.today().isoformat()
-    lines = [f"Blackout Berlin download for phones, built {today}", f"From {REPO_URL}", "", "sha256  bytes  file in the zip"]
-    for f, dest in files:
-        data = (ROOT / f).read_bytes()
-        lines.append(f"{hashlib.sha256(data).hexdigest()}  {len(data)}  blackout-berlin/{dest}")
-    manifest = "\n".join(lines) + "\n"
     out.mkdir(parents=True, exist_ok=True)
-    tmp = out / (ZIP_NAME + ".part")
-    with open(tmp, "wb") as fh:
-        write_zip(fh, files)
-    tmp.rename(out / ZIP_NAME)
-    zsum = hashlib.sha256((out / ZIP_NAME).read_bytes()).hexdigest()
-    (out / MANIFEST_NAME).write_text(manifest + f"\nZip: {zsum}  {ZIP_NAME}\n", encoding="utf-8")
-    print(f"wrote {out / ZIP_NAME} ({human_size((out / ZIP_NAME).stat().st_size)}, {len(files)} files) and {out / MANIFEST_NAME}")
+    today = datetime.date.today().isoformat()
+    for lang in langs or LANGS:
+        t = L10N[lang]
+        files = pack_files(lang)
+        missing = [f for f, _ in files if not (ROOT / f).is_file()]
+        assert not missing, f"files promised in content/{t['pack']} are missing: {missing}"
+        lines = [t["manifest_head"].format(date=today), f"From {REPO_URL}", "", "sha256  bytes  file in the zip"]
+        for f, dest in files:
+            data = (ROOT / f).read_bytes()
+            lines.append(f"{hashlib.sha256(data).hexdigest()}  {len(data)}  blackout-berlin/{dest}")
+        manifest = "\n".join(lines) + "\n"
+        zname = t["zip"]
+        tmp = out / (zname + ".part")
+        with open(tmp, "wb") as fh:
+            write_zip(fh, files)
+        tmp.rename(out / zname)
+        zsum = hashlib.sha256((out / zname).read_bytes()).hexdigest()
+        (out / t["manifest"]).write_text(manifest + f"\nZip: {zsum}  {zname}\n", encoding="utf-8")
+        print(f"wrote {out / zname} ({human_size((out / zname).stat().st_size)}, {len(files)} files) and {out / t['manifest']}")
 
 
 def main():
@@ -273,8 +334,8 @@ def main():
         pdfs()
     elif cmd == "check":
         check()
-    elif cmd == "pack" and len(sys.argv) == 3:
-        pack(Path(sys.argv[2]).expanduser().resolve())
+    elif cmd == "pack" and len(sys.argv) in (3, 4):
+        pack(Path(sys.argv[2]).expanduser().resolve(), sys.argv[3:] or None)
     else:
         sys.exit(__doc__)
 

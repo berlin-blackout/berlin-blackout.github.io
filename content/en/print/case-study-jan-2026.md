@@ -2,7 +2,7 @@
 title: "Berlin, January 2026: what a five-day blackout was like"
 ---
 
-<p class="sub">On 3 January 2026 a terrorist arson attack on a cable bridge in Lichterfelde cut power to more than 45,000 households in Nikolassee, Wannsee, Zehlendorf and Lichterfelde, in winter, for about four and a half days. Heating, mobile phones, internet and landlines went down with it. Researchers at the Freie Universität Berlin surveyed 600 residents in the two weeks after. The survey was not representative (more women, older and better educated people answered), but it is the best record of what ordinary households went through.</p>
+<p class="sub">On 3 January 2026 a [terrorist arson attack on Berlin's power grid](https://en.wikipedia.org/wiki/2026_arson_attack_on_the_Berlin_power_grid) in Lichterfelde cut power to more than 45,000 households in Nikolassee, Wannsee, Zehlendorf and Lichterfelde, in winter, for five days (3 to 7 January). Heating, mobile phones, internet and landlines went down with it. Researchers at the Freie Universität Berlin [surveyed 600 residents](https://zenodo.org/records/20284970) in the two weeks after.</p>
 
 # The cold was the real problem
 
@@ -11,17 +11,15 @@ title: "Berlin, January 2026: what a five-day blackout was like"
 
 # Information was the second
 
-- Mobile, internet and landline failed together. **Half felt poorly informed.**
-- The first estimate said power would be back the same day. It took nearly five.
+- Mobile, internet and landline failed together. 50% of people felt poorly informed.
+- The first estimate said power would be back the same day. It took five days.
 - Police loudspeaker announcements were hard to understand. Warning apps pointed to websites nobody could open.
-
-Where people got their news (503 answers, more than one allowed): friends, family and neighbours **51%**, radio **46%**, internet **44%**, police loudspeakers 15%, social media 11%, TV 11%, official help points 7%.
 
 # Small things that caught people out
 
 - **Electric shutters** would not open, so homes stayed dark in daytime.
 - **Doorbells** stopped working.
-- **Supermarkets** closed.
+- **Supermarkets** shut without electricity.
 - **Tall buildings** with electric pumps lost water on the upper floors.
 - **Hotels** charged €70 a night upfront. The district later paid hotel costs in full, but the news came late, and the upfront payment kept some people away.
 

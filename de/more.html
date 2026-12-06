@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mehr für Nerds</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="../more.html">
+</head><body>
+<!-- Built by build.py from content/de/more.md. Edit that file, not this one. -->
+<header class="site"><a class="name" href="index.html">Blackout Berlin</a><nav><a class="lang" href="../more.html" hreflang="en" lang="en">English</a></nav></header>
+<main>
+<h1>Mehr für Nerds</h1>
+<p class="lead">
+Zusätzliches für alle, die tiefer einsteigen wollen. Für das Wichtigste auf der <a href="index.html">Startseite</a> brauchst du nichts davon.
+</p>
+<h2 id="funk">Kommunizieren ohne Internet</h2>
+<p>Wenn Mobilfunk und Internet ausfallen, funktionieren diese Wege zwischen Menschen in der Nähe weiter. Richte sie jetzt ein und teste sie mit den Leuten, die du erreichen willst.</p>
+<ul>
+<li><strong><a href="https://en.wikipedia.org/wiki/MeshCore">MeshCore</a></strong> schickt kurze Textnachrichten über Funk, keine Sprache: Es ist kein Walkie-Talkie. <a href="https://en.wikipedia.org/wiki/Meshtastic">Meshtastic</a> ist ein ähnliches, aber eigenes System, und die beiden können nicht miteinander. Das Berliner MeshCore-Netz ist viel größer, mit mehreren hundert Repeatern, deshalb ist hier MeshCore die richtige Wahl. Du brauchst ein kleines Funkgerät, zum Beispiel einen Seeed Wio Tracker L1 Pro, gekoppelt mit der kostenlosen MeshCore-App auf dem Handy. Es kostet etwa 45 € bei AliExpress (Lieferzeit etwa zwei Wochen) oder etwa 60 € bei Amazon (ein paar Tage). Ein Gerät reicht in der Stadt etwa 0,5-2 km weit, aus einem hohen Fenster weiter. Berlin hat mehrere hundert feste Repeater, die Nachrichten durch die Stadt tragen, aber bei einem langen Stromausfall gehen die ohne Akku aus. Rechne also mit Kontakt in deiner Gegend.
+<ul>
+<li>Berliner Einstellungen: Preset "EU/UK (Narrow)" (869.618 MHz, 62.5 kHz, SF8, CR8). Stell die Region auf <code>de-bebb</code>, sonst ignorieren manche Repeater deine Nachrichten.</li>
+<li>Test: Schick <code>test</code> in den Kanal <code>#test</code>. Berliner Bots antworten mit dem Weg, den deine Nachricht genommen hat.</li>
+<li>Für deine eigene Gruppe nimm Direktnachrichten oder einen privaten Kanal. Hashtag-Kanäle sind öffentlich.</li>
+<li>Speichere App und Firmware offline und schalte automatische Updates aus, damit dir kein Update das Gerät kaputtmacht, wenn du es brauchst.</li>
+<li>Das Netz live ansehen: <a href="https://ber.meshmapper.net/">Berliner Abdeckungskarte</a>, <a href="https://analyzer.letsmesh.net/packets?region=BER">Berliner Nachrichten</a>. Fragen kannst du im <a href="https://forum.chaosmesh.net/">Berliner Mesh-Forum</a> stellen; Treffen gibt es in der c-base.</li>
+</ul></li>
+<li><strong>Bitchat</strong> (kostenlose App, iPhone und Android) schickt Nachrichten per Bluetooth von Handy zu Handy. Jedes Handy mit der App gibt Nachrichten weiter. So reicht es über ein Haus oder ein paar Straßen, weiter, wo viele die App haben. Installier sie, bevor du sie brauchst.</li>
+<li><strong>Briar</strong> (kostenlos, nur Android) macht dasselbe über Bluetooth und WLAN, mit guter Sicherheit.</li>
+<li><strong>PMR446-Funkgeräte</strong> (etwa 30-50 € pro Paar, ohne Anmeldung) übertragen Sprache, über ein paar hundert Meter bis ein paar Kilometer. Die einfachste Lösung, um beim Einkaufen oder Wasserholen in Kontakt zu bleiben.</li>
+</ul>
+<h2 id="wikipedia">Wikipedia offline</h2>
+<p>Installier die kostenlose <a href="https://get.kiwix.org/en/solutions/applications/">Kiwix-App</a>. Lade in der App oder auf <a href="https://browse.library.kiwix.org/">library.kiwix.org</a> "Wikipedia medicine" (etwa 1 GB, nur Text) oder die meistgelesenen Wikipedia-Artikel (etwa 2,6 GB) herunter. Beide sind auf Englisch und funktionieren ohne Internet.</p>
+<h2 id="daten">Kartendaten</h2>
+<ul>
+<li><a href="../berlin/notbrunnen_hand_pumps.gpx">Straßenbrunnen für Karten-Apps</a> (GPX, 161 KB): für Organic Maps, OsmAnd und ähnliche Apps. © OpenStreetMap-Mitwirkende, ODbL.</li>
+<li><a href="../berlin/notbrunnen_osm.csv">Straßenbrunnen als Tabelle</a> (CSV): Export aus OpenStreetMap, November 2026.</li>
+<li><a href="../berlin/kat_leuchttuerme.csv">Katastrophenschutz-Leuchttürme als Tabelle</a> (CSV): die Liste des Berliner Senats mit Katastrophenschutz-Leuchttürmen und Infopunkten, November 2026.</li>
+</ul>
+<h2 id="lizenzen">Lizenzen</h2>
+<ul>
+<li><a href="../downloads/RIGHTS.md">Woher jede Datei kommt, und ihre Lizenz</a> (auf Englisch)</li>
+<li><a href="../berlin/LEAFLET-LICENSE.txt">Leaflet-Lizenz</a> (die Karte wird mit Leaflet gezeichnet)</li>
+</ul>
+
+</main>
+<footer class="site">
+<p>Zuletzt geprüft am 6. Dezember 2026. </p>
+</footer>
+</body></html>

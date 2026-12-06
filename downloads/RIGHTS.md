@@ -1,6 +1,6 @@
 # Files offered for download: sources and licences
 
-Every file in this folder is listed here with where it came from and why we may share it. Checked 6 December 2026. A third-party file is copied here only when its licence clearly allows sharing; otherwise the site links to the publisher. Third-party files are linked from the "More, for the nerdy" page (`more.html`) and are also in the download for phones (`content/pack.txt`), together with our own sheets, the map, this list and the licence texts in its `licences/` folder.
+Every file in this folder is listed here with where it came from and why we may share it. Checked 6 December 2026. A third-party file is copied here only when its licence clearly allows sharing; otherwise the site links to the publisher. Third-party files are linked from the "More, for the nerdy" page (`more.html`) and are also in the downloads for phones (`content/pack.txt`, and `content/pack-de.txt` for the German one), together with our own sheets, the map, this list and the licence texts in its `licences/` folder.
 
 ## Our own files
 
@@ -10,6 +10,8 @@ Written for this site with an AI model (Claude), December 2026. Print them and p
 |---|---|
 | `blackout-print-sheet.pdf` | One file to print: emergency numbers and radio stations (`content/en/print/_numbers.md`), the first 48 hours (`first-48-hours.md`) and making water safe (`making-water-safe.md`), all in `content/en/print/`. Built by `build.py pdfs`. |
 | `case-study-jan-2026.pdf` | Berlin, January 2026: what a five-day blackout was like. Built from `content/en/print/case-study-jan-2026.md`. Summarises the AKFS survey (linked below). |
+| `notfallblatt-stromausfall.pdf` | German version of `blackout-print-sheet.pdf`, built by `build.py pdfs` from `content/de/print/`. |
+| `stromausfall-januar-2026.pdf` | German version of `case-study-jan-2026.pdf`, built from `content/de/print/case-study-jan-2026.md`. |
 | `RIGHTS.md` | This list; in the download for phones as `licences/where-each-file-comes-from.md`. |
 | `berlin-radio-frequencies-winter-2026-27.pdf` | Berlin radio frequencies, winter 2026-27. Its sources are listed on the card. |
 
