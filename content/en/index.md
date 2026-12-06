@@ -19,7 +19,7 @@ Water pumps, emergency help points and where you are, {{size:berlin/berlin_emerg
 :::
 
 ::: choice
-[Useful things to download now]({{zip_url}}){.big}
+[Useful things you should download now]({{zip_url}}){.big}
 
 The emergency sheet, the map, and guides on first aid, medicines, water, food and more, in one {{zip_size}} download.
 :::
