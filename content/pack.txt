@@ -4,6 +4,8 @@ downloads/blackout-print-sheet.pdf -> 1 Emergency sheet - print this.pdf
 berlin/berlin_emergency_map.html -> 2 Map of Berlin - opens in any browser.html
 downloads/case-study-jan-2026.pdf -> 3 What the January 2026 blackout was like.pdf
 downloads/berlin-radio-frequencies-winter-2026-27.pdf -> 4 Berlin radio stations.pdf
+downloads/BBK_Planning_Ahead_for_Crises_EN.pdf -> Official guides/Planning ahead for crises and disasters (German government, English).pdf
+downloads/BBK_Stromausfall_Vorsorge_DE.pdf -> Official guides/Stromausfall - Vorsorge und Selbsthilfe (BBK, Deutsch).pdf
 downloads/FoodSafetyGov_Food_Safety_During_Power_Outage.pdf -> Official guides/Food during a power cut (FoodSafety.gov).pdf
 downloads/CDC_Make_Water_Safe_During_Emergency.pdf -> Official guides/Making water safe (CDC).pdf
 downloads/CDC_Carbon_Monoxide_Fact_Sheet.pdf -> Official guides/Carbon monoxide poisoning (CDC).pdf

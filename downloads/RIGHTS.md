@@ -15,6 +15,13 @@ Written for this site with an AI model (Claude), December 2026. Print them and p
 
 The map in `../berlin/` uses OpenStreetMap data, © OpenStreetMap contributors, under the [ODbL](https://opendatacommons.org/licenses/odbl/), and the Berlin Senate's public list of emergency centres. `notbrunnen_osm.csv` and `notbrunnen_hand_pumps.gpx` are OpenStreetMap data under the ODbL. The map is drawn with Leaflet 1.9.4, © 2010-2023 Volodymyr Agafonkin and © 2010-2011 CloudMade, under the BSD 2-clause licence; its full licence text and disclaimer are in `../berlin/LEAFLET-LICENSE.txt`, next to the map, and in `licences/leaflet-licence.txt` inside the download for phones.
 
+## BBK brochures
+
+| File | Source and terms |
+|---|---|
+| `BBK_Planning_Ahead_for_Crises_EN.pdf` | Bundesamt für Bevölkerungsschutz und Katastrophenhilfe (BBK), "Planning ahead for crises and disasters", English edition, https://www.bbk.bund.de . © BBK. A free public information brochure, not for sale. Included without a separate licence; removed on request. |
+| `BBK_Stromausfall_Vorsorge_DE.pdf` | BBK, "Stromausfall: Vorsorge und Selbsthilfe", 2026, https://www.bbk.bund.de . © BBK; cover photo © Claire Hughes/BBK. Free public information brochure, not for sale. Included without a separate licence; removed on request. |
+
 ## Third-party files copied here
 
 | File | Source | Licence and attribution |
@@ -34,7 +41,6 @@ US government agencies (CDC, FDA, FEMA, HHS) do not endorse this site or its adv
 
 | Document | Why only a link |
 |---|---|
-| BBK, "Planning ahead for crises and disasters" (English) and "Stromausfall: Vorsorge und Selbsthilfe" (German); BBK medicine cabinet page | The brochures say reproduction is allowed only within copyright law. |
 | Hesperian, Where There Is No Doctor and Where There Is No Dentist | Hesperian needs written permission for digital distribution. |
 | European Resuscitation Council, Guidelines 2025 for Everyone | Permission required. |
 | MSF, Essential Drugs | Permission required. |

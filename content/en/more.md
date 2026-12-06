@@ -22,12 +22,10 @@ When mobile networks and internet fail, these still work between people nearby. 
 
 ## Official guides {#guides}
 
-These guides are not in the [download]({{zip_url}}), because their publishers don't allow copies. The download already has the radio card and the shorter official guides on food, water, carbon monoxide, the bucket toilet, insulin and stress.
+These guides are not in the [download]({{zip_url}}), because their publishers don't allow copies. The download already has the radio card, the German government's two BBK brochures and the shorter official guides on food, water, carbon monoxide, the bucket toilet, insulin and stress.
 
 | File | What it is for |
 |---|---|
-| [BBK: Planning ahead for crises and disasters](src:bbk) (PDF, about 6 MB) | The German government's guide to preparing, with checklists on pages 34-35. English. |
-| [BBK: Stromausfall, Vorsorge und Selbsthilfe](src:bbk-de) (PDF, about 0.7 MB) | The same office's guide to power cuts. German. |
 | [BBK: Medicine cabinet](src:bbk-meds) (web page) | What medicines and first aid supplies to keep at home. |
 | [CDC: Emergency kit for people with disabilities](src:cdc-disab) (web page) | Planning for medical devices, mobility and care needs. |
 | [ERC: Guidelines for Everyone](src:erc) (PDF, about 17 MB) | CPR and first aid for anyone, from the European Resuscitation Council. |

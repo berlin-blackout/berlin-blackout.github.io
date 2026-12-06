@@ -10,5 +10,6 @@ The emergency centres come from the Berlin Senate's public list (November 2026).
 The map is drawn with Leaflet; its licence is in leaflet-licence.txt in this folder.
 
 The official guides (CDC, FEMA, FDA, FoodSafety.gov, WHO, PublicAlerts) are copied with their
-publishers' permission or as public works; their sources, licences and notices are in
+publishers' permission or as public works. The two BBK brochures are (c) BBK, free public
+information, included without a separate licence and removed on request; their sources, licences and notices are in
 where-each-file-comes-from.md in this folder. Use by this site does not imply endorsement.
