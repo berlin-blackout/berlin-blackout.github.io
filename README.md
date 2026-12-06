@@ -5,26 +5,27 @@ https://blackout-berlin.github.io/
 
 - `index.html`: the front page: one PDF to print, one download for phones, and a shopping list.
 - `more.html`: "More, for the nerdy", linked only from the footer: the radio card, official guides, map data, licences.
-- `berlin/berlin_emergency_map.html`: the offline map (a single HTML file; edited by hand, not built).
+- `de/`: the same pages in German (`de/index.html`, `de/more.html`, `de/januar-2026.html`). Every page links to its counterpart in the header.
+- `berlin/berlin_emergency_map.html`: the offline map (a single HTML file; edited by hand, not built). Its interface is German with `?lang=de` (the German pages link that way), in the German download, or in a German browser; `?lang=en` forces English. The strings are in the dictionary `T` near the top of its main script.
 
 Written with an AI model (Claude) and not reviewed by experts. See the warning on each page.
 
 ## How it is built
 
-The text lives in Markdown in `content/en/`. `build.py` turns it into the HTML pages, which are committed, so GitHub Pages serves `main` as it is with no build step.
+The text lives in Markdown in `content/en/` and `content/de/` (same file names). `build.py` turns it into the HTML pages, which are committed, so GitHub Pages serves `main` as it is with no build step.
 
 ```
 python3 build.py          # pages (needs pandoc)
-python3 build.py pdfs     # print sheets in downloads/ from content/en/print/ (needs pandoc and WeasyPrint)
+python3 build.py pdfs     # print sheets in downloads/ from content/<lang>/print/ (needs pandoc and WeasyPrint)
 python3 build.py check    # every local link, download and rights entry exists
-python3 build.py pack dist  # the download for phones and its checksum list, from content/pack.txt (Python only)
+python3 build.py pack dist  # both downloads for phones and their checksum lists (Python only); add en or de for one
 ```
 
 - Links to sources are written `[text](src:KEY)` or `[text](src:KEY#page=8)`; the keys are in `content/sources.tsv`. Local files use relative links, so the pages work both online and unzipped from the offline pack.
 - `{{size:path}}`, `{{pages:path}}`, `{{zip_url}}` and `{{zip_size}}` in the Markdown are filled in by the build.
 - Each page has a `checked:` date in its front matter, shown at the bottom of the page.
 - A third-party file goes into `downloads/` only if its licence allows sharing, with an entry in `downloads/RIGHTS.md`. `build.py check` fails otherwise.
-- The workflow `.github/workflows/offline-pack.yml` rebuilds the zip on every push to `main` and uploads it to the `offline-pack` release.
-- A German version would go in `content/de/`, with an entry in `LANGS` in `build.py`.
+- What differs per language (pages made from print sheets, PDF names, bundles, pack list, zip name, footer words) is in `L10N` in `build.py`. German PDFs: `notfallblatt-stromausfall.pdf` and `stromausfall-januar-2026.pdf`; German pack list: `content/pack-de.txt`, giving `blackout-berlin-offline-de.zip`. A change to the English text needs the same change in `content/de/`, and the German emergency sheet must stay at 3 pages: if it runs over, tighten the wording.
+- The workflow `.github/workflows/offline-pack.yml` rebuilds both zips on every push to `main` and uploads them to the `offline-pack` release.
 
 The earlier generator (`outage_guide.py`, with its offline-library downloader) is in the git history.

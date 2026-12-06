@@ -63,11 +63,11 @@ Das Nötigste für die ersten drei Tage.
 - Powerbank mit 20.000 mAh (etwa 3-4 Handyladungen), aufgeladen: 30 €
 - Trinkwasser, 10 Liter: 5 €
 - Essen, das man kalt essen kann, für 3 Tage (Konserven, Haferflocken, Nüsse, Erdnussbutter, Cracker, Trockenobst, Schokolade): 15 €
-- Feuchttücher, Handdesinfektion, reißfeste Müllbeutel (etwa 60 Liter), Binden oder Tampons: 10 €
+- Feuchttücher, Handdesinfektion, reißfeste Müllbeutel (etwa 60 Liter), Binden oder Tampons: 5 €
 - Dazu Futter und was deine Haustiere sonst für diese Zeit brauchen
 - Bargeld in kleinen Scheinen: 300 € pro Person (nicht in der Summe enthalten)
 
-**Etwa 90 €.** Jede weitere Person: etwa 20 € mehr für Essen und Wasser.
+**Etwa 85 €.** Jede weitere Person: etwa 20 € mehr für Essen und Wasser.
 :::
 
 ::: level
@@ -82,7 +82,7 @@ Mehr Wasser, Essen und Strom. Alles aus Stufe 1, dazu:
 - Dazu Futter und was deine Haustiere sonst für diese Zeit brauchen
 - Bargeld: insgesamt 500 € pro Person
 
-**Etwa 155 €.** Jede weitere Person: etwa 45 € mehr.
+**Etwa 150 €.** Jede weitere Person: etwa 45 € mehr.
 :::
 
 ::: level
@@ -102,7 +102,7 @@ Wasser und Essen für zwei Wochen, dazu etwas zum Kochen, für die Sicherheit un
 - Dazu Futter und was deine Haustiere sonst für diese Zeit brauchen
 - Bargeld: insgesamt 800 € pro Person
 
-**Etwa 450-520 €.** Jede weitere Person: etwa 95 € mehr.
+**Etwa 445-515 €.** Jede weitere Person: etwa 95 € mehr.
 :::
 
 Wie weit der Strom reicht: Ein Handyakku fasst etwa 15-20 Wh. Eine Powerbank mit 20.000 mAh fasst etwa 74 Wh, das sind nach Verlusten etwa 3-4 volle Handyladungen.

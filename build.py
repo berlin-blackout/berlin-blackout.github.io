@@ -173,13 +173,13 @@ def variant(md, offline):
 def page_html(meta, body, name, lang, prefix, offline=False, key=None):
     t = L10N[lang]
     current = ' aria-current="page"'
-    home = "Start%20here.html" if offline else "index.html"   # the start page's name inside the zip
+    home = "Start%20here.html" if offline else "./"   # front pages are linked as folders, so addresses end in "/"
     nav = " ".join(f'<a href="{home if href == "index.html" else href}"{current if href == name + ".html" else ""}>{text}</a>'
                    for href, text in NAV)
     alt = ""
     if not offline:   # the same page in the other language
         other, oname = counterpart(lang, key or name)
-        ohref = prefix + LANGS[other] + oname + ".html"
+        ohref = (prefix + LANGS[other] or "./") if oname == "index" else prefix + LANGS[other] + oname + ".html"
         nav += f'<a class="lang" href="{ohref}" hreflang="{other}" lang="{other}">{t["switch"]}</a>'
         alt = f'\n<link rel="alternate" hreflang="{other}" href="{ohref}">'
     checked = fmt_date(meta["checked"], lang)
@@ -272,7 +272,8 @@ def check():
             for href in re.findall(r'(?:href|src)="([^"]+)"', page.read_text(encoding="utf-8")):
                 href = html.unescape(href)
                 if is_local(href) and not href.startswith("#"):
-                    target = (page.parent / re.split(r"[?#]", href)[0]).resolve()
+                    path = re.split(r"[?#]", href)[0]
+                    target = (page.parent / (path + "index.html" if path.endswith("/") else path)).resolve()
                     if not target.exists():
                         bad.append(f"{outdir}{page.name}: {href}")
     rights = (ROOT / "downloads/RIGHTS.md").read_text(encoding="utf-8")

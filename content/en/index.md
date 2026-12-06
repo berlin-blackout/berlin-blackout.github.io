@@ -63,11 +63,11 @@ The basics for the first three days.
 - Power bank, 20,000 mAh (about 3-4 phone charges), charged: €30
 - Drinking water, 10 litres: €5
 - Food you can eat cold for 3 days (tins, oats, nuts, peanut butter, crackers, dried fruit, chocolate): €15
-- Wet wipes, hand sanitiser, heavy-duty bin bags (about 60 litres), women's sanitary products: €10
+- Wet wipes, hand sanitiser, heavy-duty bin bags (about 60 litres), women's sanitary products: €5
 - Plus any food or supplies your pets need for the same time
 - Cash in small notes: €300 per person (not counted in the total)
 
-**About €90.** Each extra person: about €20 more for food and water.
+**About €85.** Each extra person: about €20 more for food and water.
 :::
 
 ::: level
@@ -82,7 +82,7 @@ More water, food and power. Everything in level 1, plus:
 - Plus any food or supplies your pets need for the same time
 - Cash: €500 per person in all
 
-**About €155.** Each extra person: about €45 more.
+**About €150.** Each extra person: about €45 more.
 :::
 
 ::: level
@@ -102,7 +102,7 @@ Two weeks of water and food, plus a way to cook, stay safe and recharge. Everyth
 - Plus any food or supplies your pets need for the same time
 - Cash: €800 per person in all
 
-**About €450-520.** Each extra person: about €95 more.
+**About €445-515.** Each extra person: about €95 more.
 :::
 
 How far power goes: a phone battery holds about 15-20 Wh. A 20,000 mAh power bank holds about 74 Wh, which is about 3-4 full phone charges after losses.

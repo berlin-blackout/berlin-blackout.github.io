@@ -4,7 +4,7 @@ short: Mehr
 checked: 2026-12-06
 ---
 
-<p class="lead">Zusätzliches für alle, die tiefer einsteigen wollen. Für das Wichtigste auf der [Startseite](index.html) brauchst du nichts davon.</p>
+<p class="lead">Zusätzliches für alle, die tiefer einsteigen wollen. Für das Wichtigste auf der [Startseite](./) brauchst du nichts davon.</p>
 
 ## Kommunizieren ohne Internet {#funk}
 

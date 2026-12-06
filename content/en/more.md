@@ -4,7 +4,7 @@ short: More
 checked: 2026-12-06
 ---
 
-<p class="lead">Extra material for people who want to go further. You don't need any of it for the basics on the [front page](index.html).</p>
+<p class="lead">Extra material for people who want to go further. You don't need any of it for the basics on the [front page](./).</p>
 
 ## Communicating without internet {#comms}
 
