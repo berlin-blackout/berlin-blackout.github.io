@@ -82,7 +82,7 @@ More water, food and power. Everything in level 1, plus:
 - A second 20,000 mAh power bank (about 6-8 phone charges with both): €30
 - 10 more litres of water, 20 litres in all: €5
 - 4 more days of food, 7 days in all: €20
-- Water purification tablets with chlorine dioxide (for example Katadyn Micropur MP1), for when your stored water runs out. They also work against parasites. Not the silver-only kind, which only keeps clean water fresh: €15
+- Water purification tablets with chlorine dioxide, for when your stored water runs out. They also work against parasites. Not the silver-only kind, which only keeps clean water fresh: €15
 - Plus any food or supplies your pets need for the same time
 - Cash: €500 per person in all
 

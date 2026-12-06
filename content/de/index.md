@@ -82,7 +82,7 @@ Mehr Wasser, Essen und Strom. Alles aus Stufe 1, dazu:
 - Eine zweite Powerbank mit 20.000 mAh (mit beiden etwa 6-8 Handyladungen): 30 €
 - 10 Liter Wasser mehr, insgesamt 20 Liter: 5 €
 - Essen für 4 weitere Tage, insgesamt 7 Tage: 20 €
-- Tabletten zur Wasserentkeimung mit Chlordioxid (zum Beispiel Katadyn Micropur MP1), für wenn dein Wasservorrat aufgebraucht ist. Sie wirken auch gegen Parasiten. Nicht die mit nur Silber, die halten nur sauberes Wasser frisch: 15 €
+- Tabletten zur Wasserentkeimung mit Chlordioxid, für wenn dein Wasservorrat aufgebraucht ist. Sie wirken auch gegen Parasiten. Nicht die mit nur Silber, die halten nur sauberes Wasser frisch: 15 €
 - Dazu Futter und was deine Haustiere sonst für diese Zeit brauchen
 - Bargeld: insgesamt 500 € pro Person
 
