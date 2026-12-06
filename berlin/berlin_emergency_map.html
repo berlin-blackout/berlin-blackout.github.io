@@ -1551,6 +1551,17 @@ const MAP_W = 190, MAP_H = 105;   // mm, the printed map (#smap); the frame has 
 // the printed map names every street and the pumps stand apart. Wider, and
 // "Print my area" is greyed out until the reader zooms in.
 const MAX_FRAME_M = 2500;
+// ...and the narrowest: while the box is open the map cannot be zoomed in past
+// the level where it spans about 1 km (a couple of streets is no use on paper).
+// The map's own maxZoom limits every way of zooming (buttons, wheel, pinch,
+// double-tap, keyboard); it is put back when the box closes.
+const MIN_FRAME_M = 1000, MAP_MAX_ZOOM = map.getMaxZoom();
+function limitZoom() {
+  if (frameEl.hidden) return map.setMaxZoom(MAP_MAX_ZOOM);
+  const w = frameEl.getBoundingClientRect().width, lat = map.getCenter().lat * Math.PI / 180;
+  const z = Math.log2(40075016.7 * Math.cos(lat) / 256 * w / MIN_FRAME_M);
+  map.setMaxZoom(Math.min(MAP_MAX_ZOOM, Math.floor(z * 4) / 4));
+}
 let areaCode = "", areaLine = null, pmap = null, pBase = null, pLabels = null, pLayer = null, builtAt = 0;
 function plzRings(code) {
   return (PLZ_SHAPES[code] || []).map(r => {
@@ -1599,7 +1610,7 @@ function layoutFrame() {
 }
 function showFrame() {
   if (!frameEl.hidden) return;
-  frameEl.hidden = false; document.documentElement.classList.add("print-box"); layoutFrame(); checkFrame();
+  frameEl.hidden = false; document.documentElement.classList.add("print-box"); layoutFrame(); limitZoom(); checkFrame();
   closeNear(); lcEl.style.display = "none";   // the layer list would cover the frame; the Layers button still opens it on phones
 }
 function frameMetres() { const f = frameView(); return hav(f.centre.lat, f.bounds.getWest(), f.centre.lat, f.bounds.getEast()); }
@@ -1611,13 +1622,13 @@ function checkFrame() {
 }
 map.on("moveend zoomend", checkFrame);
 function hideFrame() {
-  frameEl.hidden = true; document.documentElement.classList.remove("print-box"); checkFrame();
+  frameEl.hidden = true; document.documentElement.classList.remove("print-box"); limitZoom(); checkFrame();
   if (!small()) lcEl.style.display = "";
   if (areaLine) map.removeLayer(areaLine);
   areaLine = null; areaCode = "";
 }
 frameEl.querySelector(".x").onclick = hideFrame;
-addEventListener("resize", () => { layoutFrame(); checkFrame(); });
+addEventListener("resize", () => { layoutFrame(); limitZoom(); checkFrame(); });
 // the framed area in map terms: its corners, centre and width in screen pixels
 function frameView() {
   const r = frameEl.getBoundingClientRect(), m = map.getContainer().getBoundingClientRect();
@@ -1703,9 +1714,13 @@ function buildSheet() {
     return inn.length ? inn.slice(0, max).map(([d, p]) => ({ d, p, label }))
       : all.slice(0, 1).map(([d, p]) => ({ out: true, d, p, label }));
   };
-  // pumps: all inside; with fewer than 3 inside, also the 3 nearest outside
-  const allPumps = nearestOf(lat, lng, ["pump"]), pumpsIn = allPumps.filter(inside).map(([d, p]) => ({ d, p }));
-  const pumpsOut = pumpsIn.length < 3 ? allPumps.filter(x => !inside(x)).slice(0, 3).map(([d, p]) => ({ out: true, d, p })) : [];
+  // Pumps: all inside, the usable ones first (not reported broken or locked).
+  // Every sheet shows or points to at least 5 usable pumps: if fewer are
+  // inside, the nearest usable ones outside are added, with edge arrows.
+  const usable = ([, p]) => !/^(Reported broken|Als defekt|Locked|Abgeschlossen)/.test(statusOf(p));
+  const allPumps = nearestOf(lat, lng, ["pump"]), inBox = allPumps.filter(inside), good = inBox.filter(usable).length;
+  const pumpsIn = inBox.filter(usable).concat(inBox.filter(x => !usable(x))).map(([d, p]) => ({ d, p }));
+  const pumpsOut = good < 5 ? allPumps.filter(x => !inside(x) && usable(x)).slice(0, 5 - good).map(([d, p]) => ({ out: true, d, p })) : [];
   const cents = pick(["centre"], 4);
   const others = [["hospital", "Hospital with A&E", AE], ["fire_station", "Fire station"], ["police", "Police"], ["pharmacy", "Pharmacy"]]
     .map(([k, l, ok]) => pick([k], 1, t(l), ok)[0]).filter(Boolean);
@@ -1729,7 +1744,7 @@ function buildSheet() {
     shown.forEach((it, i) => { it.n = i + 1; });
     const more = pumpsIn.length - np;
     sheet.querySelector(".pumps").innerHTML = "<h2>" + t(pumpsOut.length ? "Water: nearest street pumps" : "Water: street pumps on this map") + "</h2>" +
-      "<div class='plist' style='font-size:" + font + "pt;column-count:" + (pumpsOut.length ? 1 : cols) + "'>" + pl.map(pumpLine).join("") + "</div>" +
+      "<div class='plist' style='font-size:" + font + "pt;column-count:" + (pumpsOut.length ? (pl.length > 6 ? 2 : 1) : cols) + "'>" + pl.map(pumpLine).join("") + "</div>" +
       "<p class='note'>" + (more ? "<b>" + more + t(" more street pumps in the framed area are not shown here; zoom in to list them all.") + "</b> " : "") +
         t("About 30% of street pumps don't work. The water is unfiltered ground water: treat it by boiling or adding water purification tablets. Status as last recorded on OpenStreetMap.") +
         " " + t("Pump for about a minute before water comes.") + "</p>";
