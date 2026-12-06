@@ -10,17 +10,18 @@ title: "Getting ready: three levels, with prices"
 |---|---|---|---|
 | Battery or wind-up radio (FM) | €20 | ✓ | ✓ |
 | Torch or head torch that recharges by USB-C | €10 | ✓ | ✓ |
-| Power bank, charged | 20,000 mAh, about 4 phone charges, €30 | 40,000 mAh or two banks, about 8 charges, €55 | ✓ |
+| Power bank, charged | 20,000 mAh, about 4 phone charges, €30 | a second 20,000 mAh bank, about 8 charges with both, €60 | ✓ |
 | Drinking water | 10 l, €5 | 20 l, €10 | 40 l, €20 |
 | Food you can eat cold: tins, oats, nuts, peanut butter, crackers, dried fruit | 3 days, €15 | 7 days, €35 | 14 days, €70 |
 | Hygiene: wet wipes, hand sanitiser, heavy-duty bin bags (about 60 l), women's sanitary products | €10 | ✓ | ✓ |
 | Camping gas stove with 4-8 cartridges | | | €40 |
+| Hot-water bottle, filled with water heated on the stove | | | €10 |
 | Battery carbon monoxide (CO) alarm | | | €25 |
 | Power station of about 300 Wh (a week of phones, lights and radio), plus a small solar panel to refill it | | | €150-230 |
 | Water purification tablets | | | €10 |
 | Fire extinguisher, 2 kg powder (foam, €40-70, leaves far less mess indoors) | | | €15 |
-| **Total for one person** | **about €90** | **about €140** | **about €425-505** |
-| **Each extra person** | **+ €20** | **+ €45** | **+ €90** |
+| **Total for one person** | **about €90** | **about €145** | **about €440-520** |
+| **Each extra person** | **+ €20** | **+ €45** | **+ €100** |
 
 # Warnings
 

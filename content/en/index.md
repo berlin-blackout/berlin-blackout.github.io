@@ -70,11 +70,11 @@ The basics for the first three days.
 
 More water, food and power. Everything in level 1, plus:
 
-- A second power bank, or a 40,000 mAh one instead (about 8 phone charges): €25 more
+- A second 20,000 mAh power bank (about 8 phone charges with both): €30
 - 10 more litres of water, 20 litres in all: €5
 - 4 more days of food, 7 days in all: €20
 
-**About €140.** Each extra person: about €45 more.
+**About €145.** Each extra person: about €45 more.
 :::
 
 ::: level
@@ -85,12 +85,13 @@ Two weeks of water and food, plus a way to cook, stay safe and recharge. Everyth
 - 20 more litres of water, 40 litres in all: €10
 - 7 more days of food, 14 days in all: €35
 - Camping gas stove with 4-8 cartridges, for use outside only (open balcony or open air, never indoors): €40
+- Hot-water bottle, filled with water heated on the stove: €10
 - Battery carbon monoxide (CO) alarm: €25
 - Power station of about 300 Wh, plus a small solar panel to refill it: €150-230
 - Water purification tablets: €10
 - Fire extinguisher, 2 kg powder: €15 (a foam one, €40-70, makes far less mess indoors)
 
-**About €425-505.** Each extra person: about €90 more.
+**About €440-520.** Each extra person: about €100 more.
 :::
 
 Whatever level: warm bedding, cash in small notes, a week or two of any medicines you take, and somewhere warm to go that takes your pets.
