@@ -103,10 +103,11 @@ Wasser und Essen für zwei Wochen, dazu etwas zum Kochen, für die Sicherheit un
 - Kleines faltbares Solarpanel (etwa 20-30 W, USB), um die Powerbanks zu laden. Im Winter bringt es nur an sonnigen Tagen viel: 40 €
 - Powerstation mit etwa 300 Wh (eine Woche Handy, Licht und Radio; das Solarpanel kann sie langsam nachladen): 130-200 €
 - Feuerlöscher, 2-6 kg (Pulverlöscher sind billiger, 15 €, aber Schaumlöscher, 60 €, machen danach viel weniger Dreck)
+- Pfefferspray, verkauft als "Tierabwehr". Besitz ist erlaubt, gegen Menschen nur in Notwehr: 10 €
 - Dazu Futter und was deine Haustiere sonst für diese Zeit brauchen
 - Bargeld: insgesamt 800 € pro Person
 
-**Etwa 445-515 €.** Jede weitere Person: etwa 95 € mehr.
+**Etwa 455-525 €.** Jede weitere Person: etwa 95 € mehr.
 :::
 
 Wie weit der Strom reicht: Ein Handyakku fasst etwa 15-20 Wh. Eine Powerbank mit 20.000 mAh fasst etwa 74 Wh, das sind nach Verlusten etwa 3-4 volle Handyladungen.
