@@ -1,0 +1,14 @@
+# The download for phones: only what a normal person opens, plus the licence texts the law requires.
+# One file per line; "repo path -> path in the zip" renames. The pack command fails if a file is missing.
+start-offline.html -> Start here.html
+style.css
+berlin/berlin_emergency_map.html
+berlin/manifest.webmanifest
+berlin/sw.js
+berlin/icon-192.png
+berlin/icon-512.png
+downloads/blackout-print-sheet.pdf
+downloads/three-levels.pdf
+downloads/case-study-jan-2026.pdf
+content/licences.txt -> licences/about-these-files.txt
+berlin/LEAFLET-LICENSE.txt -> licences/leaflet-licence.txt

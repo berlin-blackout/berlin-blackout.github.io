@@ -1,0 +1,11 @@
+@page { size: A4; margin: 11mm 13mm; }
+body { font-family: Helvetica, Arial, sans-serif; font-size: 9.3pt; line-height: 1.28; color:#111; }
+header h1.title { font-size: 19pt; margin: 0 0 2px; }
+h1 { font-size: 12pt; margin: 10px 0 2px; border-bottom: 1.5px solid #c0392b; padding-bottom: 2px; }
+p { margin: 4px 0; } ul { margin: 3px 0; padding-left: 16px; } li { margin: 2px 0; }
+.sub { color:#555; margin-top:0; } .src { color:#666; font-size: 8pt; margin-top: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 9.5pt; } th, td { border: 1px solid #999; padding: 7px 6px; text-align: left; vertical-align: top; }
+td:first-child { width: 45%; } thead { display: none; }
+table { page-break-inside: avoid; }
+h1.sheet { font-size: 15pt; border-bottom: none; margin-top: 4px; }
+h2 { font-size: 11pt; margin: 8px 0 2px; border-bottom: 1px solid #c0392b; padding-bottom: 1px; }

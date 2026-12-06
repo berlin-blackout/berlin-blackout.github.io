@@ -1,0 +1,29 @@
+key	target	description
+bbk	https://www.ettlingen.de/site/Ettlingen-2021/get/params_E1441149346_Dattachment/3856928/BBK-Planning-ahead-for-crises-and-disasters_English%20November%202025.pdf	BBK (German federal civil protection office): Planning ahead for crises and disasters, English, Nov 2025. Copy on the city of Ettlingen's website; BBK does not allow copies here
+bbk-de	https://www.bbk.bund.de/SharedDocs/Downloads/DE/Mediathek/Publikationen/Buergerinformationen/stromausfall-vorsorge-selbsthilfe.pdf?__blob=publicationFile&v=17	BBK: Stromausfall, Vorsorge und Selbsthilfe (German, 2026)
+bbk-meds	https://www.bbk.bund.de/EN/Prepare-for-disasters/Personal-Preparedness/Medicine-cabinet/medicine-cabinet_node.html	BBK: Medicine cabinet, what to keep at home (English web page)
+fema-outage	downloads/FEMA_Power_Outage_sheet.pdf	FEMA: Be prepared for a power outage, Dec 2023 (US government work)
+fema-ready	downloads/FEMA_Are_You_Ready_2020.pdf	FEMA: Are You Ready? Preparedness guide, 2020 (US government work)
+cdc-water	downloads/CDC_Make_Water_Safe_During_Emergency.pdf	CDC: Make water safe during an emergency, 2022 (US government work)
+cdc-co	downloads/CDC_Carbon_Monoxide_Fact_Sheet.pdf	CDC: Carbon monoxide poisoning fact sheet, one page (US government work)
+food-charts	downloads/FoodSafetyGov_Food_Safety_During_Power_Outage.pdf	FoodSafety.gov: Food safety during a power outage, fridge and freezer charts, 2024 (US government work)
+fda-insulin	downloads/FDA_Insulin_Storage_and_Switching.pdf	US FDA: Insulin storage and switching between products in an emergency, 2026 (US government work)
+cdc-disab	https://www.cdc.gov/disability-emergency-preparedness/people-with-disabilities/build-a-kit.html	CDC: Emergency kit and plan for people with disabilities (web page)
+twin-bucket	downloads/RDPO_Twin_Bucket_Emergency_Toilet.pdf	RDPO (Portland, US): Emergency toilet, twin bucket system, one-page flyer
+who-dwm	downloads/WHO_Doing_What_Matters_2020.pdf	WHO: Doing What Matters in Times of Stress, an illustrated guide, 2020 (CC BY-NC-SA 3.0 IGO)
+wtnd	https://languages.hesperian.org/pages/en/pdf.html	Hesperian: Where There Is No Doctor (2025) and Where There Is No Dentist (2024), free chapter PDFs
+erc	https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf	European Resuscitation Council: Guidelines 2025 for Everyone, CPR and first aid
+msf	https://medicalguidelines.msf.org/sites/default/files/pdf/guideline-339-en.pdf	MSF: Essential Drugs, practical guidelines, a reference for health workers
+akfs	https://doi.org/10.5281/zenodo.20284970	AKFS / FU Berlin: survey of residents after the January 2026 blackout, full report (German, 2026)
+kiwix-apps	https://get.kiwix.org/en/solutions/applications/	Kiwix: free app that reads offline Wikipedia and other offline libraries
+kiwix-library	https://browse.library.kiwix.org/	Kiwix library: offline Wikipedia and other collections to download
+map	berlin/berlin_emergency_map.html	Offline map of Berlin: emergency centres, street pumps, hospitals, fire and police stations, pharmacies, supermarkets. © OpenStreetMap contributors, ODbL
+kat-csv	berlin/kat_leuchttuerme.csv	berlin.de list of Katastrophenschutz-Leuchttürme and info points as a table (Nov 2026)
+pumps-csv	berlin/notbrunnen_osm.csv	Street pumps in Berlin, © OpenStreetMap contributors, ODbL (Nov 2026)
+pumps-gpx	berlin/notbrunnen_hand_pumps.gpx	Same pumps as GPX, for offline map apps such as Organic Maps or OsmAnd (© OpenStreetMap contributors, ODbL)
+levels	downloads/three-levels.pdf	Getting ready: three levels, with prices (1 page)
+case	downloads/case-study-jan-2026.pdf	Berlin, January 2026: what a five-day blackout was like (1 page)
+radio	downloads/berlin-radio-frequencies-winter-2026-27.pdf	Berlin radio frequencies, winter 2026-27 (2 pages)
+rights	downloads/RIGHTS.md	Licence and source of every file offered for download
+print	downloads/blackout-print-sheet.pdf	Berlin blackout: what to do (numbers, the first 48 hours, making water safe)
+leaflet	berlin/LEAFLET-LICENSE.txt	Leaflet 1.9.4 licence (BSD 2-clause)

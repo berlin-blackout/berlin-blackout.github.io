@@ -1,0 +1,28 @@
+# Keeps the "offline-pack" release up to date: on every change to main, builds the download for phones
+# from the file list in content/pack.txt and uploads it with its dated list of checksums.
+# The build fails if a file promised in content/pack.txt is missing or has no entry in downloads/RIGHTS.md.
+name: offline pack
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: offline-pack
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the zip
+        run: python3 -I build.py pack dist
+      - name: Upload to the offline-pack release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view offline-pack >/dev/null 2>&1 || gh release create offline-pack --title "Offline pack" \
+            --notes "The Blackout Berlin map, emergency sheet and shopping list as one download for phones. Rebuilt on every change. Unzip it and open \"Start here.html\"."
+          gh release upload offline-pack dist/blackout-berlin-offline.zip dist/blackout-berlin-offline-MANIFEST.txt --clobber

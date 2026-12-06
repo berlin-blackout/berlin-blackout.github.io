@@ -1,0 +1,96 @@
+---
+title: "Blackout in Berlin"
+short: Home
+checked: 2026-12-06
+---
+
+<p class="lead">Three things to get ready for a power cut that lasts hours or days.</p>
+
+::: choice
+[Print the emergency sheet](src:print){.big}
+
+What to do in a blackout, how to make water safe, and the emergency numbers and radio stations. {{pages:downloads/blackout-print-sheet.pdf}} pages.
+:::
+
+<!-- online -->
+::: choice
+[Save it all on your phone]({{zip_url}}){.big}
+
+One download (about {{zip_size}}) with the map of Berlin, the emergency sheet and the shopping list. Works without internet: open the downloaded file, then "Start here". Or just open [the map](src:map) and add it to your home screen.
+:::
+<!-- /online -->
+<!-- offline -->
+::: choice
+[Open the map](src:map){.big}
+
+Emergency centres, water pumps, hospitals, fire and police stations near you. Works without internet.
+:::
+<!-- /offline -->
+
+::: choice
+[Shopping list](#shopping){.big}
+
+What to buy for three days, a week or ten days, with prices.
+:::
+
+## What it was like in January 2026
+
+- A terrorist arson attack cut power to about 100,000 people (45,000 households) in south-west Berlin for nearly five days, in winter.
+- Heating stopped with the power, because gas boilers and district heating need electricity for their pumps and controls. Some homes fell below 5 °C, and cold was the main reason people left home.
+- Mobile phones, internet and landlines failed together. The first estimate said power would be back the same day.
+- Many people had no battery radio, power bank or camping stove, and missed them. Almost half got their news from the radio, second only to friends and neighbours.
+- Electric shutters, doorbells and local supermarkets stopped working. In tall buildings, upper floors lost water.
+- Food was not a problem, because supermarkets in the rest of Berlin were open as normal. If a bigger part of Berlin, or the whole city, lost power, that could be very different.
+- 59% stayed at home, 39% went to friends or family for a while, 13% to a hotel (about €70 a night, paid upfront). None slept in an official shelter.
+- One elderly person died, but whether their death was directly due to the blackout is unclear.
+
+<p class="more">[More on January 2026 (1 page)](src:case)</p>
+
+## Shopping list {#shopping}
+
+Start with level 1. It covers a short blackout like Berlin's in January 2026. Prices are rough German prices in December 2026, for one person.
+
+::: level
+### Level 1: three days
+
+- Battery or wind-up FM radio: €20
+- Torch or head torch that recharges by USB-C: €10
+- Power bank, 20,000 mAh (about 4 phone charges), charged: €30
+- Drinking water, 10 litres: €5
+- Food you can eat cold for 3 days (tins, oats, nuts, peanut butter, crackers, dried fruit): €15
+
+**About €80.** Each extra person: about €20 more for food and water.
+:::
+
+::: level
+### Level 2: one week
+
+Level 1, plus:
+
+- A second power bank, or a 40,000 mAh one instead (about 8 phone charges): €25 more
+- 10 more litres of water, 20 litres in all: €5
+- 4 more days of food, 7 days in all: €20
+- Wet wipes, hand sanitiser, strong bin bags (about 60 litres), tampons or pads if used: €10
+
+**About €140.** Each extra person: about €45 more.
+:::
+
+::: level
+### Level 3: ten days
+
+Level 2, plus:
+
+- 10 more litres of water, 30 litres in all: €5
+- 3 more days of food, 10 days in all: €15
+- Camping gas stove with 4-8 cartridges, for use outside only (open balcony or open air, never indoors): €40
+- Battery carbon monoxide (CO) alarm: €25
+- Power station of about 300 Wh, plus a small solar panel to refill it: €150-230
+- Water purification tablets: €10
+- Fire extinguisher, 2 kg powder: €15 (a foam one, €40-70, makes far less mess indoors)
+
+**About €400-480.** Each extra person: about €65 more.
+:::
+
+Whatever level: warm bedding, cash in small notes, a week or two of any medicines you take, and somewhere warm to go that takes your pets.
+
+<p class="more">[The shopping list as a page to print](src:levels)</p>

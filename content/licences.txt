@@ -1,0 +1,12 @@
+About these files
+
+The emergency sheet, the shopping list and the January 2026 sheet were written for
+blackout-berlin.github.io with an AI model (Claude) and were not reviewed by experts.
+Print them and pass them on freely.
+
+The map uses OpenStreetMap data, (c) OpenStreetMap contributors, available under the
+Open Database License (ODbL): https://www.openstreetmap.org/copyright
+The emergency centres come from the Berlin Senate's public list (November 2026).
+The map is drawn with Leaflet; its licence is in leaflet-licence.txt in this folder.
+
+Where every file comes from: https://github.com/blackout-berlin/blackout-berlin.github.io/blob/main/downloads/RIGHTS.md
