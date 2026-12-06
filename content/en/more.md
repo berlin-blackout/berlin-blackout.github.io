@@ -15,14 +15,14 @@ When mobile networks and internet fail, these still work between people nearby. 
   - Test: send `test` in the `#test` channel; Berlin bots reply with the route your message took.
   - For your own group, use direct messages or a private channel; hashtag channels are public.
   - Save the app and firmware offline and turn off auto-update, so an update can't break it when you need it.
-  - To see the network live, search for "MeshMapper Berlin" (coverage) or "LetsMesh analyzer" (messages). Questions go to the Berlin mesh forum, chaosmesh; meetups are at c-base.
+  - See the network live: [Berlin coverage map](https://ber.meshmapper.net/), [Berlin messages](https://analyzer.letsmesh.net/packets?region=BER). Ask questions on the [Berlin mesh forum](https://forum.chaosmesh.net/); meetups are at c-base.
 - **Bitchat** (free app, iPhone and Android) sends messages over Bluetooth from phone to phone. Every phone running it passes messages on, so it reaches a building or a few streets, further where many people use it. Install it before you need it.
 - **Briar** (free, Android only) does the same over Bluetooth and Wi-Fi, with good security.
 - **PMR446 walkie-talkies** (about €30-50 a pair, no licence needed) do voice, over a few hundred metres to a couple of kilometres. The simplest choice for staying in touch on a supply run.
 
 ## Offline Wikipedia {#wikipedia}
 
-Install the free Kiwix app. In the app, download "Wikipedia medicine" (about 1 GB, text only) or the most-read Wikipedia articles (about 2.6 GB). They work without internet.
+Install the free [Kiwix app](src:kiwix-apps). In the app, or at [library.kiwix.org](src:kiwix-library), download "Wikipedia medicine" (about 1 GB, text only) or the most-read Wikipedia articles (about 2.6 GB). They work without internet.
 
 ## Map data {#data}
 
