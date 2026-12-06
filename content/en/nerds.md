@@ -20,6 +20,13 @@ When mobile networks and internet fail, these still work between people nearby. 
 - **Bitchat** (free app, iPhone and Android) sends messages over Bluetooth from phone to phone. Every phone running it passes messages on, so it reaches a building or a few streets, further where many people use it. Install it before you need it.
 - **Briar** (free, Android only) does the same over Bluetooth and Wi-Fi, with good security.
 
+## Power without the grid {#power}
+
+- **A balcony solar kit** (Balkonkraftwerk) is two panels and a small inverter that plugs into a normal socket, about €200-350 new. On a sunny balcony without shade it saves roughly €70-120 a year on your bill, so it pays for itself in a few years. Tenants have had a right to one since 2024, but ask your landlord first, and register it online in the Marktstammdatenregister (free).
+- **The catch:** in a blackout the inverter switches itself off, by law, so the kit alone gives you no power when the grid is down.
+- **For a blackout,** unplug one panel from the inverter and connect it to a portable power station (Jackery, EcoFlow, Anker and similar). Check the station's solar input first: balcony panels give about 37-50 volts, so it needs an input that takes up to about 60 V. Many stations of 500 Wh and up do; small ones often take only up to 28 V. Some balcony batteries also have an emergency socket that works without the grid.
+- **Winter:** in December a panel makes only about a tenth of its summer output, so keep the station charged from the socket while you can.
+
 ## Offline Wikipedia {#wikipedia}
 
 Install the free [Kiwix app](src:kiwix-apps). In the app, or at [library.kiwix.org](src:kiwix-library), download "Wikipedia medicine" (about 1 GB, text only) or the most-read Wikipedia articles (about 2.6 GB). They work without internet.

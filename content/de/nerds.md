@@ -20,6 +20,13 @@ Wenn Mobilfunk und Internet ausfallen, funktionieren diese Wege zwischen Mensche
 - **Bitchat** (kostenlose App, iPhone und Android) schickt Nachrichten per Bluetooth von Handy zu Handy. Jedes Handy mit der App gibt Nachrichten weiter. So reicht es über ein Haus oder ein paar Straßen, weiter, wo viele die App haben. Installier sie, bevor du sie brauchst.
 - **Briar** (kostenlos, nur Android) macht dasselbe über Bluetooth und WLAN, mit guter Sicherheit.
 
+## Strom ohne Netz {#strom}
+
+- **Ein Balkonkraftwerk** besteht aus zwei Solarmodulen und einem kleinen Wechselrichter, der in eine normale Steckdose kommt, neu etwa 200-350 €. Auf einem sonnigen Balkon ohne Schatten spart es grob 70-120 € im Jahr an Stromkosten und hat sich so nach ein paar Jahren bezahlt gemacht. Als Mieter hast du seit 2024 ein Recht darauf, frag aber vorher deinen Vermieter und melde die Anlage online im Marktstammdatenregister an (kostenlos).
+- **Der Haken:** Bei einem Stromausfall schaltet sich der Wechselrichter ab, so will es das Gesetz. Das Balkonkraftwerk allein liefert also keinen Strom, wenn das Netz weg ist.
+- **Für einen Stromausfall** steckst du ein Modul vom Wechselrichter ab und schließt es an eine Powerstation an (Jackery, EcoFlow, Anker und ähnliche). Prüf vorher den Solareingang: Balkonmodule liefern etwa 37-50 Volt, die Powerstation muss also bis etwa 60 V vertragen. Viele Geräte ab 500 Wh können das, kleine oft nur bis 28 V. Manche Balkonspeicher haben auch eine Notstromsteckdose, die ohne Netz funktioniert.
+- **Winter:** Im Dezember liefert ein Modul nur etwa ein Zehntel seiner Sommerleistung. Lade die Powerstation also an der Steckdose, solange das geht.
+
 ## Wikipedia offline {#wikipedia}
 
 Installier die kostenlose [Kiwix-App](src:kiwix-apps). Lade in der App oder auf [library.kiwix.org](src:kiwix-library) "Wikipedia medicine" (etwa 1 GB, nur Text) oder die meistgelesenen Wikipedia-Artikel (etwa 2,6 GB) herunter. Beide sind auf Englisch und funktionieren ohne Internet.
