@@ -92,7 +92,7 @@ Two weeks of water and food, plus a way to cook, stay safe and recharge. Everyth
 - Battery carbon monoxide (CO) alarm: €15
 - Small foldable solar panel (about 20-30 W, USB) to recharge the power banks. In winter it only gives much on sunny days: €40
 - Power station of about 300 Wh (a week of phones, lights and radio; the solar panel can refill it slowly): €130-200
-- Fire extinguisher (2-6 kg): powder is cheaper (about €15), but foam (about €60) is much easier to clean up after
+- Fire extinguisher, 2-6 kg (powder is cheaper, €15, but foam ones, €60, are much easier to clean up after)
 - Plus any food or supplies your pets need for the same time
 
 **About €450-520.** Each extra person: about €95 more.
