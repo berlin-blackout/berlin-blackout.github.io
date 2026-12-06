@@ -53,14 +53,16 @@ What to buy for three days, one week or two weeks, with prices.
 
 ## What the January 2026 Lichterfelde blackout was like
 
-- A terrorist arson attack cut power to about 100,000 people (45,000 households) in south-west Berlin for nearly five days, in winter.
+- A terrorist attack cut power to about 100,000 people in south-west Berlin for nearly five days, in winter. The official estimates were very inaccurate: the first said power would be back within a day.
 - Heating stopped with the power, because gas boilers and district heating need electricity for their pumps and controls. Some homes fell below 5 °C, and cold was the main reason people left home.
-- Mobile phones, internet and landlines failed together. The first estimate said power would be back the same day.
+- Mobile phones, internet and landlines failed together.
 - Many people had no battery radio, power bank or camping stove, and missed them. Almost half got their news from the radio, second only to friends and neighbours.
 - Electric shutters, doorbells and local supermarkets stopped working. In tall buildings, upper floors lost water.
 - Food was not a problem, because supermarkets in the rest of Berlin were open as normal. If a bigger part of Berlin, or the whole city, lost power, that could be very different.
 - 59% stayed at home, 39% went to friends or family for a while, 13% to a hotel (about €70 a night, paid upfront). None slept in an official shelter.
 - One elderly person died, but whether their death was directly due to the blackout is unclear.
+- On the third day the army arrived to bring diesel for the emergency generators and help hand out food, which in the end was hardly needed.
+- If a larger part of Berlin, or the whole city, lost power, help would be spread much thinner. This one area, about 4% of Berlin, already tied up half of Berlin's fire brigade.
 
 <p class="more">[More on January 2026 (1 page)](src:case)</p>
 
