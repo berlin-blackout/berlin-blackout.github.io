@@ -7,7 +7,7 @@ title: "Stromausfall in Berlin: die ersten 48 Stunden"
 - **Nur bei dir?** Schau aus dem Fenster und in den Sicherungskasten. Ist auch die Straße dunkel, ist der Ausfall größer.
 - **Licht:** Taschen- und Stirnlampen, keine Kerzen. Kerzen verursachen Brände.
 - **Ausschalten:** Herd, Backofen, Bügeleisen, Heizlüfter und alles, was einen Brand auslösen kann, wenn der Strom zurückkommt. Lass eine Lampe an, damit du merkst, wann er wieder da ist.
-- **Jetzt Wasser abfüllen,** solange es noch läuft: saubere Flaschen und Töpfe zum Trinken, Badewanne und Eimer zum Spülen und Waschen, beides getrennt. Wie lange, weiß niemand. Im Hochhaus hängt es oben oft an elektrischen Pumpen und kann sofort weg sein; unten kommt meist weiter kaltes Wasser, solange die Leitung in der Straße Druck hat.
+- **Jetzt Wasser abfüllen,** solange es noch läuft: saubere Flaschen und Töpfe zum Trinken, Badewanne und Eimer zum Spülen und Waschen, beides getrennt. Niemand weiß, wie lange noch Wasser aus dem Hahn kommt. In Hochhäusern brauchen die oberen Stockwerke oft elektrische Pumpen, dort kann das Wasser sofort ausfallen; unten kommt meist weiter kaltes Wasser, solange die Leitung in der Straße Druck hat.
 - **Kühl- und Gefrierschrank:** zu lassen. Ein geschlossener Kühlschrank bleibt etwa 4 Stunden kalt, ein voller Gefrierschrank etwa 48, ein halb voller etwa 24.
 - **Handy:** Energiesparmodus an, Helligkeit runter, SMS statt Anrufe. Das Netz hält vielleicht Minuten, vielleicht Stunden.
 - **Ruf nicht 112 oder 110 an, um den Stromausfall zu melden.** Halte die Leitungen für Notfälle frei.
@@ -50,7 +50,7 @@ Zentralheizung, Fernwärme, Gastherme und Elektroheizung brauchen Strom, meist f
 
 # Gesundheit und Medikamente
 
-- **Medikamentenliste** pro Person auf Papier: Wirkstoff, Dosis, Allergien, Arzt, Apotheke. Dazu 1-2 Wochen Vorrat.
+- **Medikamentenliste** pro Person auf Papier: Wirkstoff, Dosis, Allergien, Arzt, Apotheke. Dazu ein Vorrat deiner regelmäßigen Medikamente für 1-2 Wochen.
 - **Insulin:** Viele Sorten halten bei Raumtemperatur etwa 28 Tage, je nach Produkt. Schau in den Beipackzettel.
 - **Medizinische Geräte, die Strom brauchen** (Sauerstoff, Beatmung, Dialyse): Vereinbare vorher mit dem Anbieter einen Notstrom- und Notfallplan. Hol bei einem Ausfall früh Hilfe, bevor die Akkus leer sind; bei Lebensgefahr 112. Leuchttürme bieten keine Pflege und keinen Strom für Geräte.
 - **Unterkühlung:** unkontrolliertes Zittern, Stolpern, Verwirrtheit, verwaschene Sprache, ungewöhnliche Schläfrigkeit. Bei den letzten drei: 112 anrufen, ohne Telefon Hilfe holen. Langsam aufwärmen; warme, süße Getränke nur, wenn die Person ganz wach ist und schlucken kann.

@@ -32,7 +32,7 @@ Was du für drei Tage, eine Woche oder zwei Wochen kaufen solltest, mit Preisen.
 
 ## So war der Stromausfall im Januar 2026 in Lichterfelde
 
-- Ein [Terroranschlag](https://en.wikipedia.org/wiki/2026_arson_attack_on_the_Berlin_power_grid) hat im Winter rund 100.000 Menschen im Südwesten Berlins fünf Tage lang den Strom abgeschnitten. Die offiziellen Prognosen lagen weit daneben: Laut der ersten sollte der Strom innerhalb eines Tages wieder da sein.
+- Ein [Terroranschlag](https://en.wikipedia.org/wiki/2026_arson_attack_on_the_Berlin_power_grid) unterbrach im Winter für rund 100.000 Menschen im Südwesten Berlins fünf Tage lang die Stromversorgung. Die offiziellen Prognosen lagen weit daneben: Laut der ersten sollte der Strom innerhalb eines Tages wieder da sein.
 - Mit dem Strom fiel die Heizung aus, denn Gasthermen und Fernwärme brauchen Strom für Pumpen und Steuerung. Manche Wohnungen kühlten auf unter 5 °C ab, und die Kälte war der Hauptgrund, warum Menschen ihre Wohnung verließen.
 - Handynetz, Internet und Festnetz fielen gleichzeitig aus.
 - Vielen fehlten ein Batterieradio, eine Powerbank oder ein Campingkocher. Fast die Hälfte bekam ihre Nachrichten übers Radio. Nur Freunde und Nachbarn waren eine häufigere Quelle.

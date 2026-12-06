@@ -2,7 +2,7 @@
 title: "Berlin, Januar 2026: So war ein fünftägiger Stromausfall"
 ---
 
-<p class="sub">Am 3. Januar 2026 legte ein [terroristischer Brandanschlag auf das Berliner Stromnetz](https://en.wikipedia.org/wiki/2026_arson_attack_on_the_Berlin_power_grid) in Lichterfelde den Strom für mehr als 45.000 Haushalte in Nikolassee, Wannsee, Zehlendorf und Lichterfelde lahm, im Winter, für fünf Tage (3. bis 7. Januar). Heizung, Handynetz, Internet und Festnetz fielen mit aus. Forschende der Freien Universität Berlin [befragten in den zwei Wochen danach 600 Betroffene](https://zenodo.org/records/20284970).</p>
+<p class="sub">Am 3. Januar 2026 legte ein [terroristischer Brandanschlag auf das Berliner Stromnetz](https://en.wikipedia.org/wiki/2026_arson_attack_on_the_Berlin_power_grid) in Lichterfelde die Stromversorgung von mehr als 45.000 Haushalten lahm. Betroffen waren Nikolassee, Wannsee, Zehlendorf und Lichterfelde, im Winter, fünf Tage lang (3. bis 7. Januar). Heizung, Handynetz, Internet und Festnetz fielen mit aus. Forschende der Freien Universität Berlin [befragten in den zwei Wochen danach 600 Betroffene](https://zenodo.org/records/20284970).</p>
 
 # Das eigentliche Problem war die Kälte
 

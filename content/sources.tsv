@@ -15,7 +15,7 @@ msf	https://medicalguidelines.msf.org/sites/default/files/pdf/guideline-339-en.p
 akfs	https://doi.org/10.5281/zenodo.20284970	AKFS / FU Berlin: survey of residents after the January 2026 blackout, full report (German, 2026)
 kiwix-apps	https://get.kiwix.org/en/solutions/applications/	Kiwix: free app that reads offline Wikipedia and other offline libraries
 kiwix-library	https://browse.library.kiwix.org/	Kiwix library: offline Wikipedia and other collections to download
-map	berlin/berlin_emergency_map.html	Offline map of Berlin: emergency centres, street pumps, hospitals, fire and police stations, pharmacies, supermarkets. © OpenStreetMap contributors, ODbL
+map	berlin/berlin_emergency_map.html?lang=en	Offline map of Berlin: emergency centres, street pumps, hospitals, fire and police stations, pharmacies, supermarkets. © OpenStreetMap contributors, ODbL
 kat-csv	berlin/kat_leuchttuerme.csv	berlin.de list of Katastrophenschutz-Leuchttürme and info points as a table (Nov 2026)
 pumps-csv	berlin/notbrunnen_osm.csv	Street pumps in Berlin, © OpenStreetMap contributors, ODbL (Nov 2026)
 pumps-gpx	berlin/notbrunnen_hand_pumps.gpx	Same pumps as GPX, for offline map apps such as Organic Maps or OsmAnd (© OpenStreetMap contributors, ODbL)
