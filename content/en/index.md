@@ -86,12 +86,12 @@ Two weeks of water and food, plus a way to cook, stay safe and recharge. Everyth
 - 7 more days of food, 14 days in all: €35
 - Camping gas stove with 4-8 cartridges, for use outside only (open balcony or open air, never indoors): €40
 - Hot-water bottle, filled with water heated on the stove: €10
-- Battery carbon monoxide (CO) alarm: €25
+- Battery carbon monoxide (CO) alarm: €15
 - Power station of about 300 Wh, plus a small solar panel to refill it: €150-230
 - Water purification tablets: €10
 - Fire extinguisher, 2 kg powder: €15 (a foam one, €40-70, makes far less mess indoors)
 
-**About €440-520.** Each extra person: about €100 more.
+**About €430-510.** Each extra person: about €100 more.
 :::
 
 Whatever level: warm bedding, cash in small notes, a week or two of any medicines you take, and somewhere warm to go that takes your pets.

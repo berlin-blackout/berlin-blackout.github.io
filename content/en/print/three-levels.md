@@ -16,11 +16,11 @@ title: "Getting ready: three levels, with prices"
 | Hygiene: wet wipes, hand sanitiser, heavy-duty bin bags (about 60 l), women's sanitary products | €10 | ✓ | ✓ |
 | Camping gas stove with 4-8 cartridges | | | €40 |
 | Hot-water bottle, filled with water heated on the stove | | | €10 |
-| Battery carbon monoxide (CO) alarm | | | €25 |
+| Battery carbon monoxide (CO) alarm | | | €15 |
 | Power station of about 300 Wh (a week of phones, lights and radio), plus a small solar panel to refill it | | | €150-230 |
 | Water purification tablets | | | €10 |
 | Fire extinguisher, 2 kg powder (foam, €40-70, leaves far less mess indoors) | | | €15 |
-| **Total for one person** | **about €90** | **about €145** | **about €440-520** |
+| **Total for one person** | **about €90** | **about €145** | **about €430-510** |
 | **Each extra person** | **+ €20** | **+ €45** | **+ €100** |
 
 # Warnings
