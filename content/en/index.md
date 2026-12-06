@@ -51,7 +51,7 @@ Emergency centres, water pumps, hospitals, fire and police stations near you. Wo
 What to buy for three days, one week or two weeks, with prices.
 :::
 
-## What it was like in January 2026
+## What the January 2026 Lichterfelde blackout was like
 
 - A terrorist arson attack cut power to about 100,000 people (45,000 households) in south-west Berlin for nearly five days, in winter.
 - Heating stopped with the power, because gas boilers and district heating need electricity for their pumps and controls. Some homes fell below 5 °C, and cold was the main reason people left home.
