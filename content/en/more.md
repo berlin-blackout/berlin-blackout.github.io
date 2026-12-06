@@ -20,19 +20,14 @@ When mobile networks and internet fail, these still work between people nearby. 
 - **Briar** (free, Android only) does the same over Bluetooth and Wi-Fi, with good security.
 - **PMR446 walkie-talkies** (about €30-50 a pair, no licence needed) do voice, over a few hundred metres to a couple of kilometres. The simplest choice for staying in touch on a supply run.
 
-## Official guides {#guides}
+## Further reading {#reading}
 
-These guides are not in the [download]({{zip_url}}), because their publishers don't allow copies. The download already has the radio card, the German government's two BBK brochures and the shorter official guides on food, water, carbon monoxide, the bucket toilet, insulin and stress.
+Links to the publishers' own sites.
 
-| File | What it is for |
-|---|---|
-| [BBK: Medicine cabinet](src:bbk-meds) (web page) | What medicines and first aid supplies to keep at home. |
-| [CDC: Emergency kit for people with disabilities](src:cdc-disab) (web page) | Planning for medical devices, mobility and care needs. |
-| [ERC: Guidelines for Everyone](src:erc) (PDF, about 17 MB) | CPR and first aid for anyone, from the European Resuscitation Council. |
-| [Hesperian: Where There Is No Doctor and Where There Is No Dentist](src:wtnd) (chapter PDFs) | Illness and injury when a doctor is hard to reach. |
-| [MSF: Essential Drugs](src:msf) (PDF, about 3 MB) | Medicines and doses. A reference for health workers. |
-| [AKFS: survey after the January 2026 blackout](src:akfs) (PDF, about 5 MB) | The full report behind the case study. German. |
-
+- [BBK: Medicine cabinet](src:bbk-meds): what medicines and first aid supplies to keep at home, from the German government.
+- [ERC: Guidelines for Everyone](src:erc) (PDF, about 17 MB): CPR and first aid for anyone, from the European Resuscitation Council.
+- [Where There Is No Doctor and Where There Is No Dentist](src:wtnd) (Hesperian, chapter PDFs): illness and injury when a doctor is hard to reach.
+- [The survey after the January 2026 blackout](src:akfs) (AKFS, PDF, about 5 MB, German): the full report behind our January 2026 page.
 
 ## Offline Wikipedia {#wikipedia}
 
