@@ -54,7 +54,7 @@ Start with level 1. Berlin's blackout in January 2026 lasted nearly five days, w
 
 The basics for the first three days.
 
-- Battery or wind-up FM radio: €20
+- FM battery radio (charged by USB-C, or wind-up): €20
 - Torch or head torch that recharges by USB-C: €10
 - Power bank, 20,000 mAh (about 3-4 phone charges), charged: €30
 - Drinking water, 10 litres: €5
