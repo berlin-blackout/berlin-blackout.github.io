@@ -6,7 +6,7 @@ checked: 2026-12-06
 
 <p class="lead">Extra material for people who want to go further. You don't need any of it for the basics on the [front page](index.html).</p>
 
-## Talking without internet {#comms}
+## Communicating without internet {#comms}
 
 When mobile networks and internet fail, these still work between people nearby. Set them up and test them now, with the people you'd want to reach.
 
