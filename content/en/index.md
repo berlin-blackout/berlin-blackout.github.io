@@ -4,7 +4,7 @@ short: Home
 checked: 2026-12-06
 ---
 
-<p class="lead">Three things to get ready for a power cut that lasts hours or days.</p>
+<p class="lead">Get ready for a power cut that lasts hours or days.</p>
 
 ::: choice
 [Print the emergency sheet](src:print){.big}
@@ -14,7 +14,13 @@ What to do in a blackout, how to make water safe, and the emergency numbers and 
 
 <!-- online -->
 ::: choice
-[Save it all on your phone]({{zip_url}}){.big}
+[Put the map on your phone](src:map){.big}
+
+Emergency help points, water pumps, hospitals, fire and police stations, and where you are. Open it, then add it to your home screen: it then works like an app, without internet. iPhone: in Safari, tap Share, then "Add to Home Screen". Android: in Chrome, tap the menu, then "Add to home screen" or "Install app". Open it once while online so it's saved.
+:::
+
+::: choice
+[Save everything on your phone]({{zip_url}}){.big}
 
 One download (about {{zip_size}}) with everything here: the map of Berlin, the emergency sheet, the shopping list, what January 2026 was like, the radio stations, and short official guides on water, food, carbon monoxide, emergency toilets, insulin and stress. Works without internet: open the downloaded file, then "Start here".
 :::
