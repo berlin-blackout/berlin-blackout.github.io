@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Builds the Berlin Blackout site from the Markdown in content/.
 
-  python3 build.py              -> the pages, English at the root and German in de/ (needs pandoc)
+  python3 build.py              -> the pages, English at the root and German in de/, the map app's documents in
+                                   berlin/docs/ and the release list in berlin/sw.js (needs pandoc)
   python3 build.py pdfs         -> the print sheets in downloads/ from content/<lang>/print/ (needs pandoc and WeasyPrint)
   python3 build.py check        -> every local link and download in the built pages exists
   python3 build.py pack OUT [LANG] -> OUT/berlin-blackout-offline.zip and OUT/berlin-blackout-offline-de.zip with their
@@ -11,8 +12,14 @@ Links to sources are written as [text](src:KEY) or [text](src:KEY#page=N) and re
 Local targets in sources.tsv are relative to the site root; the build adds "../" for pages in de/.
 Each language has its own print pages, PDFs and zip (L10N below). The zip (content/pack.txt) holds the PDFs and the map under plain numbered names, no web page.
 Pages are built on a laptop and committed; GitHub Pages serves them as they are.
+
+The map (berlin/berlin_emergency_map.html) is a home-screen web app. Its documents are built from the same print sheets
+into berlin/docs/<lang>/ (APP_DOCS), and its service worker berlin/sw.js precaches one release: the files in
+app_files() with their SHA-256, written by build() between the markers in sw.js. Edit the map by hand, then rebuild,
+or `check` fails because the release list no longer matches the files.
 """
 import csv
+import json
 import datetime
 import hashlib
 import html
@@ -57,6 +64,25 @@ L10N = {
         "manifest_head": "Berlin Blackout, Download fürs Handy, erstellt am {date}",
         "switch": "English", "checked": "Zuletzt geprüft am {date}.", "more": "Mehr für Nerds", "online": "Online unter",
     },
+}
+
+
+# The map app (berlin/): its own document pages, made from the print sheets, and the files its service worker keeps.
+APP = ROOT / "berlin"
+APP_DOCS = [("numbers", "_numbers.md"), ("first-48-hours", "first-48-hours.md"),
+            ("making-water-safe", "making-water-safe.md"), ("january-2026", "case-study-jan-2026.md")]
+APP_FIXED = ["berlin_emergency_map.html", "manifest.webmanifest", "manifest-de.webmanifest", "icon-192.png", "icon-512.png",
+             "docs/app.css"]
+APP_MAP = "berlin_emergency_map.html"
+SW_START, SW_END = "// ---- release (written by build.py) ----\n", "// ---- end of release ----\n"
+# Short names of the documents, as in the Documents list of the map (its DOCS list must use the same ones).
+APP_L10N = {
+    "en": {"names": {"numbers": "Emergency numbers and radio", "first-48-hours": "The first 48 hours",
+                     "making-water-safe": "Making water safe", "january-2026": "What January 2026 was like"},
+           "back": "Back to map", "others": "Other documents", "net": "needs internet"},
+    "de": {"names": {"numbers": "Notrufnummern und Radio", "first-48-hours": "Die ersten 48 Stunden",
+                     "making-water-safe": "Wasser trinkbar machen", "january-2026": "So war der Januar 2026"},
+           "back": "Zurück zur Karte", "others": "Weitere Dokumente", "net": "braucht Internet"},
 }
 
 
@@ -207,12 +233,95 @@ def page_html(meta, body, name, lang, prefix, offline=False, key=None):
 """
 
 
+def app_files():
+    """Every file of the map app's release, relative to berlin/."""
+    return APP_FIXED + [f"docs/{lang}/{name}.html" for lang in LANGS for name, _ in APP_DOCS]
+
+
+def sw_block():
+    """The release list for berlin/sw.js: a fingerprint of all the files, their total size and each file's SHA-256."""
+    files = {f: hashlib.sha256((APP / f).read_bytes()).hexdigest() for f in app_files()}
+    release = hashlib.sha256("".join(f"{f} {h}\n" for f, h in files.items()).encode()).hexdigest()[:12]
+    size = sum((APP / f).stat().st_size for f in files)
+    return (SW_START + f'const RELEASE = "{release}";\nconst BYTES = {size};\nconst FILES = '
+            + json.dumps(files, indent=2) + ";\n" + SW_END)
+
+
+def sw_current():
+    text = (APP / "sw.js").read_text(encoding="utf-8")
+    a, b = text.find(SW_START), text.find(SW_END)
+    assert a >= 0 and b > a, "berlin/sw.js has lost its release markers"
+    return text, a, b + len(SW_END)
+
+
+def app_page(lang, name, md_file, src, checked):
+    """One document page of the map app: plain, with a way back to the map in the same language at top and bottom."""
+    t = APP_L10N[lang]
+    text = (CONTENT / lang / "print" / md_file).read_text(encoding="utf-8")
+    if text.startswith("---\n"):
+        meta, md = front_matter(text)
+    else:   # a part of the print sheet without front matter: its first heading is the title
+        m = re.match(r"# (.+?)(?: \{[^}]*\})?\n", text)
+        assert m, f"{md_file} needs front matter or a first heading"
+        meta, md = {"title": m.group(1)}, text[m.end():]
+    md = ("\n" + md).replace("\n# ", "\n## ")
+    body = pandoc(fill(md, src, {}))
+    # Links out of the app need the internet: say so next to each.
+    body = re.sub(r'<a href="(https?://[^"]+)"([^>]*)>(.*?)</a>',
+                  rf'<a href="\1" class="ext"\2>\3</a> <span class="net">({t["net"]})</span>', body, flags=re.S)
+    back = f'<nav class="back"><a href="../../{APP_MAP}?lang={lang}">← {t["back"]}</a></nav>'
+    others = "".join(f'<li><a href="{n}.html">{html.escape(t["names"][n])}</a></li>' for n, _ in APP_DOCS if n != name)
+    return f"""<!doctype html>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d7191c">
+<title>{html.escape(meta["title"])}</title>
+<link rel="stylesheet" href="../app.css">
+<link rel="icon" href="../../icon-192.png">
+</head><body>
+<!-- Built by build.py from content/{lang}/print/{md_file} for the map app. Edit that file, not this one. -->
+{back.replace('class="back"', 'class="back top"')}
+<main>
+<h1>{html.escape(meta["title"])}</h1>
+{body}
+</main>
+<nav class="others"><h2>{t["others"]}</h2><ul>{others}</ul></nav>
+{back}
+<footer><p>{L10N[lang]["checked"].format(date=fmt_date(checked, lang))}</p></footer>
+</body></html>
+"""
+
+
+def build_app(src):
+    """The map app's documents in berlin/docs/, its stylesheet, and the release list in berlin/sw.js."""
+    docs = APP / "docs"
+    docs.mkdir(exist_ok=True)
+    css = (CONTENT / "app.css").read_text(encoding="utf-8")
+    (docs / "app.css").write_text("/* Copied by build.py from content/app.css. Edit that file, not this one. */\n" + css,
+                                  encoding="utf-8")
+    for lang in LANGS:
+        checked = front_matter((CONTENT / lang / "index.md").read_text(encoding="utf-8"))[0]["checked"]
+        (docs / lang).mkdir(exist_ok=True)
+        for name, md_file in APP_DOCS:
+            out = docs / lang / f"{name}.html"
+            out.write_text(app_page(lang, name, md_file, src, checked), encoding="utf-8")
+            print(f"wrote {out.relative_to(ROOT)}")
+    text, a, b = sw_current()
+    (APP / "sw.js").write_text(text[:a] + sw_block() + text[b:], encoding="utf-8")
+    print(f"wrote berlin/sw.js (release of {len(app_files())} files, {human_size(app_bytes())})")
+
+
+def app_bytes():
+    return sum((APP / f).stat().st_size for f in app_files())
+
+
 def build():
     src = sources()
+    build_app(src)
     for lang, outdir in LANGS.items():
         prefix = "../" * outdir.count("/")
         files = pack_files(lang)
-        stats = {"zip_url": zip_url(lang), "zip_size": human_size(zip_bytes([f for f in files if (ROOT / f[0]).is_file()]))}
+        stats = {"zip_url": zip_url(lang), "zip_size": human_size(zip_bytes([f for f in files if (ROOT / f[0]).is_file()])),
+                 "app_size": human_size(app_bytes())}
         print_pages = L10N[lang]["print_pages"]
         checked = front_matter((CONTENT / lang / "index.md").read_text(encoding="utf-8"))[0]["checked"]
         for name, key in site_pages(lang):
@@ -276,6 +385,7 @@ def check():
                     target = (page.parent / (path + "index.html" if path.endswith("/") else path)).resolve()
                     if not target.exists():
                         bad.append(f"{outdir}{page.name}: {href}")
+    check_app(bad)
     rights = (ROOT / "downloads/RIGHTS.md").read_text(encoding="utf-8")
     for f in sorted((ROOT / "downloads").iterdir()):
         if f.name != "RIGHTS.md" and f"`{f.name}`" not in rights:
@@ -293,6 +403,43 @@ def check():
     if bad:
         sys.exit(1)
     print("all local links, downloads and rights entries are in place")
+
+
+def check_app(bad):
+    """The map app: every file of the release exists, its pages link only to files it keeps (or, marked, to the
+    internet), the map lists every document, and sw.js lists the files as they are now."""
+    files = app_files()
+    missing = [f for f in files if not (APP / f).is_file()]
+    bad += [f"berlin/{f} is in the app's release but missing" for f in missing]
+    if missing:
+        return
+    kept = {(APP / f).resolve() for f in files}
+    built = {p.relative_to(APP).as_posix() for p in (APP / "docs").rglob("*.html")}
+    bad += [f"berlin/{f} is not a document of the app (APP_DOCS); delete it" for f in sorted(built - set(files))]
+    for f in [f for f in files if f.endswith(".html") and f != APP_MAP]:
+        page = APP / f
+        text = page.read_text(encoding="utf-8")
+        for href in re.findall(r'(?:href|src)="([^"]+)"', text):
+            href = html.unescape(href)
+            if is_local(href) and not href.startswith("#"):
+                if (page.parent / re.split(r"[?#]", href)[0]).resolve() not in kept:
+                    bad.append(f"berlin/{f}: {href} is not kept offline by the app")
+        lang = f.split("/")[1]
+        if text.count('class="ext"') != text.count(f'({APP_L10N[lang]["net"]})') or re.search(r'<a href="https?:(?![^>]*class="ext")', text):
+            bad.append(f"berlin/{f}: a link to the internet is not marked as needing it")
+    map_text = (APP / APP_MAP).read_text(encoding="utf-8")
+    for lang in LANGS:
+        for name, _ in APP_DOCS:
+            entry = f'["docs/{lang}/{name}.html", {json.dumps(APP_L10N[lang]["names"][name], ensure_ascii=False)}]'
+            if entry not in map_text:
+                bad.append(f"the map's DOCS list lacks {entry}")
+    for m in ["manifest.webmanifest", "manifest-de.webmanifest"]:
+        start = json.loads((APP / m).read_text(encoding="utf-8"))["start_url"]
+        if (APP / start.split("?")[0]).resolve() not in kept:
+            bad.append(f"berlin/{m}: start_url {start} is not kept offline")
+    text, a, b = sw_current()
+    if text[a:b] != sw_block():
+        bad.append("berlin/sw.js lists an older release: run python3 build.py")
 
 
 def write_zip(fileobj, files):

@@ -1,8 +1,10 @@
 {
+  "id": "berlin_emergency_map.html",
   "name": "Berlin emergency map",
   "short_name": "Berlin map",
-  "description": "Offline map of Berlin's emergency centres, hand pumps, hospitals, fire and police stations.",
-  "start_url": "berlin_emergency_map.html",
+  "description": "Offline map of Berlin's emergency centres, hand pumps, hospitals, fire and police stations, with the emergency documents.",
+  "lang": "en",
+  "start_url": "berlin_emergency_map.html?lang=en",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f2efe9",

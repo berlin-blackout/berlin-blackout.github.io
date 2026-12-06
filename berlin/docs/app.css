@@ -1,0 +1,36 @@
+/* Copied by build.py from content/app.css. Edit that file, not this one. */
+/* The document pages of the map app (berlin/docs/), kept offline by its service worker. Phone first. */
+:root { --fg:#151515; --bg:#fff; --muted:#555; --line:#ccc; --box:#f3f3f3; --accent:#b3261e; --link:#0645ad; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg:#eee; --bg:#151515; --muted:#b0b0b0; --line:#444; --box:#232323; --accent:#ff8a80; --link:#8cc8ff; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--fg); background:var(--bg);
+       max-width: 46rem; margin: 0 auto; padding: 0 16px 1.5rem; overflow-wrap: break-word; }
+a { color: var(--link); }
+nav.back a { display:block; min-height:44px; padding:.6rem 0; font-weight:700; font-size:1.05rem; color:var(--accent); text-decoration:none; }
+nav.back.top { position:sticky; top:0; z-index:1; background:var(--bg); border-bottom:3px solid var(--accent); padding-top:env(safe-area-inset-top); }
+nav.back:last-of-type { border-top:1px solid var(--line); margin-top:1rem; }
+h1 { font-size: 1.5rem; line-height:1.2; margin:.9rem 0 .6rem; }
+h2 { font-size: 1.2rem; border-top: 2px solid var(--line); padding-top:.6rem; margin-top:1.6rem; }
+h1 + h2 { border-top:0; padding-top:0; margin-top:1rem; }
+li { margin:.35rem 0; }
+ul, ol { padding-left:1.3rem; }
+.sub { color:var(--muted); }
+.src { color:var(--muted); font-size:.85em; margin-top:1.5rem; }
+.net { color:var(--muted); font-size:.85em; white-space:nowrap; }
+table { border-collapse:collapse; width:100%; font-size:.95em; margin:.6rem 0; }
+td, th { border:1px solid var(--line); padding:.45rem .5rem; text-align:left; vertical-align:top; }
+thead { display:none; }
+td strong { white-space:nowrap; }
+nav.others h2 { font-size:1.05rem; }
+nav.others ul { list-style:none; padding:0; margin:0; }
+nav.others li { margin:0; border-top:1px solid var(--line); }
+nav.others li a { display:block; padding:.55rem 0; min-height:44px; }
+footer { color:var(--muted); font-size:.85rem; }
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  h1 { font-size: 1.35rem; }
+  td, th { padding:.35rem .4rem; }
+}

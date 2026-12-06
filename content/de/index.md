@@ -13,13 +13,13 @@ checked: 2026-12-06
 :::
 
 ::: choice
-[Notfallkarte für Berlin herunterladen](src:map-de){.big}
+[Aufs Handy holen](src:map-de){.big}
 
-Straßenbrunnen, Katastrophenschutz-Leuchttürme und wo du gerade bist, {{size:berlin/berlin_emergency_map.html}}. Öffne sie und leg sie auf den Startbildschirm, wenn sie danach fragt: Dann funktioniert sie ohne Internet.
+Die Karte mit Straßenbrunnen und Katastrophenschutz-Leuchttürmen, wo du gerade bist, und die Notfall-Dokumente ({{app_size}}). Öffne sie und leg sie auf den Startbildschirm, wenn sie danach fragt: Dann funktioniert alles ohne Internet.
 :::
 
 ::: choice
-[Nützliches, das du jetzt herunterladen solltest]({{zip_url}}){.big}
+[Alles für den Laptop]({{zip_url}}){.big}
 
 Das Notfallblatt, die Karte und Ratgeber zu Erster Hilfe, Medikamenten, Wasser, Essen und mehr, alles in einem Download ({{zip_size}}). Die meisten Ratgeber sind auf Englisch.
 :::

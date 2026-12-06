@@ -685,7 +685,8 @@ html,body{height:100%;margin:0;font-family:-apple-system,Segoe UI,Helvetica,Aria
 #top>*{pointer-events:auto}
 #q{flex:1 1 180px;min-width:0;max-width:340px;padding:8px 10px;border:0;font-size:15px}
 .btn{border:0;padding:8px 12px;font-size:14px;cursor:pointer}
-#info{position:absolute;bottom:22px;left:10px;z-index:1000;max-width:min(360px,calc(100% - 20px));max-height:60%;overflow:auto;padding:8px 12px}
+#bl{position:absolute;bottom:22px;left:10px;z-index:1000;display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:min(360px,calc(100% - 20px))}
+#info{max-width:100%;max-height:55vh;overflow:auto;padding:8px 12px;box-sizing:border-box}
 #info summary{font-weight:600;cursor:pointer}
 #info p{margin:6px 0}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle;border:1px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
@@ -695,7 +696,7 @@ html,body{height:100%;margin:0;font-family:-apple-system,Segoe UI,Helvetica,Aria
 .near td.d{white-space:nowrap;text-align:right;color:#333}
 .leaflet-top.leaflet-right{top:52px}
 #lay{display:none}
-@media (max-width:699px){#lay{display:block} #loc{padding:8px 10px} .leaflet-top.leaflet-right{top:98px} .leaflet-control-layers{max-height:calc(100vh - 180px);overflow:auto}}
+@media (max-width:699px){#lay{display:block} #loc,#docs{padding:8px 10px} .leaflet-top.leaflet-right{top:98px} .leaflet-control-layers{max-height:calc(100vh - 180px);overflow:auto}}
 #near{position:absolute;left:8px;right:8px;bottom:8px;z-index:1001;max-width:440px;max-height:42%;overflow:auto;padding:6px 10px 8px;display:none}
 #near .hd{display:flex;justify-content:space-between;align-items:center;font-weight:600;position:sticky;top:-6px;background:#fff;padding:4px 0}
 #near .x{border:0;background:#eee;border-radius:50%;width:30px;height:30px;font-size:18px;line-height:30px;cursor:pointer;padding:0}
@@ -704,6 +705,15 @@ html,body{height:100%;margin:0;font-family:-apple-system,Segoe UI,Helvetica,Aria
 #near .r .d{white-space:nowrap;color:#333}
 #loc.on{background:#ff00aa;color:#fff;font-weight:600}
 #status{position:absolute;top:56px;left:54px;z-index:1000;padding:6px 10px;display:none}
+#docs[aria-expanded=true]{background:#333;color:#fff}
+#docl{position:absolute;left:8px;right:8px;bottom:8px;z-index:1003;max-width:440px;max-height:70%;overflow:auto;padding:6px 12px 8px;display:none}
+#docl .hd{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px;padding:4px 0 6px}
+#docl .x{border:0;background:#eee;border-radius:50%;width:30px;height:30px;font-size:18px;line-height:30px;cursor:pointer;padding:0}
+#docl a{display:block;box-sizing:border-box;min-height:44px;padding:11px 2px;border-top:1px solid #eee;font-size:16px;color:#0645ad;text-decoration:none}
+#off{border:0;padding:4px 9px;font-family:inherit;font-size:12px;line-height:1.35;color:#555;text-align:left;cursor:default}
+#off.ok{color:#1a7f37}
+#off.no{color:#b3261e}
+#off.upd{background:#d7191c;color:#fff;font-weight:600;font-size:13px;padding:7px 11px;cursor:pointer}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#d7191c">
@@ -719,11 +729,15 @@ html,body{height:100%;margin:0;font-family:-apple-system,Segoe UI,Helvetica,Aria
   <input id="q" class="panel" list="ql" placeholder="Find a street, town or emergency centre" autocomplete="off">
   <datalist id="ql"></datalist>
   <button id="loc" class="panel btn">My location</button>
+  <button id="docs" class="panel btn" aria-expanded="false" aria-controls="docl" hidden>Documents</button>
   <button id="lay" class="panel btn">Layers</button>
 </div>
 <div id="status" class="panel"></div>
 <div id="near" class="panel"></div>
+<div id="docl" class="panel" role="dialog" aria-label="Documents"></div>
 <div id="inst" class="panel" role="dialog" aria-label="Install this map"><p></p><button class="btn go" hidden>Install</button><button class="x" aria-label="Not now">×</button></div>
+<div id="bl">
+<button id="off" class="panel" hidden></button>
 <details id="info" class="panel">
   <summary>About this map</summary>
   <p>Works without internet. Tap a point for details. To list the nearest emergency centre, water pump, hospital and more: <b>press and hold</b> a spot (phone), <b>double-click</b> it (computer), or press <b>My location</b> and tap your dot.</p>
@@ -735,6 +749,7 @@ html,body{height:100%;margin:0;font-family:-apple-system,Segoe UI,Helvetica,Aria
   <p>Emergency: 112 (fire, ambulance), 110 (police). News: battery radio, Inforadio 93.1 FM.</p>
   <p style="color:#666">Map data © OpenStreetMap contributors (ODbL); pumps may be out of date. Emergency centres: Berlin Senate, November 2026. Drawn with Leaflet.</p>
 </details>
+</div>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
  * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
@@ -787,6 +802,16 @@ const T = {
   "error ": "Fehler ", "no fix after 2 minutes": "nach 2 Minuten keine Ortung",
   "Install this map so it opens without internet, GPS included.": "Installier diese Karte, dann öffnet sie auch ohne Internet, mit GPS.",
   "To use this map without internet: tap Share, then Add to Home Screen.": "So geht die Karte ohne Internet: Tippe auf Teilen, dann auf „Zum Home-Bildschirm“.",
+  "Documents": "Dokumente", "Ready offline": "Offline bereit",
+  "Open once with internet to save for offline use": "Einmal mit Internet öffnen, um sie offline zu speichern",
+  "Saving for offline use…": "Wird für die Offline-Nutzung gespeichert…",
+  "Update ready, tap to reload": "Update bereit, zum Neuladen tippen",
+  "Saved on this device": "Auf diesem Gerät gespeichert", "release": "Version",
+  "The browser may clear it if storage runs low.": "Der Browser löscht sie vielleicht, wenn der Speicher knapp wird.",
+  "This browser can't save the map for offline use.": "Dieser Browser kann die Karte nicht offline speichern.",
+  "Couldn't save for offline use: not enough storage space on this device.": "Offline speichern ging nicht: zu wenig Speicherplatz auf diesem Gerät.",
+  "Couldn't save for offline use. Open the map again with a good connection.": "Offline speichern ging nicht. Öffne die Karte noch einmal mit guter Verbindung.",
+  "Not enough free storage space to save the map for offline use.": "Zu wenig freier Speicher, um die Karte offline zu speichern.",
   about: `<summary>Über diese Karte</summary>
   <p>Funktioniert ohne Internet. Tipp auf einen Punkt für Details. Was am nächsten liegt (Kat-Leuchtturm, Straßenbrunnen, Krankenhaus und mehr): eine Stelle <b>gedrückt halten</b> (Handy), <b>doppelklicken</b> (Computer), oder <b>Mein Standort</b> drücken und auf deinen Punkt tippen.</p>
   <p><b>Aufs Handy holen:</b> Android: Chrome-Menü ⋮, dann <b>Zum Startbildschirm hinzufügen</b>. iPhone: Safari, <b>Teilen</b>, dann <b>Zum Home-Bildschirm</b>.</p>
@@ -805,6 +830,10 @@ if (DE) {
   document.getElementById("q").placeholder = t("Find a street, town or emergency centre");
   document.getElementById("loc").textContent = t("My location");
   document.getElementById("lay").textContent = t("Layers");
+  document.getElementById("docs").textContent = t("Documents");
+  document.getElementById("docl").setAttribute("aria-label", t("Documents"));
+  // the home-screen app keeps the language: German name and start address (?lang=de)
+  const mf = document.querySelector('link[rel="manifest"]'); if (mf) mf.href = "manifest-de.webmanifest";
   const inst = document.getElementById("inst");
   inst.setAttribute("aria-label", t("Install this map"));
   inst.querySelector(".go").textContent = t("Install");
@@ -936,6 +965,8 @@ const map = L.map("m", { preferCanvas: true, minZoom: 8, maxZoom: 18, zoomContro
   .setView([52.515, 13.405], 11);
 map.setMaxBounds([[51.2, 11.1], [53.7, 15.0]]);
 { const h = location.hash.match(/^#(\d+)\/([\d.]+)\/([\d.]+)/); if (h) map.setView([+h[2], +h[3]], +h[1]); }
+// back from a document page: the map opens where it was
+try { const v = JSON.parse(sessionStorage.getItem("mapView") || "null"); sessionStorage.removeItem("mapView"); if (v && !location.hash) map.setView([v[1], v[2]], v[0]); } catch (e) {}
 // Smooth wheel and trackpad zoom, anchored at the pointer. Leaflet's own wheel
 // zoom waits for the scrolling to stop, then jumps in quarter steps, which
 // feels lurchy on a laptop trackpad.
@@ -1212,7 +1243,7 @@ const nearEl = document.getElementById("near");
 let nearAt = 0;
 function closeNear() { nearEl.style.display = "none"; nearLayer.clearLayers(); nearMe = false; }
 function nearest(lat, lon, title, live) {
-  nearMe = false;
+  nearMe = false; closeDocs();
   nearLayer.clearLayers(); if (!live) map.closePopup();
   if (small()) lcEl.style.display = "none";
   const rows = [["centre", "Emergency centre"], ["bbk", "Federal emergency well"], ["pump", "Other street pump"], ["hospital", "Hospital"], ["fire_station", "Fire station"], ["pharmacy", "Pharmacy"], ["supermarket", "Supermarket"], ["hardware", "Hardware store"], ["ubahn", "Underground station"]].map(([k, l]) => [k, t(l)]);
@@ -1394,14 +1425,90 @@ function go(v) {
 const q = document.getElementById("q");
 q.addEventListener("change", () => go(q.value));
 q.addEventListener("keydown", e => { if (e.key === "Enter") { go(q.value); q.blur(); } });
+
+// ---------- documents ----------
+// The emergency documents, built by build.py from the print sheets into
+// docs/<lang>/ and kept offline with the map by sw.js. They are not in the zip,
+// so the button shows only when the map is opened from the web. build.py check
+// fails if an entry here does not match a built page.
+const DOCS = {
+  en: [["docs/en/numbers.html", "Emergency numbers and radio"], ["docs/en/first-48-hours.html", "The first 48 hours"],
+       ["docs/en/making-water-safe.html", "Making water safe"], ["docs/en/january-2026.html", "What January 2026 was like"]],
+  de: [["docs/de/numbers.html", "Notrufnummern und Radio"], ["docs/de/first-48-hours.html", "Die ersten 48 Stunden"],
+       ["docs/de/making-water-safe.html", "Wasser trinkbar machen"], ["docs/de/january-2026.html", "So war der Januar 2026"]],
+};
+const docsBtn = document.getElementById("docs"), docsEl = document.getElementById("docl");
+function closeDocs() { docsEl.style.display = "none"; docsBtn.setAttribute("aria-expanded", "false"); }
+function openDocs() {
+  closeNear(); map.closePopup();
+  if (small()) lcEl.style.display = "none";
+  docsEl.innerHTML = "<div class='hd'><span>" + t("Documents") + "</span><button class='x' aria-label='" + t("Close") + "'>×</button></div>" +
+    DOCS[LANG].map(([href, name]) => "<a href='" + href + "'>" + esc(name) + "</a>").join("");
+  docsEl.querySelector(".x").onclick = closeDocs;
+  for (const a of docsEl.querySelectorAll("a")) a.onclick = () => {
+    try { const c = map.getCenter(); sessionStorage.setItem("mapView", JSON.stringify([map.getZoom(), c.lat, c.lng])); } catch (e) {}
+  };
+  docsEl.style.display = "block"; docsBtn.setAttribute("aria-expanded", "true");
+}
+if (/^https?:$/.test(location.protocol)) docsBtn.hidden = false;
+docsBtn.onclick = () => docsEl.style.display === "block" ? closeDocs() : openDocs();
+map.on("click", () => { if (Date.now() - nearAt > 700) closeDocs(); });
 </script>
 <script>
-// Installable and offline: on https the page caches itself, so the home-screen
-// icon opens it with no internet, GPS included. Opened as a file, this is skipped.
-if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
-  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-}
+// Installable and offline: on https (and localhost, for testing) sw.js keeps the
+// map and its documents on the device as one release, so the home-screen icon
+// opens them with no internet, GPS included. The small line above "About this
+// map" says "Ready offline" only when this page is run by the worker and the
+// worker has checked that every file of its release is saved; it turns into
+// "Update ready" once a new release is saved in full. Opened as a file (the
+// zip), all this is skipped: the file works offline as it is.
+(() => {
+  const pill = document.getElementById("off"), sw = navigator.serviceWorker;
+  if (!/^https?:$/.test(location.protocol)) return;
+  const show = (kind, text, title) => { pill.className = "panel " + kind; pill.textContent = text; pill.title = title || ""; pill.hidden = false; };
+  if (!sw || !window.isSecureContext) return show("no", t("This browser can't save the map for offline use."));
+  let reg = null, failed = "", persisted = null, reloading = false, seq = 0;
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().then(p => { persisted = p; }, () => {});
+  const ask = w => new Promise(done => {   // the worker checks that every file of its release is in its cache
+    const ch = new MessageChannel(), timer = setTimeout(() => done(null), 5000);
+    ch.port1.onmessage = e => { clearTimeout(timer); done(e.data); };
+    try { w.postMessage({ type: "status" }, [ch.port2]); } catch (e) { clearTimeout(timer); done(null); }
+  });
+  async function update() {
+    const n = ++seq;
+    if (reg && reg.waiting && sw.controller) return show("upd", t("Update ready, tap to reload"));
+    const s = sw.controller ? await ask(sw.controller) : null;
+    if (n !== seq) return;
+    if (s && s.ok) return show("ok", "✓ " + t("Ready offline"), t("Saved on this device") + ": " + (s.bytes / 1e6).toFixed(1) + " MB, " +
+      t("release") + " " + s.release + (persisted === false ? ". " + t("The browser may clear it if storage runs low.") : ""));
+    if (failed) return show("no", failed);
+    if (!sw.controller && navigator.onLine && reg && (reg.installing || reg.waiting || (reg.active && reg.active.state !== "activated")))
+      return show("wait", t("Saving for offline use…"));
+    show("wait", t("Open once with internet to save for offline use"));
+    try {   // is there room to save it at all?
+      const est = await navigator.storage.estimate();
+      if (n === seq && est.quota && est.quota - est.usage < 20e6) show("no", t("Not enough free storage space to save the map for offline use."));
+    } catch (e) {}
+  }
+  const track = w => { if (w) w.addEventListener("statechange", update); };
+  sw.addEventListener("message", e => {
+    const d = e.data || {};
+    if (d.type !== "install-failed" || sw.controller) return;   // a failed update leaves the saved release working
+    failed = t(d.quota ? "Couldn't save for offline use: not enough storage space on this device." : "Couldn't save for offline use. Open the map again with a good connection.");
+    update();
+  });
+  if (sw.startMessages) sw.startMessages();
+  sw.addEventListener("controllerchange", () => reloading ? location.reload() : update());
+  pill.addEventListener("click", () => {
+    if (reg && reg.waiting && pill.classList.contains("upd")) { reloading = true; reg.waiting.postMessage({ type: "skip-waiting" }); }
+  });
+  addEventListener("online", update); addEventListener("offline", update);
+  sw.register("sw.js").then(r => {
+    reg = r; track(r.installing); track(r.waiting);
+    r.addEventListener("updatefound", () => { failed = ""; track(r.installing); update(); });
+    update();
+  }, () => show("wait", t("Open once with internet to save for offline use")));
+})();
 // Ask once to install: Chrome and Edge offer a real install prompt; on an iPhone
 // the page can only explain the Share menu. Not shown when already installed,
 // when opened as a file, or for 30 days after "not now".

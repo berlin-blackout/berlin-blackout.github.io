@@ -13,13 +13,13 @@ checked: 2026-12-06
 :::
 
 ::: choice
-[Download Berlin emergency map](src:map){.big}
+[Put it on your phone](src:map){.big}
 
-Water pumps, emergency help points and where you are, {{size:berlin/berlin_emergency_map.html}}. Open it and add it to your home screen when it asks: then it works without internet.
+The map of water pumps and emergency help points, where you are, and the emergency documents ({{app_size}}). Open it and add it to your home screen when it asks: then it works without internet.
 :::
 
 ::: choice
-[Useful things you should download now]({{zip_url}}){.big}
+[Everything, for a laptop]({{zip_url}}){.big}
 
 The emergency sheet, the map, and guides on first aid, medicines, water, food and more, in one {{zip_size}} download.
 :::
