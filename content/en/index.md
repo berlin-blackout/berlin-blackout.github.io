@@ -58,7 +58,7 @@ The basics for the first three days.
 - Torch or head torch that recharges by USB-C: €10
 - Power bank, 20,000 mAh (about 3-4 phone charges), charged: €30
 - Drinking water, 10 litres: €5
-- Food you can eat cold for 3 days (tins, oats, nuts, peanut butter, crackers, dried fruit): €15
+- Food you can eat cold for 3 days (tins, oats, nuts, peanut butter, crackers, dried fruit, chocolate): €15
 - Wet wipes, hand sanitiser, heavy-duty bin bags (about 60 litres), women's sanitary products: €10
 - Plus any food or supplies your pets need for the same time
 
@@ -88,13 +88,14 @@ Two weeks of water and food, plus a way to cook, stay safe and recharge. Everyth
 - 7 more days of food, 14 days in all: €35
 - Camping gas stove with 4-8 cartridges, for use outside only (open balcony or open air, never indoors): €40
 - Hot-water bottle, filled with water heated on the stove: €5
+- Tea and instant coffee, for hot drinks from the stove: €5
 - Battery carbon monoxide (CO) alarm: €15
 - Small foldable solar panel (about 20-30 W, USB) to recharge the power banks. In winter it only gives much on sunny days: €40
 - Power station of about 300 Wh (a week of phones, lights and radio; the solar panel can refill it slowly): €130-200
 - Fire extinguisher, 2 kg powder: €15 (a foam one, €40-70, makes far less mess indoors)
 - Plus any food or supplies your pets need for the same time
 
-**About €445-515.** Each extra person: about €95 more.
+**About €450-520.** Each extra person: about €95 more.
 :::
 
 How far power goes: a phone battery holds about 15-20 Wh. A 20,000 mAh power bank holds about 74 Wh, which is about 3-4 full phone charges after losses.
