@@ -9,7 +9,6 @@ Written for this site with an AI model (Claude), December 2026. Print them and p
 | File | What it is |
 |---|---|
 | `blackout-print-sheet.pdf` | One file to print: emergency numbers and radio stations (`content/en/print/_numbers.md`), the first 48 hours (`first-48-hours.md`) and making water safe (`making-water-safe.md`), all in `content/en/print/`. Built by `build.py pdfs`. |
-| `three-levels.pdf` | Getting ready: three levels, with prices. Built from `content/en/print/three-levels.md`. |
 | `case-study-jan-2026.pdf` | Berlin, January 2026: what a five-day blackout was like. Built from `content/en/print/case-study-jan-2026.md`. Summarises the AKFS survey (linked below). |
 | `berlin-radio-frequencies-winter-2026-27.pdf` | Berlin radio frequencies, winter 2026-27. Its sources are listed on the card. |
 

@@ -21,7 +21,6 @@ map	berlin/berlin_emergency_map.html	Offline map of Berlin: emergency centres, s
 kat-csv	berlin/kat_leuchttuerme.csv	berlin.de list of Katastrophenschutz-Leuchttürme and info points as a table (Nov 2026)
 pumps-csv	berlin/notbrunnen_osm.csv	Street pumps in Berlin, © OpenStreetMap contributors, ODbL (Nov 2026)
 pumps-gpx	berlin/notbrunnen_hand_pumps.gpx	Same pumps as GPX, for offline map apps such as Organic Maps or OsmAnd (© OpenStreetMap contributors, ODbL)
-levels	downloads/three-levels.pdf	Getting ready: three levels, with prices (1 page)
 case	downloads/case-study-jan-2026.pdf	Berlin, January 2026: what a five-day blackout was like (1 page)
 radio	downloads/berlin-radio-frequencies-winter-2026-27.pdf	Berlin radio frequencies, winter 2026-27 (2 pages)
 rights	downloads/RIGHTS.md	Licence and source of every file offered for download

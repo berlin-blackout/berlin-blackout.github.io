@@ -57,7 +57,7 @@ The basics for the first three days.
 
 - Battery or wind-up FM radio: €20
 - Torch or head torch that recharges by USB-C: €10
-- Power bank, 20,000 mAh (about 4 phone charges), charged: €30
+- Power bank, 20,000 mAh (about 3-4 phone charges), charged: €30
 - Drinking water, 10 litres: €5
 - Food you can eat cold for 3 days (tins, oats, nuts, peanut butter, crackers, dried fruit): €15
 - Wet wipes, hand sanitiser, heavy-duty bin bags (about 60 litres), women's sanitary products: €10
@@ -70,11 +70,12 @@ The basics for the first three days.
 
 More water, food and power. Everything in level 1, plus:
 
-- A second 20,000 mAh power bank (about 8 phone charges with both): €30
+- A second 20,000 mAh power bank (about 6-8 phone charges with both): €30
+- Small foldable solar panel (about 20-30 W, USB) to recharge the power banks. In winter it only gives much on sunny days: €40
 - 10 more litres of water, 20 litres in all: €5
 - 4 more days of food, 7 days in all: €20
 
-**About €145.** Each extra person: about €45 more.
+**About €185.** Each extra person: about €45 more.
 :::
 
 ::: level
@@ -87,13 +88,14 @@ Two weeks of water and food, plus a way to cook, stay safe and recharge. Everyth
 - Camping gas stove with 4-8 cartridges, for use outside only (open balcony or open air, never indoors): €40
 - Hot-water bottle, filled with water heated on the stove: €10
 - Battery carbon monoxide (CO) alarm: €15
-- Power station of about 300 Wh, plus a small solar panel to refill it: €150-230
+- Power station of about 300 Wh (a week of phones, lights and radio; the solar panel can refill it slowly): €130-200
 - Water purification tablets: €10
 - Fire extinguisher, 2 kg powder: €15 (a foam one, €40-70, makes far less mess indoors)
 
-**About €430-510.** Each extra person: about €100 more.
+**About €450-520.** Each extra person: about €100 more.
 :::
 
-Whatever level: warm bedding, cash in small notes, a week or two of any medicines you take, and somewhere warm to go that takes your pets.
+How far power goes: a phone battery holds about 15-20 Wh. A 20,000 mAh power bank holds about 74 Wh (it says so on the label), which is about 3-4 full phone charges after losses.
 
-<p class="more">[The shopping list as a page to print](src:levels)</p>
+Whatever level: warm bedding, cash in small notes, a week or two of any medicines you take, and somewhere warm to go that takes your pets. If you have pets: their food, and cat litter, for as many days as your level.
+
