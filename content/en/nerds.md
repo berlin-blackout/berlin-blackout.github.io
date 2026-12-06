@@ -26,6 +26,7 @@ When mobile networks and internet fail, these still work between people nearby. 
 - **The catch:** in a blackout the inverter switches itself off, by law, so the kit alone gives you no power when the grid is down.
 - **For a blackout,** unplug one panel from the inverter and connect it to a portable power station (Jackery, EcoFlow, Anker and similar). Check the station's solar input first: balcony panels give about 37-50 volts, so it needs an input that takes up to about 60 V. Many stations of 500 Wh and up do; small ones often take only up to 28 V. Some balcony batteries also have an emergency socket that works without the grid.
 - **The battery:** a power station of 500-1,000 Wh costs about €300-500. Pick one with a LiFePO4 (lithium iron phosphate) battery: they last thousands of charges, roughly ten years, and are far less likely to catch fire than other lithium batteries.
+- **Getting the cable inside:** a flat window cable (Fensterdurchführung, about €10-20) goes through a closed window or balcony door, so you don't need to drill any holes. The power station can then stay inside in the warm, which matters because LiFePO4 batteries won't charge below freezing.
 - **Winter:** in December a panel makes only about a tenth of its summer output, so keep the station charged from the socket while you can.
 
 ## Offline Wikipedia {#wikipedia}

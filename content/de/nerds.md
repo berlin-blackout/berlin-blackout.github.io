@@ -26,6 +26,7 @@ Wenn Mobilfunk und Internet ausfallen, funktionieren diese Wege zwischen Mensche
 - **Der Haken:** Bei einem Stromausfall schaltet sich der Wechselrichter ab, so will es das Gesetz. Das Balkonkraftwerk allein liefert also keinen Strom, wenn das Netz weg ist.
 - **Für einen Stromausfall** steckst du ein Modul vom Wechselrichter ab und schließt es an eine Powerstation an (Jackery, EcoFlow, Anker und ähnliche). Prüf vorher den Solareingang: Balkonmodule liefern etwa 37-50 Volt, die Powerstation muss also bis etwa 60 V vertragen. Viele Geräte ab 500 Wh können das, kleine oft nur bis 28 V. Manche Balkonspeicher haben auch eine Notstromsteckdose, die ohne Netz funktioniert.
 - **Der Akku:** Eine Powerstation mit 500-1.000 Wh kostet etwa 300-500 €. Nimm eine mit LiFePO4-Akku (Lithium-Eisenphosphat): Die halten Tausende Ladezyklen, grob zehn Jahre, und fangen viel seltener Feuer als andere Lithium-Akkus.
+- **Das Kabel nach drinnen:** Eine flache Fensterdurchführung (etwa 10-20 €) passt durch ein geschlossenes Fenster oder die Balkontür, du musst also nichts bohren. Die Powerstation kann dann drinnen im Warmen stehen. Das ist wichtig, denn LiFePO4-Akkus laden unter null Grad nicht.
 - **Winter:** Im Dezember liefert ein Modul nur etwa ein Zehntel seiner Sommerleistung. Lade die Powerstation also an der Steckdose, solange das geht.
 
 ## Wikipedia offline {#wikipedia}
