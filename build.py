@@ -26,6 +26,8 @@ ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 LANGS = {"en": ""}          # language -> output folder ("" = site root). German later: "de": "de/"
 PAGES = ["index", "more"]
+# Print sheets also published as web pages: page name -> file in content/<lang>/print/
+PRINT_PAGES = {"january-2026": "case-study-jan-2026.md"}
 NAV = [("index.html", "Home"), ("berlin/berlin_emergency_map.html", "Map")]
 SITE_URL = "https://blackout-berlin.github.io/"
 REPO_URL = "https://github.com/blackout-berlin/blackout-berlin.github.io"
@@ -156,9 +158,15 @@ def build():
     stats = {"zip_url": ZIP_URL, "zip_size": human_size(zip_bytes([f for f in files if (ROOT / f[0]).is_file()]))}
     for lang, outdir in LANGS.items():
         prefix = "../" * outdir.count("/")
-        jobs = [(name, name, False) for name in PAGES]
+        jobs = [(name, name, False) for name in PAGES] + [(name, name, False) for name in PRINT_PAGES]
+        checked = front_matter((CONTENT / lang / "index.md").read_text(encoding="utf-8"))[0]["checked"]
         for name, outname, offline in jobs:
-            meta, md = front_matter((CONTENT / lang / f"{name}.md").read_text(encoding="utf-8"))
+            if name in PRINT_PAGES:
+                meta, md = front_matter((CONTENT / lang / "print" / PRINT_PAGES[name]).read_text(encoding="utf-8"))
+                meta.setdefault("checked", checked)
+                md = md.replace("\n# ", "\n## ")
+            else:
+                meta, md = front_matter((CONTENT / lang / f"{name}.md").read_text(encoding="utf-8"))
             body = pandoc(fill(variant(md, offline), src, stats))
             out = ROOT / outdir / f"{outname}.html"
             out.write_text(page_html(meta, body, name, lang, prefix, offline), encoding="utf-8")
@@ -204,7 +212,7 @@ def pdfs():
 def check():
     bad = []
     for lang, outdir in LANGS.items():
-        for name in PAGES:   # the zip's start page is checked against the zip's contents below
+        for name in list(PAGES) + list(PRINT_PAGES):
             page = ROOT / outdir / f"{name}.html"
             for href in re.findall(r'(?:href|src)="([^"]+)"', page.read_text(encoding="utf-8")):
                 href = html.unescape(href)

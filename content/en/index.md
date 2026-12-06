@@ -43,7 +43,7 @@ What to buy for three days, one week or two weeks, with prices.
 - On the third day the army arrived to bring diesel for the emergency generators and help hand out food, which in the end was hardly needed.
 - This one area, with under 3% of Berlin's population, tied up half of Berlin's fire brigade. If a larger part of Berlin, or the whole city, lost power, help would be spread much thinner.
 
-<p class="more">[More on January 2026 (1 page)](src:case)</p>
+<p class="more">[More on what January 2026 was like](january-2026.html)</p>
 
 ## Shopping list {#shopping}
 

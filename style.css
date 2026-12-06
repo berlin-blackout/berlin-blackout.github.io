@@ -44,3 +44,4 @@ a.big:hover, a.big:focus { outline:3px solid var(--fg); outline-offset:2px; }
 .level h3 { margin-top:.8rem; }
 .level ul { padding-left:1.2rem; }
 .more { margin-top:2rem; font-size:.95rem; }
+.sub { color:var(--muted); }
