@@ -4,7 +4,7 @@ title: "Getting ready: three levels, with prices"
 
 <style>table:last-of-type td:nth-child(3) { white-space: normal; } td:first-child { width: 34%; } td { font-size: 9pt; }</style>
 
-<p class="sub">Start with level 1. It covers a short blackout like Berlin's in January 2026 and costs about the same as a dinner out. Each level includes everything in the one before. Prices are rough German prices in December 2026, for one person; each extra person adds only food and water.</p>
+<p class="sub">Start with level 1: the basics for the first three days, for about the cost of a dinner out. Berlin's blackout in January 2026 lasted nearly five days, which level 2 covers. Each level includes everything in the one before. Prices are rough German prices in December 2026, for one person; each extra person adds only food and water.</p>
 
 | | **Level 1: three days** | **Level 2: one week** | **Level 3: two weeks** |
 |---|---|---|---|

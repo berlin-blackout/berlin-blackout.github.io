@@ -48,12 +48,12 @@ What to buy for three days, one week or two weeks, with prices.
 
 ## Shopping list {#shopping}
 
-Start with level 1. It covers a short blackout like Berlin's in January 2026. Prices are rough German prices in December 2026, for one person.
+Start with level 1. Berlin's blackout in January 2026 lasted nearly five days, which level 2 covers. Prices are rough German prices in December 2026, for one person.
 
 ::: level
 ### Level 1: three days
 
-The basics for a short blackout.
+The basics for the first three days.
 
 - Battery or wind-up FM radio: €20
 - Torch or head torch that recharges by USB-C: €10
