@@ -16,7 +16,7 @@ What to do in a blackout, how to make water safe, and the emergency numbers and 
 ::: choice
 [Save it all on your phone]({{zip_url}}){.big}
 
-One download (about {{zip_size}}) with the map of Berlin, the emergency sheet and the shopping list. Works without internet: open the downloaded file, then "Start here". Or just open [the map](src:map) and add it to your home screen.
+One download (about {{zip_size}}) with everything here: the map of Berlin, the emergency sheet, the shopping list, what January 2026 was like, the radio stations, and short official guides on water, food, carbon monoxide, emergency toilets, insulin and stress. Works without internet: open the downloaded file, then "Start here".
 :::
 <!-- /online -->
 <!-- offline -->
@@ -25,6 +25,18 @@ One download (about {{zip_size}}) with the map of Berlin, the emergency sheet an
 
 Emergency centres, water pumps, hospitals, fire and police stations near you. Works without internet.
 :::
+
+### Also in this download
+
+- [Berlin radio frequencies](src:radio): every FM station, plus shortwave and medium wave for news from outside Berlin. 2 pages.
+- [Food during a power cut](src:food-charts): which fridge and freezer foods to keep or throw out.
+- [Making water safe](src:cdc-water): boiling and disinfecting water. 1 page.
+- [Carbon monoxide poisoning](src:cdc-co): the signs, and how to prevent it. 1 page.
+- [Emergency toilet from two buckets](src:twin-bucket). 1 page.
+- [Insulin in an emergency](src:fda-insulin): how long it keeps without a fridge.
+- [Power cut checklist](src:fema-outage): before, during and after. 1 page.
+- [Are You Ready?](src:fema-ready): a longer general guide (US).
+- [Doing What Matters in Times of Stress](src:who-dwm): an illustrated guide to coping with stress.
 <!-- /offline -->
 
 ::: choice
@@ -71,11 +83,10 @@ The basics for the first three days.
 More water, food and power. Everything in level 1, plus:
 
 - A second 20,000 mAh power bank (about 6-8 phone charges with both): €30
-- Small foldable solar panel (about 20-30 W, USB) to recharge the power banks. In winter it only gives much on sunny days: €40
 - 10 more litres of water, 20 litres in all: €5
 - 4 more days of food, 7 days in all: €20
 
-**About €185.** Each extra person: about €45 more.
+**About €145.** Each extra person: about €45 more.
 :::
 
 ::: level
@@ -86,13 +97,14 @@ Two weeks of water and food, plus a way to cook, stay safe and recharge. Everyth
 - 20 more litres of water, 40 litres in all: €10
 - 7 more days of food, 14 days in all: €35
 - Camping gas stove with 4-8 cartridges, for use outside only (open balcony or open air, never indoors): €40
-- Hot-water bottle, filled with water heated on the stove: €10
+- Hot-water bottle, filled with water heated on the stove: €5
 - Battery carbon monoxide (CO) alarm: €15
+- Small foldable solar panel (about 20-30 W, USB) to recharge the power banks. In winter it only gives much on sunny days: €40
 - Power station of about 300 Wh (a week of phones, lights and radio; the solar panel can refill it slowly): €130-200
 - Water purification tablets: €10
 - Fire extinguisher, 2 kg powder: €15 (a foam one, €40-70, makes far less mess indoors)
 
-**About €450-520.** Each extra person: about €100 more.
+**About €445-515.** Each extra person: about €95 more.
 :::
 
 How far power goes: a phone battery holds about 15-20 Wh. A 20,000 mAh power bank holds about 74 Wh (it says so on the label), which is about 3-4 full phone charges after losses.

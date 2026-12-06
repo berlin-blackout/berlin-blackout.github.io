@@ -1,6 +1,6 @@
 # Files offered for download: sources and licences
 
-Every file in this folder is listed here with where it came from and why we may share it. Checked 6 December 2026. A third-party file is copied here only when its licence clearly allows sharing; otherwise the site links to the publisher. Third-party files are linked from the "More, for the keen" page (`more.html`) only. The download for phones (`content/pack.txt`) holds just our own sheets, the map and the licence texts: `content/licences.txt` and Leaflet's licence, in its `licences/` folder.
+Every file in this folder is listed here with where it came from and why we may share it. Checked 6 December 2026. A third-party file is copied here only when its licence clearly allows sharing; otherwise the site links to the publisher. Third-party files are linked from the "More, for the nerdy" page (`more.html`) and are also in the download for phones (`content/pack.txt`), together with our own sheets, the map, this list and the licence texts in its `licences/` folder.
 
 ## Our own files
 
@@ -10,6 +10,7 @@ Written for this site with an AI model (Claude), December 2026. Print them and p
 |---|---|
 | `blackout-print-sheet.pdf` | One file to print: emergency numbers and radio stations (`content/en/print/_numbers.md`), the first 48 hours (`first-48-hours.md`) and making water safe (`making-water-safe.md`), all in `content/en/print/`. Built by `build.py pdfs`. |
 | `case-study-jan-2026.pdf` | Berlin, January 2026: what a five-day blackout was like. Built from `content/en/print/case-study-jan-2026.md`. Summarises the AKFS survey (linked below). |
+| `RIGHTS.md` | This list; in the download for phones as `licences/where-each-file-comes-from.md`. |
 | `berlin-radio-frequencies-winter-2026-27.pdf` | Berlin radio frequencies, winter 2026-27. Its sources are listed on the card. |
 
 The map in `../berlin/` uses OpenStreetMap data, © OpenStreetMap contributors, under the [ODbL](https://opendatacommons.org/licenses/odbl/), and the Berlin Senate's public list of emergency centres. `notbrunnen_osm.csv` and `notbrunnen_hand_pumps.gpx` are OpenStreetMap data under the ODbL. The map is drawn with Leaflet 1.9.4, © 2010-2023 Volodymyr Agafonkin and © 2010-2011 CloudMade, under the BSD 2-clause licence; its full licence text and disclaimer are in `../berlin/LEAFLET-LICENSE.txt`, next to the map, and in `licences/leaflet-licence.txt` inside the download for phones.

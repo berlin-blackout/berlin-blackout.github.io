@@ -1,4 +1,4 @@
-# The download for phones: only what a normal person opens, plus the licence texts the law requires.
+# The download for phones: everything useful we may share, plus the licence texts the law requires.
 # One file per line; "repo path -> path in the zip" renames. The pack command fails if a file is missing.
 start-offline.html -> Start here.html
 style.css
@@ -9,5 +9,15 @@ berlin/icon-192.png
 berlin/icon-512.png
 downloads/blackout-print-sheet.pdf
 downloads/case-study-jan-2026.pdf
+downloads/berlin-radio-frequencies-winter-2026-27.pdf
+downloads/FoodSafetyGov_Food_Safety_During_Power_Outage.pdf
+downloads/CDC_Make_Water_Safe_During_Emergency.pdf
+downloads/CDC_Carbon_Monoxide_Fact_Sheet.pdf
+downloads/RDPO_Twin_Bucket_Emergency_Toilet.pdf
+downloads/FDA_Insulin_Storage_and_Switching.pdf
+downloads/FEMA_Power_Outage_sheet.pdf
+downloads/FEMA_Are_You_Ready_2020.pdf
+downloads/WHO_Doing_What_Matters_2020.pdf
+downloads/RIGHTS.md -> licences/where-each-file-comes-from.md
 content/licences.txt -> licences/about-these-files.txt
 berlin/LEAFLET-LICENSE.txt -> licences/leaflet-licence.txt
