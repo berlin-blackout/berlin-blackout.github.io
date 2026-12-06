@@ -15,7 +15,7 @@ Wenn Mobilfunk und Internet ausfallen, funktionieren diese Wege zwischen Mensche
   - Test: Schick `test` in den Kanal `#test`. Berliner Bots antworten mit dem Weg, den deine Nachricht genommen hat.
   - Für deine eigene Gruppe nimm Direktnachrichten oder einen privaten Kanal. Hashtag-Kanäle sind öffentlich.
   - Speichere App und Firmware offline und schalte automatische Updates aus, damit dir kein Update das Gerät kaputtmacht, wenn du es brauchst.
-  - Das Netz live ansehen: [Berliner Abdeckungskarte](https://ber.meshmapper.net/), [Berliner Nachrichten](https://analyzer.letsmesh.net/packets?region=BER). Fragen kannst du im [Berliner Mesh-Forum](https://forum.chaosmesh.net/) stellen; Treffen gibt es in der c-base.
+  - Das Netz live ansehen: [animierte Karte, auf der Nachrichten quer durch Deutschland fliegen](https://analyzer.meshcorenetz.de/#map), [Berliner Abdeckungskarte](https://ber.meshmapper.net/), [Berliner Nachrichten](https://analyzer.letsmesh.net/packets?region=BER). Fragen kannst du im [Berliner Mesh-Forum](https://forum.chaosmesh.net/) stellen; Treffen gibt es in der c-base.
 - **Bitchat** (kostenlose App, iPhone und Android) schickt Nachrichten per Bluetooth von Handy zu Handy. Jedes Handy mit der App gibt Nachrichten weiter. So reicht es über ein Haus oder ein paar Straßen, weiter, wo viele die App haben. Installier sie, bevor du sie brauchst.
 - **Briar** (kostenlos, nur Android) macht dasselbe über Bluetooth und WLAN, mit guter Sicherheit.
 
