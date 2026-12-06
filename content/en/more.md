@@ -15,7 +15,7 @@ When mobile networks and internet fail, these still work between people nearby. 
   - Test: send `test` in the `#test` channel; Berlin bots reply with the route your message took.
   - For your own group, use direct messages or a private channel; hashtag channels are public.
   - Save the app and firmware offline and turn off auto-update, so an update can't break it when you need it.
-  - See the network live: [animated map of messages flying across Germany](https://analyzer.meshcorenetz.de/#map), [Berlin coverage map](https://ber.meshmapper.net/), [Berlin messages](https://analyzer.letsmesh.net/packets?region=BER). Ask questions on the [Berlin mesh forum](https://forum.chaosmesh.net/); meetups are at c-base.
+  - See the messages fly around [live](https://analyzer.meshcorenetz.de/#map).
 - **Bitchat** (free app, iPhone and Android) sends messages over Bluetooth from phone to phone. Every phone running it passes messages on, so it reaches a building or a few streets, further where many people use it. Install it before you need it.
 - **Briar** (free, Android only) does the same over Bluetooth and Wi-Fi, with good security.
 
