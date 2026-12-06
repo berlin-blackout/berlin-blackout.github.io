@@ -7,9 +7,11 @@ checked: 2026-12-06
 <p class="lead">So bereitest du dich auf einen Stromausfall vor, der mehrere Tage dauert.</p>
 
 ::: choice
-[Notfallblatt ausdrucken](src:print-de){.big}
+[Dein Notfallblatt drucken](src:map-print-de){.big}
 
-{{pages:downloads/notfallblatt-stromausfall.pdf}} Seiten mit dem Wichtigsten: Was tust du zuerst? Wie machst du Wasser trinkbar? Dazu Notrufnummern, Radiofrequenzen und mehr.
+Zoom die Karte auf deine Gegend. Gedruckt wird eine Karte deiner Gegend mit den nächsten Brunnen und Anlaufstellen, dazu, was du tun solltest.
+
+[Ohne Karte drucken](src:print-de)
 :::
 
 ::: choice

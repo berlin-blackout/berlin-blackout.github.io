@@ -27,3 +27,5 @@ leaflet	berlin/LEAFLET-LICENSE.txt	Leaflet 1.9.4 licence (BSD 2-clause)
 print-de	downloads/notfallblatt-stromausfall.pdf	Stromausfall in Berlin: was tun (Notrufnummern, die ersten 48 Stunden, Wasser trinkbar machen), German version of print
 case-de	downloads/stromausfall-januar-2026.pdf	Berlin, Januar 2026: so war ein fünftägiger Stromausfall (1 Seite), German version of case
 map-de	berlin/berlin_emergency_map.html?lang=de	The offline map with its interface in German
+map-print	berlin/berlin_emergency_map.html?lang=en&print=1	The offline map with its print box open: prints a map of your area with the nearest pumps and help points, then the first 48 hours and making water safe
+map-print-de	berlin/berlin_emergency_map.html?lang=de&print=1	German version of map-print

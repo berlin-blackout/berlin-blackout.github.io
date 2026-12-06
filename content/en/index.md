@@ -7,9 +7,11 @@ checked: 2026-12-06
 <p class="lead">How to get ready for a power cut that lasts multiple days.</p>
 
 ::: choice
-[Print the emergency sheet](src:print){.big}
+[Print your emergency sheet](src:map-print){.big}
 
-{{pages:downloads/blackout-print-sheet.pdf}} pages of basic information: the first things to do in a blackout, how to make water safe, emergency numbers, radio station frequencies and more.
+Zoom the map to your area, and it prints a map of your area with the nearest pumps and help points, plus what to do.
+
+[Print without a map](src:print)
 :::
 
 ::: choice
