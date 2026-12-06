@@ -1,5 +1,5 @@
 ---
-title: "More, for the keen"
+title: "More, for the nerdy"
 short: More
 checked: 2026-12-06
 ---

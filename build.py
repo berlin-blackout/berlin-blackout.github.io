@@ -135,7 +135,7 @@ def page_html(meta, body, name, lang, prefix, offline=False):
                    for href, text in NAV)
     checked = datetime.date.fromisoformat(meta["checked"]).strftime("%-d %B %Y")
     more = (f'Online at <a href="{SITE_URL}">{SITE_URL}</a>' if offline
-            else "" if name == "more" else f'<a href="{prefix}more.html">More, for the keen</a>')
+            else "" if name == "more" else f'<a href="{prefix}more.html">More, for the nerdy</a>')
     return f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(meta["title"])}</title>
