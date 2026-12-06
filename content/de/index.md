@@ -82,11 +82,11 @@ Mehr Wasser, Essen und Strom. Alles aus Stufe 1, dazu:
 - Eine zweite Powerbank mit 20.000 mAh (mit beiden etwa 6-8 Handyladungen): 30 €
 - 10 Liter Wasser mehr, insgesamt 20 Liter: 5 €
 - Essen für 4 weitere Tage, insgesamt 7 Tage: 20 €
-- Tabletten zur Wasserentkeimung mit Chlordioxid, für wenn dein Wasservorrat aufgebraucht ist. Sie wirken auch gegen Parasiten. Nicht die mit nur Silber, die halten nur sauberes Wasser frisch: 15 €
+- Tabletten zur Wasserentkeimung mit Chlordioxid, für wenn dein Wasservorrat aufgebraucht ist. Sie wirken auch gegen Parasiten. Nicht die mit nur Silber, die halten nur sauberes Wasser frisch: 10 €
 - Dazu Futter und was deine Haustiere sonst für diese Zeit brauchen
 - Bargeld: insgesamt 500 € pro Person
 
-**Etwa 155 €.** Jede weitere Person: etwa 45 € mehr.
+**Etwa 150 €.** Jede weitere Person: etwa 45 € mehr.
 :::
 
 ::: level
@@ -106,7 +106,7 @@ Wasser und Essen für zwei Wochen, dazu etwas zum Kochen, für die Sicherheit un
 - Dazu Futter und was deine Haustiere sonst für diese Zeit brauchen
 - Bargeld: insgesamt 800 € pro Person
 
-**Etwa 450-520 €.** Jede weitere Person: etwa 95 € mehr.
+**Etwa 445-515 €.** Jede weitere Person: etwa 95 € mehr.
 :::
 
 Wie weit der Strom reicht: Ein Handyakku fasst etwa 15-20 Wh. Eine Powerbank mit 20.000 mAh fasst etwa 74 Wh, das sind nach Verlusten etwa 3-4 volle Handyladungen.

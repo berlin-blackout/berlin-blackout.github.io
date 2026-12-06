@@ -82,11 +82,11 @@ More water, food and power. Everything in level 1, plus:
 - A second 20,000 mAh power bank (about 6-8 phone charges with both): €30
 - 10 more litres of water, 20 litres in all: €5
 - 4 more days of food, 7 days in all: €20
-- Water purification tablets with chlorine dioxide, for when your stored water runs out. They also work against parasites. Not the silver-only kind, which only keeps clean water fresh: €15
+- Water purification tablets with chlorine dioxide, for when your stored water runs out. They also work against parasites. Not the silver-only kind, which only keeps clean water fresh: €10
 - Plus any food or supplies your pets need for the same time
 - Cash: €500 per person in all
 
-**About €155.** Each extra person: about €45 more.
+**About €150.** Each extra person: about €45 more.
 :::
 
 ::: level
@@ -106,7 +106,7 @@ Two weeks of water and food, plus a way to cook, stay safe and recharge. Everyth
 - Plus any food or supplies your pets need for the same time
 - Cash: €800 per person in all
 
-**About €450-520.** Each extra person: about €95 more.
+**About €445-515.** Each extra person: about €95 more.
 :::
 
 How far power goes: a phone battery holds about 15-20 Wh. A 20,000 mAh power bank holds about 74 Wh, which is about 3-4 full phone charges after losses.
