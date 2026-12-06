@@ -47,4 +47,4 @@ This was a small area with the rest of Berlin working. People could drive to fri
 - **Somewhere warm to go**, agreed in advance, that takes your pets; **cash**, enough to pay a hotel upfront.
 - A **camping stove**, **charged power banks**, **warm bedding**.
 
-<p class="src">Sources: Schulze, Merkes, Zimmermann, Voss (2026), "Sehr kalt und etwas unheimlich", AKFS/FU Berlin, survey of 15-26 January 2026 (German; linked at blackout-berlin.github.io/more.html); Bock, Dittmer, Windsheimer-Kolla (2026), "Zivilgesellschaftliches Handeln und operativer Katastrophenschutz", FU Berlin Disaster Research Blog. Compiled December 2026 with an AI model (Claude).</p>
+<p class="src">Sources: Schulze, Merkes, Zimmermann, Voss (2026), "Sehr kalt und etwas unheimlich", AKFS/FU Berlin, survey of 15-26 January 2026 (German; doi:10.5281/zenodo.20284970); Bock, Dittmer, Windsheimer-Kolla (2026), "Zivilgesellschaftliches Handeln und operativer Katastrophenschutz", FU Berlin Disaster Research Blog. Compiled December 2026 with an AI model (Claude).</p>
