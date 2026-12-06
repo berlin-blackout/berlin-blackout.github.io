@@ -4,8 +4,8 @@ A short website for anyone in Berlin on what to do in a long power cut, plus the
 https://blackout-berlin.github.io/
 
 - `index.html`: the front page: one PDF to print, one download for phones, and a shopping list.
-- `more.html`: "More, for the nerdy", linked only from the footer: the radio card, official guides, map data, licences.
-- `de/`: the same pages in German (`de/index.html`, `de/more.html`, `de/januar-2026.html`). Every page links to its counterpart in the header.
+- `nerds.html`: "More, for the nerdy", linked only from the footer: the radio card, official guides, map data, licences.
+- `de/`: the same pages in German (`de/index.html`, `de/nerds.html`, `de/januar-2026.html`). Every page links to its counterpart in the header.
 - `berlin/berlin_emergency_map.html`: the offline map (a single HTML file; edited by hand, not built). Its interface is German with `?lang=de` (the German pages link that way), in the German download, or in a German browser; `?lang=en` forces English. The strings are in the dictionary `T` near the top of its main script.
 
 Written with an AI model (Claude) and not reviewed by experts. See the warning on each page.

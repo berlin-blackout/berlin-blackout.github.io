@@ -27,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 LANGS = {"en": "", "de": "de/"}   # language -> output folder ("" = site root)
-PAGES = ["index", "more"]
+PAGES = ["index", "nerds"]
 NAV = []   # the site name in the header links home
 SITE_URL = "https://blackout-berlin.github.io/"
 REPO_URL = "https://github.com/blackout-berlin/blackout-berlin.github.io"
@@ -184,7 +184,7 @@ def page_html(meta, body, name, lang, prefix, offline=False, key=None):
         alt = f'\n<link rel="alternate" hreflang="{other}" href="{ohref}">'
     checked = fmt_date(meta["checked"], lang)
     more = (f'{t["online"]} <a href="{SITE_URL}">{SITE_URL}</a>' if offline
-            else "" if name == "more" else f'<a href="more.html">{t["more"]}</a>')
+            else "" if name == "nerds" else f'<a href="nerds.html">{t["more"]}</a>')
     source = f"content/{lang}/print/{key}" if key and key != name else f"content/{lang}/{name}.md"
     return f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

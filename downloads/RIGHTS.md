@@ -1,6 +1,6 @@
 # Files offered for download: sources and licences
 
-Every file in this folder is listed here with where it came from and why we may share it. Checked 6 December 2026. A third-party file is copied here only when its licence clearly allows sharing; otherwise the site links to the publisher. Third-party files are linked from the "More, for the nerdy" page (`more.html`) and are also in the downloads for phones (`content/pack.txt`, and `content/pack-de.txt` for the German one), together with our own sheets, the map, this list and the licence texts in its `licences/` folder.
+Every file in this folder is listed here with where it came from and why we may share it. Checked 6 December 2026. A third-party file is copied here only when its licence clearly allows sharing; otherwise the site links to the publisher. Third-party files are linked from the "More, for the nerdy" page (`nerds.html`) and are also in the downloads for phones (`content/pack.txt`, and `content/pack-de.txt` for the German one), together with our own sheets, the map, this list and the licence texts in its `licences/` folder.
 
 ## Our own files
 
