@@ -836,7 +836,7 @@ html.print-mode #frame .hint{top:auto;bottom:100%;left:0;right:0;margin:0 auto 1
   <p style="color:#666">Map data © OpenStreetMap contributors (ODbL); pumps may be out of date. Emergency centres: Berlin Senate, November 2026. Drawn with Leaflet.</p>
 </details>
 </div>
-<div id="start" hidden role="dialog" aria-labelledby="startH"><form class="card" novalidate>
+<div id="start" hidden role="dialog" aria-modal="true" aria-labelledby="startH"><form class="card" novalidate>
   <h2 id="startH">Create your custom emergency sheet</h2>
   <label for="plz">Enter your postcode</label>
   <input id="plz" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="postal-code" placeholder="10969">
@@ -878,6 +878,7 @@ const T = {
   "Move and zoom the map until your area is inside the box. Nothing is sent anywhere.": "Verschieb und zoom die Karte, bis deine Gegend im Rahmen ist. Es wird nichts gesendet.",
   "Close the print box": "Druckrahmen schließen", "Key:": "Legende:", "Zoom in more to print this area": "Zoom weiter hinein, um diesen Ausschnitt zu drucken", "Print this area": "Diesen Ausschnitt drucken",
   "Close print box": "Druckrahmen schließen", "Back": "Zurück",
+  "The two extra pages couldn't be loaded; only the map page will print.": "Die beiden Zusatzseiten ließen sich nicht laden; nur die Kartenseite wird gedruckt.",
   "Create your custom emergency sheet": "Erstelle dein persönliches Notfallblatt", "Enter your postcode": "Gib deine Postleitzahl ein", "Continue": "Weiter",
   "Use my location": "Meinen Standort nutzen", "Move the map myself": "Karte selbst verschieben", "Your postcode stays on this device.": "Deine Postleitzahl bleibt auf diesem Gerät.",
   "That is not a Berlin postcode.": "Das ist keine Berliner Postleitzahl.", "Please enter a 5-digit postcode.": "Bitte gib eine fünfstellige Postleitzahl ein.",
@@ -1476,7 +1477,7 @@ function showMe(p) {
       keyboard: false, zIndexOffset: 10000, title: t("You. Tap for what's nearest.") })
       .on("click", () => { if (PRINT_MODE) return; nearAt = Date.now(); openNearMe(); }).addTo(map);
   } else { me.setLatLng([la, lo]); meRing.setLatLng([la, lo]).setRadius(acc); }
-  if (first && PRINT_MODE && !frameEl.hidden) frameTo(L.latLng(la, lo), 2500);
+  if (first && PRINT_MODE && !frameEl.hidden) { frameTo(L.latLng(la, lo), 2500); unfollow(); }   // the box goes there once; then the reader moves the map
   else if (first) { map.setView([la, lo], Math.max(map.getZoom(), 16), { animate: false }); centreOn(la, lo); }
   else if (following) centreOn(la, lo);
   if (nearMe && nearEl.style.display === "block" && hav(nearMeAt[0], nearMeAt[1], la, lo) > 20) openNearMe(true);
@@ -1729,7 +1730,9 @@ function buildSheetAt(mapH) {
     pLayer = L.layerGroup().addTo(pmap);
   }
   pmap.invalidateSize(false);
-  pmap.setView([lat, lng], map.getZoom() + Math.log2(pmap.getSize().x / fv.width), { animate: false });
+  // the printed area: the box's, kept within the box's limits around its centre (Ctrl/Cmd+P can print a box that is too wide)
+  const span = frameMetres(), keep = Math.min(MAX_FRAME_M, Math.max(MIN_FRAME_M * 0.95, span));
+  pmap.setView([lat, lng], map.getZoom() + Math.log2(pmap.getSize().x / fv.width) + Math.log2(span / keep), { animate: false });
   const vb = pmap.getBounds(), inside = ([, p]) => vb.contains([p[0], p[1]]);
 
   // What is inside, nearest the centre first (up to max); or else the nearest one
@@ -1859,25 +1862,29 @@ function buildSheetAt(mapH) {
 // (docs/<lang>/, kept offline by sw.js). Opened as a file there are none: then
 // only the area page prints.
 const PRINT_DOCS = ["first-48-hours", "making-water-safe"];
-let docsReady = null;
+// Loaded pages are kept; a page that failed is tried again on the next call
+// (the print button calls it again). Resolves true when both are in.
+const docHtml = {};
 function loadDocs() {
-  if (docsReady || !/^https?:$/.test(location.protocol)) return docsReady || Promise.resolve();
   const box = document.getElementById("sheetdocs");
-  docsReady = Promise.all(PRINT_DOCS.map(n => fetch("docs/" + LANG + "/" + n + ".html").then(r => r.ok ? r.text() : "").catch(() => "")))
-    .then(pages => {
-      box.innerHTML = pages.map(h => {
-        const main = h && new DOMParser().parseFromString(h, "text/html").querySelector("main");
-        return main ? "<section class='doc'>" + main.innerHTML + "</section>" : "";
-      }).join("");
-    });
-  return docsReady;
+  const one = n => docHtml[n] || !/^https?:$/.test(location.protocol) ? Promise.resolve() :
+    fetch("docs/" + LANG + "/" + n + ".html").then(r => r.ok ? r.text() : Promise.reject(r.status)).then(h => {
+      const main = new DOMParser().parseFromString(h, "text/html").querySelector("main");
+      if (main) docHtml[n] = "<section class='doc'>" + main.innerHTML + "</section>";
+    }).catch(() => {});
+  return Promise.all(PRINT_DOCS.map(one)).then(() => {
+    box.innerHTML = PRINT_DOCS.map(n => docHtml[n] || "").join("");
+    return PRINT_DOCS.every(n => docHtml[n]);
+  });
 }
 // the top-bar button opens and closes the box; the big one on the box prints
 prBtn.onclick = () => frameEl.hidden ? showFrame() : hideFrame();
 goBtn.onclick = async () => {
   checkFrame(); if (goBtn.disabled) return;
-  buildSheet(); await loadDocs();
-  setTimeout(() => window.print(), 250);
+  buildSheet();
+  if (await loadDocs()) return setTimeout(() => window.print(), 250);
+  say(t("The two extra pages couldn't be loaded; only the map page will print."), 15000);   // seen before the print dialog opens
+  setTimeout(() => window.print(), 2500);
 };
 // The print screen: only the map, the box, search, My location and zoom, with a
 // way back to the front page; the box's × goes back too.
@@ -1898,7 +1905,12 @@ if (PRINT_MODE) {
     card.querySelector(".priv").textContent = t("Your postcode stays on this device.");
   }
   const chg = document.getElementById("chg");
-  const done = () => { card.hidden = true; chg.hidden = false; showFrame(); };
+  // modal: the rest of the page is inert while the card is open (so focus cannot leave it)
+  const openCard = open => {
+    card.hidden = !open; chg.hidden = open;
+    for (const el of document.body.children) if (el !== card && el.tagName !== "SCRIPT") el.inert = open;
+  };
+  const done = () => { if (watchId !== null) stopLoc(); openCard(false); showFrame(); goBtn.focus({ preventScroll: true }); };
   form.onsubmit = e => {
     e.preventDefault();
     const v = plz.value.replace(/\s+/g, ""), p = PLZ[v];
@@ -1906,11 +1918,11 @@ if (PRINT_MODE) {
     done(); frameTo(L.latLng(p[0], p[1]), p[2] * 2.4);
   };
   plz.oninput = () => { err.hidden = true; };
-  card.querySelector(".useloc").onclick = () => { done(); if (lastFix) frameTo(L.latLng(lastFix[0], lastFix[1]), 2500); else if (watchId === null) startLoc(); };
+  card.querySelector(".useloc").onclick = () => { done(); startLoc(); };   // done() stopped any earlier watch: a fresh fix frames the box
   card.querySelector(".self").onclick = done;
   chg.textContent = t("Change postcode");
-  chg.onclick = () => { err.hidden = true; chg.hidden = true; card.hidden = false; plz.select(); };
-  card.hidden = false;
+  chg.onclick = () => { err.hidden = true; openCard(true); plz.select(); };
+  openCard(true);
   setTimeout(() => { try { plz.focus({ preventScroll: true }); } catch (e) {} }, 50);
 }
 addEventListener("beforeprint", () => { if (!frameEl.hidden && Date.now() - builtAt > 2000) buildSheet(); });
@@ -1988,6 +2000,7 @@ map.on("click", () => { if (Date.now() - nearAt > 700) closeDocs(); });
   }
   const track = w => { if (w) w.addEventListener("statechange", update); };
   sw.addEventListener("message", e => {
+    if (e.data && e.data.type === "print-screen?" && e.ports[0]) return e.ports[0].postMessage(PRINT_MODE);
     const d = e.data || {};
     if (d.type !== "install-failed" || sw.controller) return;   // a failed update leaves the saved release working
     failed = t(d.quota ? "Couldn't save for offline use: not enough storage space on this device." : "Couldn't save for offline use. Open the map again with a good connection.");

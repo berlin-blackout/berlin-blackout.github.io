@@ -12,7 +12,8 @@
 //   clients.claim): an open window of the old release keeps its page, and the
 //   next load or link to the map gets the new one. (Waiting for every old
 //   window to close meant a reload never updated, so a link that needs the new
-//   page, such as the front page's ?print=1, kept opening the old one.)
+//   page, such as the front page's ?print=1, kept opening the old one.) Open
+//   ?print=1 windows of an older page are reloaded into the new one.
 // - Activate: check this release's cache is complete (repairing it from the
 //   network if not). Only then delete this app's other caches (names starting
 //   with "berlin-map-"), keeping any live newer release. If it cannot be
@@ -24,10 +25,10 @@
 //   for the map's "Ready offline" line; {type: "skip-waiting"} activates at once.
 
 // ---- release (written by build.py) ----
-const RELEASE = "de6006d45d2a";
-const BYTES = 9273027;
+const RELEASE = "aa7b7c499a64";
+const BYTES = 9274297;
 const FILES = {
-  "berlin_emergency_map.html": "a01ac2a6746e9599d0edd7547c5d5f555d5bcede6df35e34c50814d282997e9b",
+  "berlin_emergency_map.html": "545ecf99bf32695eaa5b3fe6f8ad3e6f654fbefb02adb170143cf846259d07d1",
   "manifest.webmanifest": "3ad4c70da964f7f07e0cc526f491d2c10b30a4e6110d35c18a9e8a5e73899c8d",
   "manifest-de.webmanifest": "645461b5f5798ff12fa5d0bbfaa10db1458fb090196c80a63040e6ce9800c8ba",
   "icon-192.png": "e37ee7555af3ee809a421cd1309292b382df63565e43d59d72a99120734bc69f",
@@ -163,6 +164,19 @@ self.addEventListener("activate", e => e.waitUntil((async () => {
   await repair();   // normally nothing to repair; prunes only once this release is complete
   serving = null;
   await self.clients.claim();
+  // A window opened with ?print=1 (the front page's print link) while an older
+  // release was in charge runs that release's page, which may not know the print
+  // screen: such pages do not answer this question and are reloaded, so the
+  // print screen appears on the first visit once this release is in.
+  for (const c of await self.clients.matchAll({ type: "window" })) {
+    if (new URL(c.url).searchParams.get("print") !== "1") continue;
+    const ok = await new Promise(done => {
+      const ch = new MessageChannel(), timer = setTimeout(() => done(false), 1500);
+      ch.port1.onmessage = e => { clearTimeout(timer); done(e.data === true); };
+      try { c.postMessage({ type: "print-screen?" }, [ch.port2]); } catch (err) { clearTimeout(timer); done(false); }
+    });
+    if (!ok) c.navigate(c.url).catch(() => {});   // not awaited: the reload's own request waits for this activation
+  }
 })()));
 
 self.addEventListener("message", e => {
