@@ -7,7 +7,7 @@ title: "Stromausfall in Berlin: die ersten 48 Stunden"
 - **Nur bei dir?** Schau aus dem Fenster und in den Sicherungskasten. Ist auch die Straße dunkel, ist der Ausfall größer.
 - **Licht:** Taschen- und Stirnlampen, keine Kerzen. Kerzen verursachen Brände.
 - **Ausschalten:** Herd, Backofen, Bügeleisen, Heizlüfter und alles, was einen Brand auslösen kann, wenn der Strom zurückkommt. Lass eine Lampe an, damit du merkst, wann er wieder da ist.
-- **Jetzt Wasser abfüllen,** solange es noch läuft: saubere Flaschen und Töpfe zum Trinken, Badewanne und Eimer zum Spülen und Waschen, beides getrennt. Niemand weiß, wie lange noch Wasser aus dem Hahn kommt. In Hochhäusern brauchen die oberen Stockwerke oft elektrische Pumpen, dort kann das Wasser sofort ausfallen; unten kommt meist weiter kaltes Wasser, solange die Leitung in der Straße Druck hat.
+- **Jetzt Wasser abfüllen,** solange es noch läuft: saubere Flaschen und Töpfe zum Trinken, Badewanne und Eimer zum Spülen und Waschen, beides getrennt. Die Wasserwerke haben Notstrom für etwa 36 Stunden, aber niemand weiß, wie lange bei dir noch Wasser aus dem Hahn kommt. In Hochhäusern brauchen die oberen Stockwerke oft elektrische Pumpen, dort kann das Wasser sofort ausfallen; unten kommt meist weiter kaltes Wasser, solange die Leitung in der Straße Druck hat.
 - **Kühl- und Gefrierschrank:** zu lassen. Ein geschlossener Kühlschrank bleibt etwa 4 Stunden kalt, ein voller Gefrierschrank etwa 48, ein halb voller etwa 24.
 - **Handy:** Energiesparmodus an, Helligkeit runter, SMS statt Anrufe. Das Netz hält vielleicht Minuten, vielleicht Stunden.
 - **Ruf nicht 112 oder 110 an, um den Stromausfall zu melden.** Halte die Leitungen für Notfälle frei.

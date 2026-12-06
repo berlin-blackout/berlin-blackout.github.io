@@ -49,6 +49,10 @@ Was du für drei Tage, eine Woche oder zwei Wochen kaufen solltest, mit Preisen.
 
 Die Berliner Wasserwerke brauchen Strom. Ihre Notstromaggregate halten das Wasser bei einem stadtweiten Stromausfall etwa 36 Stunden am Laufen, und in Hochhäusern mit elektrischen Pumpen kann das Wasser sofort wegbleiben. Füll deshalb bei einem Stromausfall gleich Töpfe, Flaschen und die Badewanne, solange das Wasser noch läuft.
 
+## Kühlschrank und Gefrierfach
+
+Lass sie zu. Ein geschlossener Kühlschrank bleibt etwa 4 Stunden kalt, ein volles Gefrierfach etwa 2 Tage. Iss zuerst, was im Kühlschrank ist.
+
 ## Einkaufsliste {#einkaufsliste}
 
 Fang mit Stufe 1 an. Der Berliner Stromausfall im Januar 2026 dauerte fünf Tage, dafür reicht Stufe 2. Die Preise sind grobe deutsche Preise vom Dezember 2026, für eine Person.

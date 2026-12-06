@@ -49,6 +49,10 @@ What to buy for three days, one week or two weeks, with prices.
 
 Berlin's waterworks need electricity. Their emergency generators keep water flowing for about 36 hours in a citywide blackout, and tall buildings with electric pumps can lose water at once. So when the power goes out, fill pots, bottles and the bath while the taps still run.
 
+## Fridge and freezer
+
+Keep them shut. A closed fridge stays cold for about 4 hours, a full freezer for about 2 days. Eat what's in the fridge first.
+
 ## Shopping list {#shopping}
 
 Start with level 1. Berlin's blackout in January 2026 lasted five days, which level 2 covers. Prices are rough German prices in December 2026, for one person.

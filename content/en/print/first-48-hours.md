@@ -7,7 +7,7 @@ title: "Berlin blackout: the first 48 hours"
 - **Is it just you?** Look out of the window and check the fuse box (Sicherungskasten). If the street is dark too, it's a wider outage.
 - **Light:** torches and headlamps, not candles. Candles start fires.
 - **Switch off** the stove, oven, iron, heaters and anything that could start a fire when power returns. Leave one lamp switched on so you notice when it does.
-- **Fill water now,** while the taps still run: clean bottles and pots for drinking, the bath and buckets for flushing and washing. Keep the two apart. Nobody knows how long taps keep running. In a tall building, water to the upper floors often depends on electric pumps and can stop at once; lower floors usually keep cold water while the street mains have pressure.
+- **Fill water now,** while the taps still run: clean bottles and pots for drinking, the bath and buckets for flushing and washing. Keep the two apart. The waterworks have emergency power for about 36 hours, but nobody knows how long your taps keep running. In a tall building, water to the upper floors often depends on electric pumps and can stop at once; lower floors usually keep cold water while the street mains have pressure.
 - **Fridge and freezer:** keep them shut. A closed fridge stays cold for about 4 hours, a full freezer about 48, a half-full one about 24.
 - **Phone:** battery saving on, brightness down, texts not calls. The network may fail within minutes or last for hours.
 - **Don't call 112 or 110 to report the outage.** Keep those lines free for emergencies.
