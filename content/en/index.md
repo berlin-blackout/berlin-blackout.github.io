@@ -16,7 +16,7 @@ What to do in a blackout, how to make water safe, and the emergency numbers and 
 ::: choice
 [Put the map on your phone](src:map){.big}
 
-Emergency help points, water pumps, hospitals, fire and police stations, and where you are. Open it, then add it to your home screen: it then works like an app, without internet. iPhone: in Safari, tap Share, then "Add to Home Screen". Android: in Chrome, tap the menu, then "Add to home screen" or "Install app". Open it once while online so it's saved.
+Water pumps, emergency help points and where you are. Open it and add it to your home screen when it asks: then it works without internet.
 :::
 
 ::: choice
