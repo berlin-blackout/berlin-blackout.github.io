@@ -10,6 +10,20 @@ checked: 2026-12-06
 
 - [Berlin radio frequencies, winter 2026-27](src:radio) (PDF, 2 pages): the full FM dial, plus shortwave and medium wave stations and times for news from outside Berlin.
 
+## Talking without internet {#comms}
+
+When mobile networks and internet fail, these still work between people nearby. Set them up and test them now, with the people you'd want to reach.
+
+- **MeshCore** sends short text messages over radio, not voice: it is not a walkie-talkie. You need a small radio (about €35-50, for example a Seeed Wio Tracker L1 Pro) paired with the free MeshCore app on your phone. One radio reaches about 0.5-2 km in the city, further from a high window. Berlin has several hundred fixed repeaters, which carry messages across the city, but in a long blackout those without batteries switch off, so expect contact within your area.
+  - Berlin settings: preset "EU/UK (Narrow)" (869.618 MHz, 62.5 kHz, SF8, CR8). Set the region to `de-bebb`, or some repeaters ignore your messages.
+  - Test: send `test` in the `#test` channel; Berlin bots reply with the route your message took.
+  - For your own group, use direct messages or a private channel; hashtag channels are public.
+  - Save the app and firmware offline and turn off auto-update, so an update can't break it when you need it.
+  - See the network live: [Berlin coverage map](https://ber.meshmapper.net/), [Berlin messages](https://analyzer.letsmesh.net/packets?region=BER). Ask questions on the [Berlin mesh forum](https://forum.chaosmesh.net/); meetups are at c-base.
+- **Bitchat** (free app, iPhone and Android) sends messages over Bluetooth from phone to phone. Every phone running it passes messages on, so it reaches a building or a few streets, further where many people use it. Install it before you need it.
+- **Briar** (free, Android only) does the same over Bluetooth and Wi-Fi, with good security.
+- **PMR446 walkie-talkies** (about €30-50 a pair, no licence needed) do voice, over a few hundred metres to a couple of kilometres. The simplest choice for staying in touch on a supply run.
+
 ## Official guides {#guides}
 
 The ones marked "copy here" are stored on this site. The others don't allow copies, so download them from the publisher.
