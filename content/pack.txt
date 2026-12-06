@@ -4,16 +4,18 @@ downloads/blackout-print-sheet.pdf -> 1 Emergency sheet - print this.pdf
 berlin/berlin_emergency_map.html -> 2 Map of Berlin - opens in any browser.html
 downloads/case-study-jan-2026.pdf -> 3 What the January 2026 blackout was like.pdf
 downloads/berlin-radio-frequencies-winter-2026-27.pdf -> 4 Berlin radio stations.pdf
-downloads/BBK_Planning_Ahead_for_Crises_EN.pdf -> Official guides/Planning ahead for crises and disasters (German government, English).pdf
-downloads/BBK_Stromausfall_Vorsorge_DE.pdf -> Official guides/Stromausfall - Vorsorge und Selbsthilfe (BBK, Deutsch).pdf
-downloads/FoodSafetyGov_Food_Safety_During_Power_Outage.pdf -> Official guides/Food during a power cut (FoodSafety.gov).pdf
-downloads/CDC_Make_Water_Safe_During_Emergency.pdf -> Official guides/Making water safe (CDC).pdf
-downloads/CDC_Carbon_Monoxide_Fact_Sheet.pdf -> Official guides/Carbon monoxide poisoning (CDC).pdf
-downloads/RDPO_Twin_Bucket_Emergency_Toilet.pdf -> Official guides/Emergency toilet from two buckets.pdf
-downloads/FDA_Insulin_Storage_and_Switching.pdf -> Official guides/Insulin in an emergency (FDA).pdf
-downloads/FEMA_Power_Outage_sheet.pdf -> Official guides/Power cut checklist (FEMA).pdf
-downloads/FEMA_Are_You_Ready_2020.pdf -> Official guides/Are You Ready - general guide (FEMA).pdf
-downloads/WHO_Doing_What_Matters_2020.pdf -> Official guides/Coping with stress (WHO).pdf
+downloads/BBK_Planning_Ahead_for_Crises_EN.pdf -> Guides/Planning ahead for crises and disasters (German government, English).pdf
+downloads/BBK_Stromausfall_Vorsorge_DE.pdf -> Guides/Stromausfall - Vorsorge und Selbsthilfe (BBK, Deutsch).pdf
+downloads/BBK_Medicine_Cabinet_EN.pdf -> Guides/Medicine cabinet - what to keep at home (BBK).pdf
+downloads/ERC_Guidelines_for_Everyone_2025.pdf -> Guides/First aid and CPR (European Resuscitation Council).pdf
+downloads/Where_There_Is_No_Doctor_2025.pdf -> Guides/Where There Is No Doctor (Hesperian).pdf
+downloads/FoodSafetyGov_Food_Safety_During_Power_Outage.pdf -> Guides/Food during a power cut (FoodSafety.gov).pdf
+downloads/CDC_Make_Water_Safe_During_Emergency.pdf -> Guides/Making water safe (CDC).pdf
+downloads/CDC_Carbon_Monoxide_Fact_Sheet.pdf -> Guides/Carbon monoxide poisoning (CDC).pdf
+downloads/RDPO_Twin_Bucket_Emergency_Toilet.pdf -> Guides/Emergency toilet from two buckets.pdf
+downloads/FDA_Insulin_Storage_and_Switching.pdf -> Guides/Insulin in an emergency (FDA).pdf
+downloads/FEMA_Power_Outage_sheet.pdf -> Guides/Power cut checklist (FEMA).pdf
+downloads/AKFS_January_2026_Survey_Summary_DE.pdf -> Guides/January 2026 blackout - resident survey summary (FU Berlin, Deutsch).pdf
 content/licences.txt -> Licences/about-these-files.txt
 berlin/LEAFLET-LICENSE.txt -> Licences/leaflet-licence.txt
 downloads/RIGHTS.md -> Licences/where-each-file-comes-from.md

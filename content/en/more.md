@@ -20,15 +20,6 @@ When mobile networks and internet fail, these still work between people nearby. 
 - **Briar** (free, Android only) does the same over Bluetooth and Wi-Fi, with good security.
 - **PMR446 walkie-talkies** (about €30-50 a pair, no licence needed) do voice, over a few hundred metres to a couple of kilometres. The simplest choice for staying in touch on a supply run.
 
-## Further reading {#reading}
-
-Links to the publishers' own sites.
-
-- [BBK: Medicine cabinet](src:bbk-meds): what medicines and first aid supplies to keep at home, from the German government.
-- [ERC: Guidelines for Everyone](src:erc) (PDF, about 17 MB): CPR and first aid for anyone, from the European Resuscitation Council.
-- [Where There Is No Doctor and Where There Is No Dentist](src:wtnd) (Hesperian, chapter PDFs): illness and injury when a doctor is hard to reach.
-- [The survey after the January 2026 blackout](src:akfs) (AKFS, PDF, about 5 MB, German): the full report behind our January 2026 page.
-
 ## Offline Wikipedia {#wikipedia}
 
 Install the free [Kiwix app](src:kiwix-apps). In the app, or at [library.kiwix.org](src:kiwix-library), download "Wikipedia medicine" (about 1 GB, text only) or the most-read Wikipedia articles (about 2.6 GB). They work without internet.

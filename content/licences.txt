@@ -9,7 +9,8 @@ Open Database License (ODbL): https://www.openstreetmap.org/copyright
 The emergency centres come from the Berlin Senate's public list (November 2026).
 The map is drawn with Leaflet; its licence is in leaflet-licence.txt in this folder.
 
-The official guides (CDC, FEMA, FDA, FoodSafety.gov, WHO, PublicAlerts) are copied with their
-publishers' permission or as public works. The two BBK brochures are (c) BBK, free public
-information, included without a separate licence and removed on request; their sources, licences and notices are in
+The US guides (CDC, FEMA, FDA, FoodSafety.gov) are public works, and the bucket toilet flyer
+allows non-commercial copying with credit. The BBK brochures, the ERC first aid guide, Where
+There Is No Doctor and the survey summary belong to their publishers and are included without
+a separate licence; they will be removed on request; their sources, licences and notices are in
 where-each-file-comes-from.md in this folder. Use by this site does not imply endorsement.

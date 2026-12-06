@@ -21,19 +21,26 @@ The map in `../berlin/` uses OpenStreetMap data, © OpenStreetMap contributors, 
 |---|---|
 | `BBK_Planning_Ahead_for_Crises_EN.pdf` | Bundesamt für Bevölkerungsschutz und Katastrophenhilfe (BBK), "Planning ahead for crises and disasters", English edition, https://www.bbk.bund.de . © BBK. A free public information brochure, not for sale. Included without a separate licence; removed on request. |
 | `BBK_Stromausfall_Vorsorge_DE.pdf` | BBK, "Stromausfall: Vorsorge und Selbsthilfe", 2026, https://www.bbk.bund.de . © BBK; cover photo © Claire Hughes/BBK. Free public information brochure, not for sale. Included without a separate licence; removed on request. |
+| `BBK_Medicine_Cabinet_EN.pdf` | BBK web page "Medicine cabinet" (English), printed November 2026, https://www.bbk.bund.de . © BBK. Free public information. Included without a separate licence; removed on request. |
+
+## Other guides included in the download
+
+| File | Source and terms |
+|---|---|
+| `ERC_Guidelines_for_Everyone_2025.pdf` | European Resuscitation Council, "Guidelines for Everyone", 2025, https://www.erc.edu . © ERC. Included without a separate licence; removed on request. |
+| `Where_There_Is_No_Doctor_2025.pdf` | Hesperian Health Guides, "Where There Is No Doctor", 2025, https://hesperian.org . © Hesperian. Included without a separate licence; removed on request. |
+| `AKFS_January_2026_Survey_Summary_DE.pdf` | Schulze, Merkes, Zimmermann, Voss (2026), AKFS / Katastrophenforschungsstelle, FU Berlin, summary of the resident survey after the January 2026 blackout. Zenodo lists CC BY 4.0; the PDF says all rights reserved. Credited here; removed on request. |
 
 ## Third-party files copied here
 
 | File | Source | Licence and attribution |
 |---|---|---|
 | `FEMA_Power_Outage_sheet.pdf` | FEMA, "Be prepared for a power outage", V-1008, Dec 2023. Copy from https://www.cpp.edu/em/documents/power-outage-safety-tips-readygov-pdf.pdf | US federal government work, not subject to copyright in the US. FEMA says Ready campaign materials may be reproduced. Source: FEMA / Ready.gov. |
-| `FEMA_Are_You_Ready_2020.pdf` | FEMA, "Are You Ready?", 2020. https://www.ready.gov/sites/default/files/2021-03/are-you-ready-guide.pdf | US federal government work. Same as above. Source: FEMA / Ready.gov. |
 | `CDC_Make_Water_Safe_During_Emergency.pdf` | CDC, "Make water safe during an emergency", 2022. https://www.cdc.gov/water-emergency/media/pdfs/make-water-safe-during-emergency-p.pdf | US federal government work; CDC says most of its material is public domain and may be reproduced with credit. Unchanged copy. Source: CDC. |
 | `CDC_Carbon_Monoxide_Fact_Sheet.pdf` | CDC, carbon monoxide poisoning fact sheet, 2012. https://www.cdc.gov/carbon-monoxide/media/pdfs/Flyer_Danger.pdf | US federal government work, as above. No third-party photos. Unchanged copy. Source: CDC. |
 | `FoodSafetyGov_Food_Safety_During_Power_Outage.pdf` | FoodSafety.gov (US Department of Health and Human Services), "Food safety during a power outage" charts, 2024, web page saved as PDF. https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage | US federal government work. Contains only text, tables and the site banner. Source: FoodSafety.gov / HHS. |
 | `FDA_Insulin_Storage_and_Switching.pdf` | US FDA, "Information regarding insulin storage and switching between products in an emergency", web page saved as PDF, 2026. https://www.fda.gov/drugs/emergency-preparedness-drugs/information-regarding-insulin-storage-and-switching-between-products-emergency | US federal government work. Text only. Source: US FDA. |
 | `RDPO_Twin_Bucket_Emergency_Toilet.pdf` | Regional Disaster Preparedness Organization (RDPO) of the Portland Metropolitan Region, "Emergency toilet: twin bucket system" flyer, 2020. https://www.publicalerts.org/toilet | PublicAlerts' "Reproduction of materials" terms allow non-commercial use with credit. Credit: Produced by the Regional Disaster Preparedness Organization (RDPO) of the Portland Metropolitan Region, with funding from the US Department of Homeland Security's Urban Areas Security Initiative grant program. Unchanged copy; shared here without charge. |
-| `WHO_Doing_What_Matters_2020.pdf` | World Health Organization, "Doing what matters in times of stress: an illustrated guide", 2020. https://www.who.int/publications/i/item/9789240003927 | [CC BY-NC-SA 3.0 IGO](https://creativecommons.org/licenses/by-nc-sa/3.0/igo). Citation: Doing what matters in times of stress: an illustrated guide. Geneva: World Health Organization; 2020. Licence: CC BY-NC-SA 3.0 IGO. Unchanged copy, shared without charge. WHO does not endorse this site. |
 
 US government agencies (CDC, FDA, FEMA, HHS) do not endorse this site or its advice. Their documents are free on their own websites, which may have newer versions.
 
