@@ -1,7 +1,7 @@
 # Der Download fürs Handy, auf Deutsch: nummerierte Dateien, keine Webseite. Wie content/pack.txt.
 # One file per line; "repo path -> path in the zip" renames. The pack command fails if a file is missing.
 downloads/notfallblatt-stromausfall.pdf -> 1 Notfallblatt - zum Ausdrucken.pdf
-content/berlin_emergency_map.html -> 2 Karte von Berlin - öffnet in jedem Browser.html
+berlin/berlin_emergency_map.html -> 2 Karte von Berlin - öffnet in jedem Browser.html
 downloads/stromausfall-januar-2026.pdf -> 3 So war der Stromausfall im Januar 2026.pdf
 downloads/berlin-radio-frequencies-winter-2026-27.pdf -> 4 Radiosender in Berlin (auf Englisch).pdf
 downloads/BBK_Stromausfall_Vorsorge_DE.pdf -> Ratgeber/Stromausfall - Vorsorge und Selbsthilfe (BBK).pdf

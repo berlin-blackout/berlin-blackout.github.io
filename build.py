@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the Berlin Blackout site from the Markdown in content/.
 
-  python3 build.py              -> the pages, English at the root and German in de/, the web map, the map app's documents in
+  python3 build.py              -> the pages, English at the root and German in de/, the map app's documents in
                                    berlin/docs/ and the release list in berlin/sw.js (needs pandoc)
   python3 build.py pdfs         -> the print sheets in downloads/ from content/<lang>/print/ (needs pandoc and WeasyPrint)
   python3 build.py check        -> every local link and download in the built pages exists
@@ -13,13 +13,10 @@ Local targets in sources.tsv are relative to the site root; the build adds "../"
 Each language has its own print pages, PDFs and zip (L10N below). The zip (content/pack.txt) holds the PDFs and the map under plain numbered names, no web page.
 Pages are built on a laptop and committed; GitHub Pages serves them as they are.
 
-The map is edited by hand in content/berlin_emergency_map.html (whole base map inline; also the map in the zip).
-build() makes the web map from it with tools/split_map.py: berlin/berlin_emergency_map.html, light, with a core of the
-base map inline, and berlin/map-detail.<hash>.json with the rest, loaded by the page in the background.
-The web map is a home-screen web app. Its documents are built from the same print sheets
+The map (berlin/berlin_emergency_map.html) is a home-screen web app. Its documents are built from the same print sheets
 into berlin/docs/<lang>/ (APP_DOCS), and its service worker berlin/sw.js precaches one release: the files in
-app_files() (the detail file too) with their SHA-256, written by build() between the markers in sw.js. Edit the map,
-then rebuild, or `check` fails because the web map or the release list no longer matches.
+app_files() with their SHA-256, written by build() between the markers in sw.js. Edit the map by hand, then rebuild,
+or `check` fails because the release list no longer matches the files.
 """
 import csv
 import json
@@ -33,9 +30,6 @@ import sys
 import urllib.parse
 import zipfile
 from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
-import split_map   # noqa: E402  (tools/split_map.py)
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
@@ -240,9 +234,8 @@ def page_html(meta, body, name, lang, prefix, offline=False, key=None):
 
 
 def app_files():
-    """Every file of the map app's release, relative to berlin/: the detail file of the base map last."""
-    detail = sorted(p.name for p in APP.glob(split_map.DETAIL_GLOB))
-    return APP_FIXED + [f"docs/{lang}/{name}.html" for lang in LANGS for name, _ in APP_DOCS] + detail
+    """Every file of the map app's release, relative to berlin/."""
+    return APP_FIXED + [f"docs/{lang}/{name}.html" for lang in LANGS for name, _ in APP_DOCS]
 
 
 def sw_block():
@@ -323,7 +316,6 @@ def app_bytes():
 
 def build():
     src = sources()
-    split_map.write()
     build_app(src)
     for lang, outdir in LANGS.items():
         prefix = "../" * outdir.count("/")
@@ -435,11 +427,6 @@ def check_app(bad):
         lang = f.split("/")[1]
         if text.count('class="ext"') != text.count(f'({APP_L10N[lang]["net"]})') or re.search(r'<a href="https?:(?![^>]*class="ext")', text):
             bad.append(f"berlin/{f}: a link to the internet is not marked as needing it")
-    page, detail_name, detail = split_map.current()
-    details = sorted(p.name for p in APP.glob(split_map.DETAIL_GLOB))
-    if (APP / APP_MAP).read_text(encoding="utf-8") != page or details != [detail_name] or (APP / detail_name).read_bytes() != detail:
-        bad.append("the web map (berlin/berlin_emergency_map.html and berlin/map-detail.*.json) is older than "
-                   "content/berlin_emergency_map.html: run python3 build.py")
     map_text = (APP / APP_MAP).read_text(encoding="utf-8")
     for lang in LANGS:
         for name, _ in APP_DOCS:

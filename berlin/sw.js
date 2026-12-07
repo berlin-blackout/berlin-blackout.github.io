@@ -1,6 +1,4 @@
-// Offline store for the Berlin emergency map, the detail file of its base map
-// (map-detail.<hash>.json, loaded by the page after its first render) and its
-// documents (docs/).
+// Offline store for the Berlin emergency map and its documents (docs/).
 //
 // A release is the set of files listed below, each with its SHA-256; build.py
 // writes that block, the rest of this file is edited by hand.
@@ -22,19 +20,15 @@
 //   repaired (offline), nothing is deleted and pages come from the newest
 //   older release that is complete, until this one is.
 // - Fetch: the release's files come from the cache, ignoring ?lang=... and #...;
-//   anything else (the CSV and GPX downloads) goes to the network as normal,
-//   except another release's detail file: a window still showing an older page
-//   asks for its own one by name (the hash in the name keeps it from loading a
-//   newer, different one), which comes from that release's cache while it is
-//   still kept, else from the network.
+//   anything else (the CSV and GPX downloads) goes to the network as normal.
 // - Messages: {type: "status"} answers whether the release in use is complete,
 //   for the map's "Ready offline" line; {type: "skip-waiting"} activates at once.
 
 // ---- release (written by build.py) ----
-const RELEASE = "93e0d7f2b9c9";
-const BYTES = 10450614;
+const RELEASE = "f4d724d2a7ad";
+const BYTES = 8658299;
 const FILES = {
-  "berlin_emergency_map.html": "fe45ffc222513bd7249335266882f543fb709565c1b30ef892d84882028cc617",
+  "berlin_emergency_map.html": "9c2c3054ed2133a88fc66dbe87c31e3c44b35bf901dfeb99b387f18ad38ca50d",
   "manifest.webmanifest": "3ad4c70da964f7f07e0cc526f491d2c10b30a4e6110d35c18a9e8a5e73899c8d",
   "manifest-de.webmanifest": "645461b5f5798ff12fa5d0bbfaa10db1458fb090196c80a63040e6ce9800c8ba",
   "icon-192.png": "e37ee7555af3ee809a421cd1309292b382df63565e43d59d72a99120734bc69f",
@@ -47,8 +41,7 @@ const FILES = {
   "docs/de/numbers.html": "f19c7c64251b750f4238de2fb943bda5173c47b4db5f43a1f97d51b15fcf130e",
   "docs/de/first-48-hours.html": "8d6fc7455bc1c2c0f2e8d43d8b7316a6d7bbb8e93e209f401e116fdef1077cc3",
   "docs/de/making-water-safe.html": "15b8973fa38689ef03cd64ffb9bd60ff01a672253a16685c9bd47e76b1ba3f14",
-  "docs/de/january-2026.html": "afdeda8b9dccf3bd7fbd61f39a7ba17ca796a5f5537c361db2a7346996e0a7e5",
-  "map-detail.ad66998ed6c4.json": "ad66998ed6c4db5eac7f423d6d6d0a5ed72fc1738647b97b0eb3945660b22b17"
+  "docs/de/january-2026.html": "afdeda8b9dccf3bd7fbd61f39a7ba17ca796a5f5537c361db2a7346996e0a7e5"
 };
 // ---- end of release ----
 
@@ -56,7 +49,7 @@ const PREFIX = "berlin-map-";
 const CACHE = PREFIX + RELEASE;
 const abs = p => new URL(p, self.location).href;
 const KEYS = new Map(Object.keys(FILES).map(p => [abs(p), p]));
-const TYPES = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", png: "image/png", webmanifest: "application/manifest+json", json: "application/json" };
+const TYPES = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", png: "image/png", webmanifest: "application/manifest+json" };
 const hex = buf => Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, "0")).join("");
 
 // One file of the release as a Response, or a reason why not.
@@ -196,11 +189,7 @@ self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const u = new URL(e.request.url);
   const key = u.origin + u.pathname;   // one cached copy per file: ?lang=de and the plain address share it
-  if (!KEYS.has(key)) {
-    if (u.origin === self.location.origin && /\/map-detail\.[0-9a-f]+\.json$/.test(u.pathname))
-      e.respondWith(caches.match(key).then(hit => hit || fetch(e.request)));
-    return;
-  }
+  if (!KEYS.has(key)) return;
   e.respondWith(servingCache().then(name => caches.open(name)).then(c => c.match(key))
     .then(hit => hit || fetch(e.request))
     .catch(() => new Response("Offline, and this file is not saved on this device yet.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } })));

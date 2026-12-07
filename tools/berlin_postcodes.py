@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-MAP = Path(__file__).resolve().parent.parent / "content" / "berlin_emergency_map.html"
+MAP = Path(__file__).resolve().parent.parent / "berlin" / "berlin_emergency_map.html"
 QUERY = '[out:json][timeout:240];area(3600062422)->.b;rel(area.b)["boundary"="postal_code"];out geom;'
 LINE = re.compile(r"^const PLZ = .*;$", re.M)
 
