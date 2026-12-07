@@ -8,7 +8,7 @@ const [, , base, out, code, lang] = process.argv;
   const browser = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' });
   const page = await browser.newPage();
   await page.setViewport({ width: 1100, height: 850 });
-  await page.goto(base + '/berlin/berlin_emergency_map.html?lang=' + lang + '&print=1&x=' + Date.now(), { waitUntil: 'load' });
+  await page.goto(base + '/berlin/berlin_emergency_map.html?lang=' + lang + '&print=1&pdf=0&x=' + Date.now(), { waitUntil: 'load' });
   await page.waitForSelector('#plz', { visible: true, timeout: 20000 });
   await page.type('#plz', code);
   await page.click('button.cont');

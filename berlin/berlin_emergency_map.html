@@ -22,9 +22,9 @@ const DE = LANG === "de";
 document.documentElement.lang = LANG;
 const PRINT_MODE = new URLSearchParams(location.search).get("print") === "1";
 if (PRINT_MODE) document.documentElement.classList.add("print-mode", "pm-loading");
-// With ?pdf=1 the print screen's button makes the sheet as one PDF file instead of printing it; only on the
-// web: the copy opened as a file prints. PDF_DEFAULT = true would make the PDF the default (then ?pdf=0 prints).
-const PDF_DEFAULT = false;
+// The print screen's button makes the sheet as one PDF file and downloads it (the default since 7 Dec 2026;
+// ?pdf=0 prints instead); only on the web: the copy opened as a file prints.
+const PDF_DEFAULT = true;
 const PDF_MODE = PRINT_MODE && /^https?:$/.test(location.protocol) &&
   (new URLSearchParams(location.search).get("pdf") || (PDF_DEFAULT ? "1" : "0")) === "1";
 // Safari, and every browser on an iPhone or iPad (all use Safari's engine), print with their
