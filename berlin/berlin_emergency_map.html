@@ -2123,17 +2123,22 @@ function exportPage(art) {
 // page 1 as an image: at 200 dpi, or 150 if the browser cannot make a canvas that big
 async function pagePicture(node) {
   for (const dpi of [200, 150]) {
-    let c = null;
+    let c = null, cloneDoc = null;
     try {
       const r = node.getBoundingClientRect();
       c = await html2canvas(node, { scale: dpi / 96, width: r.width, height: r.height, backgroundColor: "#ffffff", logging: false,
         // only the page itself is copied (not the 9 MB map page): every other part of <body> is left out
         ignoreElements: el => el.parentNode === document.body && el !== node,
-        onclone: doc => { const n = doc.getElementById("pdfsheet"); n.style.left = "0"; n.style.top = "0"; } });
+        onclone: doc => { cloneDoc = doc; const n = doc.getElementById("pdfsheet"); n.style.left = "0"; n.style.top = "0"; } });
       const blob = await new Promise(done => c.toBlob(done, PDF_IMAGE[0], PDF_IMAGE[1]));
       if (blob && blob.size > 1000) return blob;
     } catch (e) { console.warn("page 1 at " + dpi + " dpi:", e); }
-    finally { if (c) c.width = c.height = 0; }
+    finally {
+      if (c) c.width = c.height = 0;
+      // html2canvas removes its copy of the page only when it succeeds: after a failure, clear it ourselves
+      const fr = cloneDoc && cloneDoc.defaultView && cloneDoc.defaultView.frameElement;
+      if (fr && fr.parentNode) { for (const x of cloneDoc.querySelectorAll("canvas")) x.width = x.height = 0; fr.remove(); }
+    }
   }
   throw new Error("page 1 could not be drawn");
 }
