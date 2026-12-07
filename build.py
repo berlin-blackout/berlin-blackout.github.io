@@ -38,6 +38,35 @@ PAGES = ["index", "nerds"]
 NAV = []   # the site name in the header links home
 SITE_URL = "https://berlin-blackout.github.io/"
 REPO_URL = "https://github.com/berlin-blackout/berlin-blackout.github.io"
+# Anonymous visit counting with GoatCounter (dashboard: https://cian.goatcounter.com): no cookies, no outside script.
+# Sends only the page address (with ?print= and ?lang= kept, " (app)" for the home-screen app), the site a visitor
+# came from, and named events (downloads of .zip/.pdf links, "print area" from the map). Nothing is sent from copies
+# on a device (the zip), localhost or any other host. The same block goes into every site page and, between the
+# markers, into the map; build.py check says when the map's copy is out of date.
+COUNT_JS = """<!-- count: written by build.py (COUNT_JS); edit it there -->
+<script>
+(function () {
+  if (location.hostname !== "berlin-blackout.github.io") return;
+  function send(p, ev) {
+    try {
+      var r = document.referrer && new URL(document.referrer).hostname !== location.hostname ? document.referrer : "";
+      var u = "https://cian.goatcounter.com/count?p=" + encodeURIComponent(p) + (ev ? "&e=true" : "&r=" + encodeURIComponent(r)) +
+        "&rnd=" + Math.random().toString(36).slice(2);
+      if (!(navigator.sendBeacon && navigator.sendBeacon(u))) new Image().src = u;
+    } catch (e) {}
+  }
+  window.bbCount = send;
+  var q = new URLSearchParams(location.search), keep = [];
+  ["print", "lang"].forEach(function (k) { if (q.get(k)) keep.push(k + "=" + q.get(k)); });
+  var app = window.matchMedia && matchMedia("(display-mode: standalone)").matches;
+  send(location.pathname + (keep.length ? "?" + keep.join("&") : "") + (app ? " (app)" : ""));
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href");
+    if (h && /\\.(zip|pdf)([?#]|$)/i.test(h)) send("download: " + h.split(/[?#]/)[0].split("/").pop(), true);
+  });
+})();
+</script>
+<!-- /count -->"""
 PACK_TAG = "offline-pack"
 MONTHS_DE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
 
@@ -53,7 +82,7 @@ L10N = {
                      ["_numbers.md", "first-48-hours.md"])],
         "pack": "pack.txt", "zip": "berlin-blackout-offline.zip", "manifest": "berlin-blackout-offline-MANIFEST.txt",
         "manifest_head": "Berlin Blackout download for phones, built {date}",
-        "switch": "Deutsch", "checked": "Last checked {date}.", "more": "More, for the nerdy", "online": "Online at",
+        "switch": "Deutsch", "checked": "Last checked {date}.", "count": "Visits are counted anonymously, without cookies.", "more": "More, for the nerdy", "online": "Online at",
     },
     "de": {
         "print_pages": {"januar-2026": "case-study-jan-2026.md"},
@@ -62,7 +91,7 @@ L10N = {
                      ["_numbers.md", "first-48-hours.md"])],
         "pack": "pack-de.txt", "zip": "berlin-blackout-offline-de.zip", "manifest": "berlin-blackout-offline-de-MANIFEST.txt",
         "manifest_head": "Berlin Blackout, Download fürs Handy, erstellt am {date}",
-        "switch": "English", "checked": "Zuletzt geprüft am {date}.", "more": "Mehr für Nerds", "online": "Online unter",
+        "switch": "English", "checked": "Zuletzt geprüft am {date}.", "count": "Besuche werden anonym gezählt, ohne Cookies.", "more": "Mehr für Nerds", "online": "Online unter",
     },
 }
 
@@ -227,8 +256,8 @@ def page_html(meta, body, name, lang, prefix, offline=False, key=None):
 {body}
 </main>
 <footer class="site">
-<p>{t["checked"].format(date=checked)} {more}</p>
-</footer>
+<p>{t["checked"].format(date=checked)} {more}</p>{"" if offline else f'{chr(10)}<p class="count">{t["count"]}</p>'}
+</footer>{"" if offline else chr(10) + COUNT_JS}
 </body></html>
 """
 
@@ -305,9 +334,24 @@ def build_app(src):
             out = docs / lang / f"{name}.html"
             out.write_text(app_page(lang, name, md_file, src, checked), encoding="utf-8")
             print(f"wrote {out.relative_to(ROOT)}")
+    m = map_with_count()
+    if m != (APP / APP_MAP).read_text(encoding="utf-8"):
+        (APP / APP_MAP).write_text(m, encoding="utf-8")
+        print(f"wrote berlin/{APP_MAP} (visit counting block)")
     text, a, b = sw_current()
     (APP / "sw.js").write_text(text[:a] + sw_block() + text[b:], encoding="utf-8")
     print(f"wrote berlin/sw.js (release of {len(app_files())} files, {human_size(app_bytes())})")
+
+
+def map_with_count():
+    """The map's text with the current COUNT_JS between its markers (added before </body> the first time)."""
+    text = (APP / APP_MAP).read_text(encoding="utf-8")
+    a = text.find("<!-- count:")
+    if a < 0:
+        b = text.rindex("</body>")
+        return text[:b] + COUNT_JS + "\n" + text[b:]
+    b = text.index("<!-- /count -->", a) + len("<!-- /count -->")
+    return text[:a] + COUNT_JS + text[b:]
 
 
 def app_bytes():
@@ -437,6 +481,8 @@ def check_app(bad):
         start = json.loads((APP / m).read_text(encoding="utf-8"))["start_url"]
         if (APP / start.split("?")[0]).resolve() not in kept:
             bad.append(f"berlin/{m}: start_url {start} is not kept offline")
+    if map_with_count() != (APP / APP_MAP).read_text(encoding="utf-8"):
+        bad.append(f"berlin/{APP_MAP} has an older visit counting block: run python3 build.py")
     text, a, b = sw_current()
     if text[a:b] != sw_block():
         bad.append("berlin/sw.js lists an older release: run python3 build.py")

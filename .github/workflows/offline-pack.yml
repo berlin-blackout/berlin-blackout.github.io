@@ -1,6 +1,7 @@
 # Keeps the "offline-pack" release up to date: on every change to main, builds the downloads for phones,
 # English from content/pack.txt and German from content/pack-de.txt, and uploads both with their dated
-# lists of checksums. The build fails if a promised file is missing or has no entry in downloads/RIGHTS.md.
+# lists of checksums; a zip is replaced only when its contents changed, so its download count is kept
+# (tools/upload_pack.py). The build fails if a promised file is missing or has no entry in downloads/RIGHTS.md.
 name: offline pack
 on:
   push:
@@ -19,11 +20,7 @@ jobs:
           python-version: "3.12"
       - name: Build the zips
         run: python3 -I build.py pack dist
-      - name: Upload to the offline-pack release
+      - name: Upload to the offline-pack release (only zips whose contents changed, keeping download counts)
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release view offline-pack >/dev/null 2>&1 || gh release create offline-pack --title "Offline pack" \
-            --notes "The Berlin Blackout emergency sheet, map and guides as one download for phones, in English (berlin-blackout-offline.zip) and German (berlin-blackout-offline-de.zip). Rebuilt on every change."
-          gh release upload offline-pack dist/berlin-blackout-offline.zip dist/berlin-blackout-offline-MANIFEST.txt \
-            dist/berlin-blackout-offline-de.zip dist/berlin-blackout-offline-de-MANIFEST.txt --clobber
+        run: python3 -I tools/upload_pack.py upload dist

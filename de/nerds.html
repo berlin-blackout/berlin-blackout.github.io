@@ -55,5 +55,30 @@ Hier findest du mehr, falls du tiefer einsteigen möchtest. Für die Grundlagen 
 </main>
 <footer class="site">
 <p>Zuletzt geprüft am 6. Dezember 2026. </p>
+<p class="count">Besuche werden anonym gezählt, ohne Cookies.</p>
 </footer>
+<!-- count: written by build.py (COUNT_JS); edit it there -->
+<script>
+(function () {
+  if (location.hostname !== "berlin-blackout.github.io") return;
+  function send(p, ev) {
+    try {
+      var r = document.referrer && new URL(document.referrer).hostname !== location.hostname ? document.referrer : "";
+      var u = "https://cian.goatcounter.com/count?p=" + encodeURIComponent(p) + (ev ? "&e=true" : "&r=" + encodeURIComponent(r)) +
+        "&rnd=" + Math.random().toString(36).slice(2);
+      if (!(navigator.sendBeacon && navigator.sendBeacon(u))) new Image().src = u;
+    } catch (e) {}
+  }
+  window.bbCount = send;
+  var q = new URLSearchParams(location.search), keep = [];
+  ["print", "lang"].forEach(function (k) { if (q.get(k)) keep.push(k + "=" + q.get(k)); });
+  var app = window.matchMedia && matchMedia("(display-mode: standalone)").matches;
+  send(location.pathname + (keep.length ? "?" + keep.join("&") : "") + (app ? " (app)" : ""));
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href");
+    if (h && /\.(zip|pdf)([?#]|$)/i.test(h)) send("download: " + h.split(/[?#]/)[0].split("/").pop(), true);
+  });
+})();
+</script>
+<!-- /count -->
 </body></html>

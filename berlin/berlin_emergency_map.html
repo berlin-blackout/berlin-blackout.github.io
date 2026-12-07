@@ -1951,6 +1951,7 @@ doneEl.querySelector(".redo").onclick = () => { doneEl.hidden = true; goBtn.focu
 doneEl.addEventListener("keydown", e => { if (e.key === "Escape") doneEl.hidden = true; });
 goBtn.onclick = async () => {
   checkFrame(); if (goBtn.disabled) return;
+  if (window.bbCount) bbCount("print area" + (DE ? " (de)" : ""), true);   // an anonymous count, no place or postcode
   buildSheet();
   if (await loadDocs()) return setTimeout(printNow, 250);
   say(t("The extra pages couldn't be loaded; only the map page will print."), 15000);   // seen before the print dialog opens
@@ -2108,5 +2109,29 @@ map.on("click", () => { if (Date.now() - nearAt > 700) closeDocs(); });
   if (ios) setTimeout(() => show(t("To use this map without internet: tap Share, then Add to Home Screen. Then open the new icon once with internet and wait for “Ready offline”.")), 2500);
 })();
 </script>
+<!-- count: written by build.py (COUNT_JS); edit it there -->
+<script>
+(function () {
+  if (location.hostname !== "berlin-blackout.github.io") return;
+  function send(p, ev) {
+    try {
+      var r = document.referrer && new URL(document.referrer).hostname !== location.hostname ? document.referrer : "";
+      var u = "https://cian.goatcounter.com/count?p=" + encodeURIComponent(p) + (ev ? "&e=true" : "&r=" + encodeURIComponent(r)) +
+        "&rnd=" + Math.random().toString(36).slice(2);
+      if (!(navigator.sendBeacon && navigator.sendBeacon(u))) new Image().src = u;
+    } catch (e) {}
+  }
+  window.bbCount = send;
+  var q = new URLSearchParams(location.search), keep = [];
+  ["print", "lang"].forEach(function (k) { if (q.get(k)) keep.push(k + "=" + q.get(k)); });
+  var app = window.matchMedia && matchMedia("(display-mode: standalone)").matches;
+  send(location.pathname + (keep.length ? "?" + keep.join("&") : "") + (app ? " (app)" : ""));
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href");
+    if (h && /\.(zip|pdf)([?#]|$)/i.test(h)) send("download: " + h.split(/[?#]/)[0].split("/").pop(), true);
+  });
+})();
+</script>
+<!-- /count -->
 </body>
 </html>
