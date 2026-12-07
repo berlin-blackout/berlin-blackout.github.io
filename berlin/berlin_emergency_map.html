@@ -1971,7 +1971,7 @@ goBtn.onclick = async () => {
 if (PRINT_MODE) {
   baseLayer.options.districts = false; baseLayer.redraw();   // no district borders on the print screen either
   const back = document.getElementById("back");
-  back.href = DE ? "../de/index.html" : "../index.html"; back.textContent = "← " + t("Back"); back.hidden = false;
+  back.href = location.protocol === "file:" ? (DE ? "../de/index.html" : "../index.html") : (DE ? "../de/" : "../"); back.textContent = "← " + t("Back"); back.hidden = false;
   doneEl.querySelector(".cont").href = back.href;
   if (DE) {
     doneEl.querySelector("h2").textContent = "Gedruckt oder gespeichert?";
@@ -2134,7 +2134,10 @@ map.on("click", () => { if (Date.now() - nearAt > 700) closeDocs(); });
   var q = new URLSearchParams(location.search), keep = [];
   ["print", "lang"].forEach(function (k) { if (q.get(k)) keep.push(k + "=" + q.get(k)); });
   var app = window.matchMedia && matchMedia("(display-mode: standalone)").matches;
-  send(location.pathname + (keep.length ? "?" + keep.join("&") : "") + (app ? " (app)" : ""));
+  // one name per page: "/index.html" and "/" are both "/", "/de" and "/de/" both "/de/"
+  var path = location.pathname.replace(/index\.html$/, "");
+  if (!/\/$/.test(path) && !/\.[a-z]+$/i.test(path)) path += "/";
+  send(path + (keep.length ? "?" + keep.join("&") : "") + (app ? " (app)" : ""));
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href");
     if (h && /\.(zip|pdf)([?#]|$)/i.test(h)) send("download: " + h.split(/[?#]/)[0].split("/").pop(), true);

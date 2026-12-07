@@ -76,7 +76,10 @@ Sources: Schulze, Merkes, Zimmermann, Voss (2026), "Sehr kalt und etwas unheimli
   var q = new URLSearchParams(location.search), keep = [];
   ["print", "lang"].forEach(function (k) { if (q.get(k)) keep.push(k + "=" + q.get(k)); });
   var app = window.matchMedia && matchMedia("(display-mode: standalone)").matches;
-  send(location.pathname + (keep.length ? "?" + keep.join("&") : "") + (app ? " (app)" : ""));
+  // one name per page: "/index.html" and "/" are both "/", "/de" and "/de/" both "/de/"
+  var path = location.pathname.replace(/index\.html$/, "");
+  if (!/\/$/.test(path) && !/\.[a-z]+$/i.test(path)) path += "/";
+  send(path + (keep.length ? "?" + keep.join("&") : "") + (app ? " (app)" : ""));
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]"), h = a && a.getAttribute("href");
     if (h && /\.(zip|pdf)([?#]|$)/i.test(h)) send("download: " + h.split(/[?#]/)[0].split("/").pop(), true);
