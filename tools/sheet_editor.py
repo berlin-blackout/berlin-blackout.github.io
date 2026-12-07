@@ -253,6 +253,10 @@ class H(BaseHTTPRequestHandler):
                 f = build.CONTENT / lang / "print" / name
                 # refuse to overwrite text changed since this page loaded it (another tab, or an edit outside)
                 if j.get("base") != f.read_text(encoding="utf-8"):
+                    # keep the refused text, so nothing typed is lost; merge it by hand
+                    keep = OUT / f"refused-{lang}-{name}"
+                    keep.write_text(j.get("text", ""), encoding="utf-8")
+                    print(f"refused a save over newer text; kept it in {keep}", flush=True)
                     return self._send(409, "changed")
                 f.write_text(j.get("text", ""), encoding="utf-8")
                 return self._send(200, "ok")

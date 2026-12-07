@@ -18,7 +18,7 @@ title: "Berlin blackout: the first 48 hours"
 
 # Getting information and help
 
-- **Emergency centres (Katastrophenschutz-Leuchttürme):** in a long outage some may open; the radio says which. They give information and pass on emergency calls when phones are down. Don't count on charging, medical help, food, water or a bed there.
+- **Emergency centres (Katastrophenschutz-Leuchttürme):** in a long outage some may open, radio services will say which ones. They give information and pass on emergency calls when phones are down. Don't count on charging, medical help, food, water or a bed there.
 - **A real emergency with no phone signal** (fire, serious injury or illness, crime): go to an open emergency centre, a fire station or a police station, or stop a police car or fire engine.
 - **Sirens:** a one-minute rising and falling tone means **danger** (not only blackouts): go inside, close windows and doors, turn on the radio and follow the instructions. A one-minute steady tone means **all clear**.
 - **Phone warnings** (Cell Broadcast, NINA) need a working network. In a long blackout, rely on the radio (a car radio works too), sirens, police loudspeaker vans and district leaflets.
@@ -29,9 +29,9 @@ title: "Berlin blackout: the first 48 hours"
 
 # Staying warm
 
-Central heating, district heating, gas boilers (Gastherme) and electric heaters all need electricity, so most homes lose heating and hot water. A tiled or wood stove (Kachelofen, Kaminofen) keeps working: use it as normal, with dry wood and a CO alarm.
+Central heating, district heating, gas boilers (Gastherme) and electric heaters all need electricity, so most homes lose heating and hot water. A tiled or wood stove (Kachelofen, Kaminofen) keeps working: use it as normal, with dry wood and a CO monitor.
 
-- **Live in one small room,** ideally a sunny one, all of you together, day and night. Your body heat keeps it warmer. Close its doors, hang blankets over windows and doors, put rugs on the floor. Air it for a few minutes a few times a day, with the window wide open.
+- **Live in one small room,** ideally one with more sun, all of you together, day and night. Your body heat keeps it warmer. A human body generates about 100 W of heat. Close its doors, hang blankets over windows and doors, put rugs on the floor. Air it for a few minutes a few times a day, with the window wide open.
 - **Layers:** hats, thermal underwear, several thin layers. Sleep in a hat, under all the duvets, together if you can.
 - **Never** use a barbecue, charcoal or a generator indoors, on an enclosed balcony or in a garage, and never use any stove or oven to heat the room. They give off carbon monoxide, which you can't see or smell. If anyone gets a headache, dizziness, nausea, weakness or confusion, or a CO alarm sounds: get everyone out into fresh air, **call 112**, and don't go back in.
 - **Frozen pipes** are the likeliest damage: run each tap now and then, including once at night, and open the cupboards under the sinks. A tap that stops in frost probably means a frozen pipe: never thaw it with a flame. If a pipe leaks, close the flat's water valve. Keep an eye on the coldest room with pipes, usually the kitchen or bathroom.
@@ -43,7 +43,7 @@ Central heating, district heating, gas boilers (Gastherme) and electric heaters 
 - **If the pressure drops or the taps stop,** switch to stored water. When the water comes back, don't drink it from the tap until the authorities say it's safe: dirt can get into the pipes.
 - **Notices:** Abkochgebot means boil tap water before you drink or cook with it. Trinkwasser-Nutzungsverbot means don't drink or cook with it at all, not even boiled.
 - **Never drink water from radiators** or the heating system.
-- **Street hand pumps (Notbrunnen):** Berlin has about 2,000 (on the offline map), but about 30% don't work. A working pump can need **about a minute of steady pumping** before any water comes. It is not drinking water: treat it (see below) and follow the authorities' instructions on which pumps to use.
+- **Street hand pumps (Notbrunnen):** Berlin has about 2,000 (on the offline map), but about 30% don't work. A working pump can need **about a minute of steady pumping** before any water comes; let the first few litres run away. It is not drinking water: treat it (see below) and follow the authorities' instructions on which pumps to use.
 - **Toilets:** if the cistern doesn't refill, flush with a bucket of non-drinking water, sparingly. If the toilet gurgles, sewage backs up, drains stop working or you're told not to flush, **stop using the toilet** and use two buckets: one for urine, one lined with a bag for solids, each use covered with sawdust or cat litter. Tie the bags and keep them away from living areas until collected. Never put litter, wipes or bags into the toilet.
 - **Never go into a flooded cellar:** there may be live electricity and sewage. Ground-floor and basement drains overflow first. Report sewage backing up to Berliner Wasserbetriebe.
 - **Hygiene:** wash hands before eating and after the toilet, with soap and water if you can: hand gel works poorly against norovirus. When water is short, use gel or wet wipes. Never mix chlorine cleaners with urine, ammonia or acids.
