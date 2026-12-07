@@ -65,7 +65,7 @@ Start with level 1. Berlin's blackout in January 2026 lasted five days, which le
 The basics for the first three days.
 
 - FM battery radio (charged by USB-C, or wind-up): €20
-- The NINA warning app on your phone, for official warnings. Install it now; it needs a mobile signal or internet: free
+- The [NINA warning app](https://www.bbk.bund.de/EN/Prepare-for-disasters/Personal-Preparedness/Keep-up-to-date/keep-up-to-date_node.html) on your phone, for official warnings. Install it now; it needs a mobile signal or internet: free
 - Torch or head torch that recharges by USB-C: €10
 - Power bank, 20,000 mAh (about 3-4 phone charges), charged: €30
 - Drinking water, 10 litres: €5
@@ -119,3 +119,11 @@ How far power goes: a phone battery holds about 15-20 Wh. A 20,000 mAh power ban
 
 Whatever level: warm bedding, a week or two of any medicines you take, and somewhere warm to go that takes your pets.
 
+## Useful links
+
+- [Emergency centres (Katastrophenschutz-Leuchttürme)](https://www.berlin.de/bevoelkerungsschutz/warnung-und-information/katastrophenschutz-leuchttuerme/): where they are, from the Berlin Senate (German)
+- [NINA warning app](https://www.bbk.bund.de/EN/Prepare-for-disasters/Personal-Preparedness/Keep-up-to-date/keep-up-to-date_node.html): the federal government's free warning app
+- [Stockpiling food and water](https://www.bbk.bund.de/EN/Prepare-for-disasters/Personal-Preparedness/Stockpiling/stockpiling_node.html): advice from the federal civil protection office (BBK)
+- [Food supply calculator](https://www.ernaehrungsvorsorge.de/): how much of what to store for your household (German)
+- [Berlin's crisis FAQ](https://www.berlin.de/sen/energie/resilienz-kritischer-infrastrukturen-in-berlin/): the risks, what the city does, and how to prepare (German)
+- [rbb24 Inforadio livestream](https://www.inforadio.de/livestream/): news while you still have internet

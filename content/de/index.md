@@ -65,7 +65,7 @@ Fang mit Stufe 1 an. Der Berliner Stromausfall im Januar 2026 dauerte fünf Tage
 Das Nötigste für die ersten drei Tage.
 
 - UKW-Radio mit Akku (über USB-C aufladbar) oder Kurbelradio: 20 €
-- Die Warn-App NINA auf dem Handy, für offizielle Warnungen. Installier sie jetzt, sie braucht Mobilfunk oder Internet: kostenlos
+- Die [Warn-App NINA](https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warn-App-NINA/warn-app-nina_node.html) auf dem Handy, für offizielle Warnungen. Installier sie jetzt, sie braucht Mobilfunk oder Internet: kostenlos
 - Taschenlampe oder Stirnlampe, per USB-C aufladbar: 10 €
 - Powerbank mit 20.000 mAh (etwa 3-4 Handyladungen), aufgeladen: 30 €
 - Trinkwasser, 10 Liter: 5 €
@@ -118,3 +118,12 @@ Wasser und Essen für zwei Wochen. Dazu brauchst du etwas zum Kochen, zum Auflad
 Wie lange hält der Akku? Ein Handyakku speichert etwa 15-20 Wh. In einer Powerbank mit 20.000 mAh stecken etwa 74 Wh. Beim Laden geht etwas Energie verloren. Trotzdem reicht sie für etwa 3-4 volle Handyladungen.
 
 Für jede Stufe brauchst du außerdem warmes Bettzeug und einen Vorrat deiner Medikamente für ein bis zwei Wochen. Überleg dir auch, wo du im Warmen unterkommen kannst, samt Haustieren.
+
+## Nützliche Links
+
+- [Katastrophenschutz-Leuchttürme](https://www.berlin.de/bevoelkerungsschutz/warnung-und-information/katastrophenschutz-leuchttuerme/): alle Standorte, vom Berliner Senat
+- [Warn-App NINA](https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warn-App-NINA/warn-app-nina_node.html): die kostenlose Warn-App des Bundes
+- [Essen und Trinken bevorraten](https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/So-koennen-Sie-sich-vorbereiten/Bevorraten/bevorraten_node.html): Tipps vom Bundesamt für Bevölkerungsschutz (BBK)
+- [Vorratskalkulator](https://www.ernaehrungsvorsorge.de/): wie viel wovon für deinen Haushalt
+- [Krisen-FAQ des Senats](https://www.berlin.de/sen/energie/resilienz-kritischer-infrastrukturen-in-berlin/): Risiken, was die Stadt tut und wie du vorsorgst
+- [rbb24 Inforadio im Livestream](https://www.inforadio.de/livestream/): Nachrichten, solange du noch Internet hast
