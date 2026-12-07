@@ -968,7 +968,7 @@ const T = {
   "Close the print box": "Druckrahmen schließen", "Key:": "Legende:", "Zoom in more to print this area": "Zoom weiter hinein, um diesen Ausschnitt zu drucken", "Print this area": "Diesen Ausschnitt drucken",
   "Close print box": "Druckrahmen schließen", "Back": "Zurück",
   "Make my PDF": "Mein PDF erstellen", "Making your PDF…": "PDF wird erstellt…", "Your PDF is ready": "Dein PDF ist fertig",
-  "Save or share PDF": "PDF speichern oder teilen", "Save PDF": "PDF speichern", "Share (e.g. WhatsApp)": "Teilen (z. B. WhatsApp)", "Download instead": "Stattdessen herunterladen", "Tap Save PDF, then choose Save to Files.": "Tippe auf „PDF speichern“ und wähle dann „In Dateien sichern“.", "Download PDF": "PDF herunterladen", "Print instead": "Stattdessen drucken",
+  "Save or share PDF": "PDF speichern oder teilen", "Save PDF": "PDF speichern", "Share (e.g. WhatsApp)": "Teilen (z. B. WhatsApp)", "Download instead": "Stattdessen herunterladen", "On iPhone it goes to the Files app, in Downloads.": "Auf dem iPhone landet es in der Dateien-App unter Downloads.", "Save to Files or share": "In Dateien sichern oder teilen", "Download PDF": "PDF herunterladen", "Print instead": "Stattdessen drucken",
   "On iPhone choose Save to Files.": "Auf dem iPhone wähle „In Dateien sichern“.",
   "It may open in a new tab: then save it from there.": "Es kann sich in einem neuen Tab öffnen: Speichere es dann von dort aus.",
   "Sharing didn't work here. Use Download PDF instead.": "Teilen hat hier nicht geklappt. Nimm stattdessen „PDF herunterladen“.",
@@ -2150,15 +2150,15 @@ function showReady(file, why) {
   let canShare = false;
   if (file) try { canShare = !!(navigator.canShare && navigator.share && navigator.canShare({ files: [file] })); } catch (e) {}
   readyEl.querySelector("h2").textContent = t(file ? "Your PDF is ready" : "The PDF couldn't be made");
-  // One main button per device: iPhones save through the share sheet (downloads there are unreliable);
-  // Android downloads, with sharing as a small link; laptops just download.
+  // One main button everywhere: Download PDF (iPhones put it in Files > Downloads). On phones that can
+  // share files, a small link opens the share sheet (Save to Files, WhatsApp...); laptops just download.
   const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const mobile = ios || /Android/i.test(navigator.userAgent);
-  const shareFirst = canShare && ios, offerShare = canShare && mobile;
-  msg.textContent = file ? (shareFirst ? t("Tap Save PDF, then choose Save to Files.") : "")
+  const shareFirst = false, offerShare = canShare && mobile;
+  msg.textContent = file ? (ios ? t("On iPhone it goes to the Files app, in Downloads.") : "")
     : (why ? why + " " : "") + t("You can print the sheet instead.");
   msg.hidden = !msg.textContent;
-  share.textContent = t(!file ? "Print instead" : shareFirst ? "Save PDF" : "Share (e.g. WhatsApp)");
+  share.textContent = t(!file ? "Print instead" : ios ? "Save to Files or share" : "Share (e.g. WhatsApp)");
   share.hidden = !!file && !offerShare;
   share.className = (!file || shareFirst ? "cont" : "lnk") + " share";
   readyEl.querySelector(".prt").hidden = !file;
