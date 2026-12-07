@@ -6,9 +6,9 @@ title: "Berlin blackout: the first 48 hours"
 
 - **Don't trust the first estimate** of when power comes back. In January 2026 it said the same evening; it took five days. Plan for several days.
 - **Is it just you?** Look out of the window and check the fuse box (Sicherungskasten). If the street is dark too, it's a wider outage.
-- **Light:** torches and headlamps, not candles. Candles start fires.
+- **Light:** torches and headlamps, not candles. Candles can start fires.
 - **Switch off** the stove, oven, iron, heaters and anything that could start a fire when power returns. Leave one lamp switched on so you notice when it does.
-- **Fill water now,** while the taps still run: clean bottles and pots for drinking, the bath and buckets for flushing and washing. Keep the two apart. The waterworks have emergency power for about 36 hours, but nobody knows how long your taps keep running. On the upper floors of tall buildings the water can stop at once, because the pumps are electric. Lower floors usually keep cold water for longer.
+- **Fill water now,** while the taps still run: clean bottles and pots for drinking, the bath and buckets for flushing and washing. Keep the two apart. The Berlin waterworks have emergency backup generators for about 36 hours, but nobody knows how long your taps keep running. On the upper floors of tall buildings the water can stop at once, because the pumps are electric. Lower floors usually keep cold water for longer.
 - **Fridge and freezer:** keep them shut. A closed fridge stays cold for about 4 hours, a full freezer about 48, a half-full one about 24.
 - **Phone:** battery saving on, brightness down, texts not calls. The network may fail within minutes or last for hours.
 - **Don't call 112 or 110 to report the outage.** Keep those lines free for emergencies.
@@ -59,8 +59,11 @@ Central heating, district heating, gas boilers (Gastherme) and electric heaters 
 
 # Food
 
-- **Perishables:** eat fridge food in the first 4 hours; in winter the balcony works as a fridge. After that, throw out meat, fish, dairy, eggs and leftovers unless you know they stayed at 4 °C or below. Frozen food that still has ice crystals can be cooked or refrozen. Never taste food to test it.
-- **Then** move to food that needs no cooking: bread, crackers, tins, nuts, peanut butter, muesli, dried fruit.
+- **Eat in this order:**
+    1. **The fridge first.** Keep it shut and it stays cold for about 4 hours. In winter, move food to a cold balcony.
+    2. **Then the freezer.** A full one stays frozen for about 2 days. Thawed bread, fruit and ice cream can be eaten as they are; thawed meat and fish only if you can cook them that day.
+    3. **Then fresh fruit, vegetables and bread.** Tins, crackers, nuts, oats and muesli last, because they keep.
+- **When to throw out:** meat, fish, dairy, eggs and leftovers that have been above 4 °C for more than 4 hours. Frozen food that still has ice crystals can go back in the freezer. Never taste food to test it.
 - **Cooking:** a gas hob often still works (light it with a match). A camping stove goes outside, unless it says it's approved for indoor use. Even then: window open, CO alarm on, short cooking only, never for heating and never while you sleep.
 
 # Health and medicines

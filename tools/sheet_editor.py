@@ -190,8 +190,9 @@ async function render() {
 $("vpdf").onclick = render;
 $("save").onclick = async () => {
   for (const p of PARTS) if (texts[p] !== saved[p]) {
-    const r = await fetch("/api/save", {method: "POST", body: JSON.stringify({lang, name: p, text: texts[p]})});
+    const r = await fetch("/api/save", {method: "POST", body: JSON.stringify({lang, name: p, text: texts[p], base: saved[p]})});
     if (r.ok) saved[p] = texts[p];
+    else if (r.status === 409) alert(`"${LABELS[p]}" was changed outside this page since you opened it, so it was not saved. Copy your edits, reload the page, and make them again.`);
   }
   state();
 };
@@ -249,7 +250,11 @@ class H(BaseHTTPRequestHandler):
                 name = j.get("name")
                 if name not in PARTS:
                     return self._send(400, "bad name")
-                (build.CONTENT / lang / "print" / name).write_text(j.get("text", ""), encoding="utf-8")
+                f = build.CONTENT / lang / "print" / name
+                # refuse to overwrite text changed since this page loaded it (another tab, or an edit outside)
+                if j.get("base") != f.read_text(encoding="utf-8"):
+                    return self._send(409, "changed")
+                f.write_text(j.get("text", ""), encoding="utf-8")
                 return self._send(200, "ok")
         except subprocess.CalledProcessError as e:
             err = e.stderr.decode() if isinstance(e.stderr, bytes) else (e.stderr or str(e))
