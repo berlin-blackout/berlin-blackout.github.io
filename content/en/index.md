@@ -7,9 +7,9 @@ checked: 2026-12-07
 <p class="lead">How to get ready for a power cut that lasts multiple days.</p>
 
 ::: choice
-[Print your emergency sheet](src:map-print){.big}
+[Get your emergency sheet (PDF)](src:map-print){.big}
 
-Enter your postcode and it prints a map of your area with the nearest water pumps and help points, plus 3 pages of advice.
+Enter your postcode and you get a PDF with a map of your area, the nearest water pumps and help points, plus 3 pages of advice. Print it or keep it on your phone.
 
 [Print without a map](src:print)
 :::

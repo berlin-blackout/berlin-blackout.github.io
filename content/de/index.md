@@ -7,9 +7,9 @@ checked: 2026-12-07
 <p class="lead">So bereitest du dich auf einen Stromausfall vor, der mehrere Tage dauert.</p>
 
 ::: choice
-[Dein Notfallblatt drucken](src:map-print-de){.big}
+[Dein Notfallblatt holen (PDF)](src:map-print-de){.big}
 
-Gib deine Postleitzahl ein, und du bekommst eine Karte deiner Gegend mit den nächsten Wasserpumpen und Anlaufstellen, dazu 3 Seiten mit Tipps.
+Gib deine Postleitzahl ein, und du bekommst ein PDF mit einer Karte deiner Gegend, den nächsten Wasserpumpen und Anlaufstellen und 3 Seiten mit Tipps. Druck es aus oder speichere es auf dem Handy.
 
 [Ohne Karte drucken](src:print-de)
 :::
