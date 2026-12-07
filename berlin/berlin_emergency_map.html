@@ -716,6 +716,15 @@ html.pm-loading #start{background:#eef1f4}
 #start .alt{display:flex;justify-content:space-between;gap:10px;margin:14px 0 0}
 #start .alt button{border:0;background:none;padding:6px 0;color:#0645ad;font-size:15px;text-decoration:underline;cursor:pointer}
 #start .priv{margin:10px 0 0;color:#555;font-size:13px}
+/* after the print dialog closes: back to the front page, print again, or change the area */
+#done{position:fixed;inset:0;z-index:1500;display:flex;align-items:center;justify-content:center;background:rgba(20,20,20,.45);padding:16px}
+#done[hidden]{display:none}
+#done .card{box-sizing:border-box;width:100%;max-width:380px;background:#fff;border-radius:14px;padding:22px 20px 16px;box-shadow:0 4px 24px rgba(0,0,0,.35);font-size:15px}
+#done h2{margin:0 0 4px;font-size:21px;line-height:1.25}
+#done .cont{display:block;box-sizing:border-box;width:100%;margin-top:14px;border-radius:26px;padding:12px;background:#d7191c;color:#fff;font:700 18px/1.2 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;text-align:center;text-decoration:none}
+#done .alt{display:flex;justify-content:space-between;gap:10px;margin:14px 0 0}
+#done .alt button{border:0;background:none;padding:6px 0;color:#0645ad;font-size:15px;text-decoration:underline;cursor:pointer}
+@media print{#done{display:none!important}}
 html:not(.print-mode) #start,html.print-mode #q,html.print-mode #loc,html.print-mode #frame .x,html.print-mode #pr,html.print-mode #docs,html.print-mode #lay,html.print-mode #bl,html.print-mode #inst,html.print-mode #near,html.print-mode .leaflet-control-layers{display:none!important}
 #q{flex:1 1 180px;min-width:0;max-width:340px;padding:8px 10px;border:0;font-size:15px}
 .btn{border:0;padding:8px 12px;font-size:14px;cursor:pointer}
@@ -837,6 +846,11 @@ html.print-mode #frame .hint{top:auto;bottom:100%;left:0;right:0;margin:0 auto 1
   <p class="alt"><button type="button" class="useloc">Use my location</button><button type="button" class="self">Move the map myself</button></p>
   <p class="priv">Your postcode stays on this device.</p>
 </form></div>
+<div id="done" role="dialog" aria-modal="true" aria-labelledby="doneH" hidden><div class="card">
+  <h2 id="doneH">Printed or saved?</h2>
+  <a class="cont" href="../index.html">Back to the main page</a>
+  <p class="alt"><button type="button" class="again">Print again</button><button type="button" class="redo">Change the area</button></p>
+</div></div>
 <script>
 // The print screen's postcode card works before the 9 MB of map below have
 // loaded: a choice made early is kept ("Loading map…" on the button) and applied
@@ -1921,12 +1935,26 @@ function loadDocs() {
 }
 // the top-bar button opens and closes the box; the big one on the box prints
 prBtn.onclick = () => frameEl.hidden ? showFrame() : hideFrame();
+// On the print screen, once the print dialog closes (printed, saved or cancelled: a page
+// can't tell which), a card offers the way back to the front page. It never leaves on
+// its own: a cancel would lose the box, and on iPhones the dialog may still be open.
+let printing = false;
+const doneEl = document.getElementById("done");
+function printNow() { printing = true; window.print(); if (window.matchMedia && !matchMedia("print").matches) afterPrint(); }
+function afterPrint() {
+  if (!PRINT_MODE || !printing) return;
+  printing = false; doneEl.hidden = false; doneEl.querySelector(".cont").focus({ preventScroll: true });
+}
+addEventListener("afterprint", afterPrint);
+doneEl.querySelector(".again").onclick = () => { doneEl.hidden = true; goBtn.click(); };
+doneEl.querySelector(".redo").onclick = () => { doneEl.hidden = true; goBtn.focus({ preventScroll: true }); };
+doneEl.addEventListener("keydown", e => { if (e.key === "Escape") doneEl.hidden = true; });
 goBtn.onclick = async () => {
   checkFrame(); if (goBtn.disabled) return;
   buildSheet();
-  if (await loadDocs()) return setTimeout(() => window.print(), 250);
+  if (await loadDocs()) return setTimeout(printNow, 250);
   say(t("The extra pages couldn't be loaded; only the map page will print."), 15000);   // seen before the print dialog opens
-  setTimeout(() => window.print(), 2500);
+  setTimeout(printNow, 2500);
 };
 // The print screen: only the map, the box, search, My location and zoom, with a
 // way back to the front page; the box's × goes back too.
@@ -1934,6 +1962,13 @@ if (PRINT_MODE) {
   baseLayer.options.districts = false; baseLayer.redraw();   // no district borders on the print screen either
   const back = document.getElementById("back");
   back.href = DE ? "../de/index.html" : "../index.html"; back.textContent = "← " + t("Back"); back.hidden = false;
+  doneEl.querySelector(".cont").href = back.href;
+  if (DE) {
+    doneEl.querySelector("h2").textContent = "Gedruckt oder gespeichert?";
+    doneEl.querySelector(".cont").textContent = "Zurück zur Startseite";
+    doneEl.querySelector(".again").textContent = "Nochmal drucken";
+    doneEl.querySelector(".redo").textContent = "Bereich ändern";
+  }
   hintEl.querySelector("span").textContent = t("Move and zoom the map so that where you live is roughly in the centre.");
   // the card (at the top of <body>, working before the map loaded): a postcode, my location, or move the map myself
   const card = document.getElementById("start"), plz = document.getElementById("plz"), err = card.querySelector(".err"), cont = card.querySelector(".cont");
