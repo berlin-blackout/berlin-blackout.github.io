@@ -57,7 +57,7 @@ Lass sie zu. Ein geschlossener Kühlschrank bleibt etwa 4 Stunden kalt, ein voll
 
 ## Einkaufsliste {#einkaufsliste}
 
-Fang mit Stufe 1 an. Der Berliner Stromausfall im Januar 2026 dauerte fünf Tage. Dafür reicht Stufe 2. Das Bundesamt für Bevölkerungsschutz (BBK) [empfiehlt Essen und Trinken für 10 Tage](https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/So-koennen-Sie-sich-vorbereiten/Bevorraten/bevorraten_node.html): 2 Liter pro Person und Tag. Die Preise sind ungefähre Angaben für Deutschland vom Dezember 2026 und gelten für eine Person.
+Jede weitere Stufe bringt deutlich weniger zusätzlichen Schutz. Deshalb halte ich Stufe 2 für optimal, aber Stufe 1 ist schon gut. Der Berliner Stromausfall im Januar 2026 dauerte fünf Tage. Dafür reicht Stufe 2. Das Bundesamt für Bevölkerungsschutz (BBK) [empfiehlt Essen und Trinken für 10 Tage](https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/So-koennen-Sie-sich-vorbereiten/Bevorraten/bevorraten_node.html). Die Preise sind ungefähre Angaben für Deutschland vom Dezember 2026 und gelten für eine Person.
 
 ::: level
 ### Stufe 1: drei Tage
@@ -65,7 +65,7 @@ Fang mit Stufe 1 an. Der Berliner Stromausfall im Januar 2026 dauerte fünf Tage
 Das Nötigste für die ersten drei Tage.
 
 - UKW-Radio mit Akku (über USB-C aufladbar) oder Kurbelradio: 20 €
-- Die [Warn-App NINA](https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warn-App-NINA/warn-app-nina_node.html) auf dem Handy, für offizielle Warnungen. Installier sie jetzt, sie braucht Mobilfunk oder Internet: kostenlos
+- Die Warn-App NINA auf dem Handy ([iPhone](https://apps.apple.com/de/app/nina/id949360949), [Android](https://play.google.com/store/apps/details?id=de.materna.bbk.mobile.app)), für offizielle Warnungen. Installier sie jetzt, sie braucht Mobilfunk oder Internet: kostenlos
 - Taschenlampe oder Stirnlampe, per USB-C aufladbar: 10 €
 - Powerbank mit 20.000 mAh (etwa 3-4 Handyladungen), aufgeladen: 30 €
 - Trinkwasser, 10 Liter: 5 €
@@ -123,7 +123,7 @@ Für jede Stufe brauchst du außerdem warmes Bettzeug. Überleg dir auch, wo du 
 ## Nützliche Links
 
 - [Katastrophenschutz-Leuchttürme](https://www.berlin.de/bevoelkerungsschutz/warnung-und-information/katastrophenschutz-leuchttuerme/): alle Standorte, vom Berliner Senat
-- [Warn-App NINA](https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warn-App-NINA/warn-app-nina_node.html): die kostenlose Warn-App des Bundes
+- Warn-App NINA ([iPhone](https://apps.apple.com/de/app/nina/id949360949), [Android](https://play.google.com/store/apps/details?id=de.materna.bbk.mobile.app)): die kostenlose Warn-App des Bundes
 - [Essen und Trinken bevorraten](https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/So-koennen-Sie-sich-vorbereiten/Bevorraten/bevorraten_node.html): Tipps vom Bundesamt für Bevölkerungsschutz (BBK)
 - [Vorratskalkulator](https://www.ernaehrungsvorsorge.de/): wie viel wovon für deinen Haushalt
 - [Krisen-FAQ des Senats](https://www.berlin.de/sen/energie/resilienz-kritischer-infrastrukturen-in-berlin/): Risiken, was die Stadt tut und wie du vorsorgst

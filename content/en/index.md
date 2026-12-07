@@ -57,7 +57,7 @@ Keep them shut. A closed fridge stays cold for about 4 hours, a full freezer for
 
 ## Shopping list {#shopping}
 
-Start with level 1. Berlin's blackout in January 2026 lasted five days, which level 2 covers. The federal government (BBK) [recommends 10 days of food and water](https://www.bbk.bund.de/EN/Prepare-for-disasters/Personal-Preparedness/Stockpiling/stockpiling_node.html): 2 litres per person per day. Prices are rough German prices in December 2026, for one person.
+The diminishing returns are very real, and so I think level 2 is optimal, but level 1 is already good. Berlin's blackout in January 2026 lasted five days, which level 2 covers. The German government (BBK) [recommends food and water for 10 days](https://www.bbk.bund.de/EN/Prepare-for-disasters/Personal-Preparedness/Stockpiling/stockpiling_node.html). Prices are rough German prices in December 2026, for one person.
 
 ::: level
 ### Level 1: three days
@@ -65,7 +65,7 @@ Start with level 1. Berlin's blackout in January 2026 lasted five days, which le
 The basics for the first three days.
 
 - FM battery radio (charged by USB-C, or wind-up): €20
-- The [NINA warning app](https://www.bbk.bund.de/EN/Prepare-for-disasters/Personal-Preparedness/Keep-up-to-date/keep-up-to-date_node.html) on your phone, for official warnings. Install it now; it needs a mobile signal or internet: free
+- The NINA warning app on your phone ([iPhone](https://apps.apple.com/de/app/nina/id949360949), [Android](https://play.google.com/store/apps/details?id=de.materna.bbk.mobile.app)), for official warnings. Install it now; it needs a mobile signal or internet: free
 - Torch or head torch that recharges by USB-C: €10
 - Power bank, 20,000 mAh (about 3-4 phone charges), charged: €30
 - Drinking water, 10 litres: €5
@@ -123,7 +123,7 @@ Whatever level: warm bedding, and somewhere warm to go that takes your pets.
 ## Useful links
 
 - [Emergency centres (Katastrophenschutz-Leuchttürme)](https://www.berlin.de/bevoelkerungsschutz/warnung-und-information/katastrophenschutz-leuchttuerme/): where they are, from the Berlin Senate (German)
-- [NINA warning app](https://www.bbk.bund.de/EN/Prepare-for-disasters/Personal-Preparedness/Keep-up-to-date/keep-up-to-date_node.html): the federal government's free warning app
+- NINA warning app ([iPhone](https://apps.apple.com/de/app/nina/id949360949), [Android](https://play.google.com/store/apps/details?id=de.materna.bbk.mobile.app)): the federal government's free warning app
 - [Stockpiling food and water](https://www.bbk.bund.de/EN/Prepare-for-disasters/Personal-Preparedness/Stockpiling/stockpiling_node.html): advice from the federal civil protection office (BBK)
 - [Food supply calculator](https://www.ernaehrungsvorsorge.de/): how much of what to store for your household (German)
 - [Berlin's crisis FAQ](https://www.berlin.de/sen/energie/resilienz-kritischer-infrastrukturen-in-berlin/): the risks, what the city does, and how to prepare (German)
