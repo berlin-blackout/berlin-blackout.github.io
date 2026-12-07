@@ -1651,11 +1651,14 @@ function layoutFrame() {
   // print screen it is a big line above the box instead
   const above = PRINT_MODE, gap = 12;
   let w = Math.min(W - 24, 900);
-  for (let pass = 0; pass < 2; pass++) {   // the hint wraps by the frame's width
-    hintEl.style.width = w + "px";
+  // the hint wraps by the frame's width (its CSS caps it at 100% of the frame),
+  // so the frame gets each trial width before the hint is measured
+  for (let pass = 0; pass < 2; pass++) {
+    hintEl.style.width = frameEl.style.width = w + "px";
     const avail = bottom - top - hintEl.offsetHeight - 32 - (above ? gap : 0);
     w = Math.min(W - 24, 900, avail * A);
   }
+  hintEl.style.width = frameEl.style.width = w + "px";
   const hint = hintEl.offsetHeight + (above ? gap : 0), h = w / A, hh = hint + 32;
   const y = top + (above ? hint : 0) + Math.max(0, (bottom - top - h - hh) / 2);
   Object.assign(frameEl.style, { left: (W - w) / 2 + "px", top: y + "px", width: w + "px", height: h + "px" });
