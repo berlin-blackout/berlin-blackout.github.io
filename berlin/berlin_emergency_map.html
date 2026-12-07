@@ -736,6 +736,7 @@ html.pm-loading #start{background:#eef1f4}
 #done .alt,#pdfready .alt{display:flex;justify-content:space-between;gap:10px;margin:14px 0 0}
 #done .alt button,#pdfready .alt button,#pdfready .alt a{border:0;background:none;padding:6px 0;color:#0645ad;font-size:15px;text-decoration:underline;cursor:pointer}
 #pdfready .msg{margin:6px 0 0;color:#333}
+#pdfready .alt.sm a,#pdfready .alt.sm button{font-size:13px}
 #pdfready .lnk{display:block;margin:12px auto 0;border:0;background:none;padding:4px 0;color:#0645ad;font-size:15px;text-decoration:underline;cursor:pointer;text-align:center}
 #pdfready .sec{display:block;box-sizing:border-box;width:100%;margin-top:10px;border:2px solid #d7191c;border-radius:26px;padding:10px;background:#fff;color:#d7191c;font:700 17px/1.2 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;text-align:center;text-decoration:none}
 #pdfready [hidden]{display:none}
@@ -877,10 +878,10 @@ html.print-mode #frame .hint{top:auto;bottom:100%;left:0;right:0;margin:0 auto 1
 <div id="pdfready" role="dialog" aria-modal="true" aria-labelledby="pdfH" hidden><div class="card">
   <h2 id="pdfH">Your PDF is ready</h2>
   <p class="msg"></p>
-  <button type="button" class="cont share">Save or share PDF</button>
-  <a class="sec dl" href="#">Download PDF</a>
-  <p class="alt"><button type="button" class="prt">Print instead</button><button type="button" class="redo">Change the area</button></p>
-  <p class="alt"><a class="back" href="../index.html">Back to the main page</a></p>
+  <button type="button" class="cont share" hidden>Print instead</button>
+  <a class="cont back" href="../index.html">Back to the main page</a>
+  <p class="alt sm"><a class="dl" href="#">Didn't download? Try again</a><button type="button" class="redo">Change the area</button></p>
+  <button type="button" class="prt" hidden>Print instead</button>
 </div></div>
 <script>
 // The print screen's postcode card works before the 9 MB of map below have
@@ -2151,37 +2152,21 @@ function closeReady() {
 // the card after making: share (if this browser can share files), download, or print instead; or why it failed
 function showReady(file, why) {
   closeReady();
-  const share = readyEl.querySelector(".share"), dl = readyEl.querySelector(".dl"), msg = readyEl.querySelector(".msg");
-  let canShare = false;
-  if (file) try { canShare = !!(navigator.canShare && navigator.share && navigator.canShare({ files: [file] })); } catch (e) {}
-  readyEl.querySelector("h2").textContent = t(file ? "Your PDF is downloading" : "The PDF couldn't be made");
-  // One button everywhere: Download PDF (iPhones put it in Files > Downloads). No share button: two ways
-  // to save the same file confused people (Cian, 7 Dec); the share code stays for the failure card only.
+  // Made: the file downloads by itself (one tap, Cian 7 Dec); the card confirms it, with Back to the main page
+  // as the red button and small "Didn't download? Try again" / "Change the area" links. Failed: Print instead.
+  const share = readyEl.querySelector(".share"), dl = readyEl.querySelector(".dl"), msg = readyEl.querySelector(".msg"), back = readyEl.querySelector(".back");
   const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  const mobile = ios || /Android/i.test(navigator.userAgent);
-  const shareFirst = false, offerShare = false;
+  readyEl.querySelector("h2").textContent = t(file ? "Your PDF is downloading" : "The PDF couldn't be made");
   msg.textContent = file ? t(ios ? "On iPhone it goes to the Files app, in Downloads." : "Look in your Downloads folder.")
     : (why ? why + " " : "") + t("You can print the sheet instead.");
-  msg.hidden = !msg.textContent;
-  share.textContent = t(!file ? "Print instead" : ios ? "Save to Files or share" : "Share (e.g. WhatsApp)");
-  share.hidden = !!file && !offerShare;
-  share.className = (!file || shareFirst ? "cont" : "lnk") + " share";
-  readyEl.querySelector(".prt").hidden = !file;
-  // one tap: the file downloads by itself; the card only confirms it, with a small retry link
+  share.textContent = t("Print instead"); share.hidden = !!file;   // on failure, the red button prints
+  back.className = file ? "cont back" : "lnk back";
   dl.hidden = !file; dl.textContent = t("Didn't download? Try again");
-  dl.className = "lnk dl";
-  if (!shareFirst && file) share.before(dl); else dl.before(share);   // the main button first
   if (file) { pdfFile = file; pdfUrl = URL.createObjectURL(file); dl.href = pdfUrl; dl.download = file.name; setTimeout(() => dl.click(), 30); }
   readyEl.hidden = false;
-  (share.hidden ? dl : share).focus({ preventScroll: true });
+  (file ? back : share).focus({ preventScroll: true });
 }
-readyEl.querySelector(".share").onclick = () => {
-  if (!pdfFile) { closeReady(); return printArea(); }
-  // called straight from the tap, with the finished file: no waiting before share()
-  navigator.share({ files: [pdfFile] }).catch(e => {
-    if (e && e.name !== "AbortError") readyEl.querySelector(".msg").textContent = t("Sharing didn't work here. Use Download PDF instead.");
-  });
-};
+readyEl.querySelector(".share").onclick = () => { closeReady(); printArea(); };
 readyEl.querySelector(".prt").onclick = () => { closeReady(); printArea(); };
 readyEl.querySelector(".redo").onclick = () => { closeReady(); goBtn.focus({ preventScroll: true }); };
 readyEl.addEventListener("keydown", e => { if (e.key === "Escape") closeReady(); });
@@ -2227,7 +2212,7 @@ if (PRINT_MODE) {
   doneEl.querySelector(".cont").href = back.href;
   readyEl.querySelector(".back").href = back.href;
   if (PDF_MODE) goBtn.textContent = t("Download my PDF");
-  if (DE) for (const [sel, en] of [[".dl", "Download PDF"], [".prt", "Print instead"], [".redo", "Change the area"], [".back", "Back to the main page"]])
+  if (DE) for (const [sel, en] of [[".prt", "Print instead"], [".redo", "Change the area"], [".back", "Back to the main page"]])
     readyEl.querySelector(sel).textContent = t(en);
   if (DE) {
     doneEl.querySelector("h2").textContent = "Gedruckt oder gespeichert?";
