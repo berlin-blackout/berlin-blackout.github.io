@@ -72,7 +72,7 @@ Das Nötigste für die ersten drei Tage.
 - Essen für 3 Tage, das du kalt essen kannst (Konserven, Haferflocken, Nüsse, Erdnussbutter, Cracker, Trockenobst, Schokolade): 15 €
 - Feuchttücher, Handdesinfektionsmittel, reißfeste Müllbeutel (etwa 60 Liter), Binden oder Tampons: 5 €
 - Dazu Futter und alles, was deine Haustiere für diese Zeit sonst noch brauchen
-- Bargeld in kleinen Scheinen: 300 € pro Person (nicht in der Gesamtsumme enthalten)
+- Bargeld in kleinen Scheinen: 300 € pro Person (Kartenzahlung funktioniert bei Stromausfall nicht)
 
 **Etwa 85 €.** Für jede weitere Person: etwa 20 € mehr für Essen und Wasser.
 :::

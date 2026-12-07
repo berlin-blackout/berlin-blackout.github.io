@@ -72,7 +72,7 @@ The basics for the first three days.
 - Food you can eat cold for 3 days (tins, oats, nuts, peanut butter, crackers, dried fruit, chocolate): €15
 - Wet wipes, hand sanitiser, heavy-duty bin bags (about 60 litres), women's sanitary products: €5
 - Plus any food or supplies your pets need for the same time
-- Cash in small notes: €300 per person (not counted in the total)
+- Cash in small notes: €300 per person (card machines don't work in a blackout)
 
 **About €85.** Each extra person: about €20 more for food and water.
 :::
