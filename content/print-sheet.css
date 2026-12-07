@@ -1,2 +1,4 @@
 /* Larger text for the emergency sheet bundle only (filled to whole pages; easier to read by torchlight). */
 body { font-size: 11.3pt; line-height: 1.3; }
+/* German runs longer: a little smaller to keep the same pages. */
+html:lang(de) body { font-size: 11.0pt; }
