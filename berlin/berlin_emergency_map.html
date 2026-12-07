@@ -921,7 +921,7 @@ const T = {
   "Close the print box": "Druckrahmen schließen", "Key:": "Legende:", "Zoom in more to print this area": "Zoom weiter hinein, um diesen Ausschnitt zu drucken", "Print this area": "Diesen Ausschnitt drucken",
   "Close print box": "Druckrahmen schließen", "Back": "Zurück",
   "The extra pages couldn't be loaded; only the map page will print.": "Die Zusatzseiten ließen sich nicht laden; nur die Kartenseite wird gedruckt.",
-  "Move and zoom the map to your area.": "Verschieb und zoom die Karte auf deine Gegend.", "Change postcode": "Postleitzahl ändern",
+  "Move and zoom the map so that where you live is roughly in the centre.": "Verschieb und zoom die Karte, bis deine Wohnung ungefähr in der Mitte ist.", "Change postcode": "Postleitzahl ändern",
   "outside this map": "außerhalb der Karte", "Help nearby": "Hilfe in der Nähe",
   "Pump for about a minute before water comes.": "Pumpe etwa eine Minute lang, bis Wasser kommt.",
   "Sirens: a rising and falling tone means danger: go inside, close windows, turn on the radio. A steady tone means all clear.": "Sirenen: Ein auf- und abschwellender Heulton heißt Gefahr: rein ins Haus, Fenster schließen, Radio einschalten. Ein Dauerton heißt Entwarnung.",
@@ -1929,7 +1929,7 @@ if (PRINT_MODE) {
   baseLayer.options.districts = false; baseLayer.redraw();   // no district borders on the print screen either
   const back = document.getElementById("back");
   back.href = DE ? "../de/index.html" : "../index.html"; back.textContent = "← " + t("Back"); back.hidden = false;
-  hintEl.querySelector("span").textContent = t("Move and zoom the map to your area.");
+  hintEl.querySelector("span").textContent = t("Move and zoom the map so that where you live is roughly in the centre.");
   // the card (at the top of <body>, working before the map loaded): a postcode, my location, or move the map myself
   const card = document.getElementById("start"), plz = document.getElementById("plz"), err = card.querySelector(".err"), cont = card.querySelector(".cont");
   const chg = document.getElementById("chg");
