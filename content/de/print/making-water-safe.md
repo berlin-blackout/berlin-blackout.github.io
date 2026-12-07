@@ -15,11 +15,11 @@ title: "Wasser trinkbar machen"
 2. Lass es mit Deckel abkühlen. Bewahre es in einem sauberen Gefäß mit Deckel auf.
 3. Abkochen tötet Bakterien, Viren und Parasiten. Es ist die beste Methode.
 
-**Wo abkochen:** Ein Gasherd funktioniert oft auch ohne Strom (mit Streichholz anzünden). Campingkocher nur draußen benutzen, auf einem offenen Balkon oder im Freien, nie drinnen. Sie setzen Kohlenmonoxid frei.
+**Wo abkochen:** Ein Gasherd funktioniert oft auch ohne Strom (mit Streichholz anzünden). Ein Campingkocher gehört nach draußen, außer er ist ausdrücklich für drinnen zugelassen; auch dann Fenster auf und CO-Melder an.
 
 # Tabletten: genau nach Packungsangabe
 
-Tabletten unterscheiden sich in Wirkstoff, Wassermenge pro Tablette und Wartezeit. Lies die Packung jetzt, solange du Licht hast. Ist die Schrift klein, schreib die Dosierung groß darauf.
+Tabletten unterscheiden sich in Wirkstoff, Wassermenge pro Tablette und Wartezeit. Lies die Packung, solange du Licht hast.
 
 - **Schluck die Tabletten nie.** Gib nie eine ganze Tablette in ein Glas, wenn es nicht auf der Packung steht. Die meisten sind für einen oder mehrere Liter gedacht.
 - Verwende nur **klares Wasser** (siehe oben).
@@ -27,7 +27,7 @@ Tabletten unterscheiden sich in Wirkstoff, Wassermenge pro Tablette und Wartezei
 - Tabletten töten die meisten Bakterien und Viren. Die üblichen Chlortabletten wirken **schlecht gegen Cryptosporidium**, einen Darmparasiten. Warnen die Behörden davor, koch das Wasser stattdessen ab.
 - Tabletten entfernen **keine Chemikalien**.
 - Schraub das Gefäß danach zu. Kipp es so, dass behandeltes Wasser über das Deckelgewinde läuft.
-- Bewahre Tabletten trocken, verschlossen und für Kinder unzugänglich auf. Achte aufs Haltbarkeitsdatum.
+- Bewahre Tabletten trocken, verschlossen und für Kinder unzugänglich auf.
 
 # Filter
 
@@ -35,7 +35,7 @@ Die meisten tragbaren Mikrofilter entfernen Bakterien und Parasiten wie Giardia 
 
 # Wasser lagern
 
-- Lagere Leitungswasser in sauberen, geschlossenen Behältern, kühl und dunkel. Tausch es alle sechs Monate aus.
+- Lagere Wasser in sauberen, geschlossenen Behältern, kühl und dunkel.
 - Aufbereitetes Wasser bleibt in einem sauberen, geschlossenen Behälter ein paar Tage trinkbar. Bereite es danach erneut auf.
 - Unbehandeltes Brunnenwasser kannst du zum Toilettenspülen und Bodenwischen nehmen. Halte es vom Trinkwasser getrennt.
 

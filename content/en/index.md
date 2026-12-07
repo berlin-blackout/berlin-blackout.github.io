@@ -101,7 +101,7 @@ Two weeks of water and food, plus a way to cook, stay safe and recharge. Everyth
 
 - 20 more litres of water, 40 litres in all: €10
 - 7 more days of food, 14 days in all: €35
-- Camping gas stove with 4-8 cartridges, for use outside only (open balcony or open air, never indoors): €40
+- Camping gas stove with 4-8 cartridges (use it outside, unless it says it's approved for indoor use): €40
 - Hot-water bottle, filled with water heated on the stove: €5
 - Tea and instant coffee, for hot drinks from the stove: €5
 - Battery carbon monoxide (CO) alarm: €15

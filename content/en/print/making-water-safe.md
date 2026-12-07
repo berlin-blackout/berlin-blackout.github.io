@@ -15,11 +15,11 @@ title: "Making water safe"
 2. Let it cool with a lid on. Store it in a clean container with a lid.
 3. Boiling kills bacteria, viruses and parasites. It is the best method.
 
-**Where to boil:** a gas hob often still works in a blackout (light it with a match). A camping gas stove goes outside only, on an open balcony or in the open air, never indoors: it gives off carbon monoxide.
+**Where to boil:** a gas hob often still works in a blackout (light it with a match). A camping stove goes outside, unless it says it's approved for indoor use; even then, keep a window open and a CO alarm on.
 
 # Tablets: follow your product's label exactly
 
-Tablets differ: active ingredient, how much water one tablet treats, and how long to wait. Read the pack now, while you have light, and write the dose on it if the print is small.
+Tablets differ: active ingredient, how much water one tablet treats, and how long to wait. Read the pack while you have light.
 
 - **Never swallow a tablet** and never put a whole tablet in a glass unless the label says so. Most tablets are made for one or more litres.
 - Use **clear water** only (see above).
@@ -27,7 +27,7 @@ Tablets differ: active ingredient, how much water one tablet treats, and how lon
 - Tablets kill most bacteria and viruses. Chlorine tablets, the most common kind, are **weak against Cryptosporidium**, a gut parasite. If the authorities warn about it, boil instead.
 - Tablets do **not remove chemicals**.
 - After treating, close the container and tip it so treated water runs over the threads of the cap.
-- Keep tablets dry, sealed and away from children. Check the date.
+- Keep tablets dry, sealed and away from children.
 
 # Filters
 
@@ -35,7 +35,7 @@ Most portable microfilters remove bacteria and parasites such as Giardia and Cry
 
 # Storing water
 
-- Keep stored tap water in clean, closed containers, cool and dark. Replace it every six months.
+- Keep stored water in clean, closed containers, cool and dark.
 - Treated water stays safe for a few days in a clean, closed container. Treat it again if it's older.
 - Untreated pump water is fine for flushing the toilet and washing floors. Keep it apart from drinking water.
 

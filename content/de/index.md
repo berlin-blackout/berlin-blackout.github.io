@@ -101,7 +101,7 @@ Wasser und Essen für zwei Wochen. Dazu brauchst du etwas zum Kochen, zum Auflad
 
 - 20 Liter Wasser mehr, insgesamt 40 Liter: 10 €
 - Essen für 7 weitere Tage, insgesamt 14 Tage: 35 €
-- Campingkocher mit 4-8 Gaskartuschen, nur draußen benutzen (auf einem offenen Balkon oder im Freien, nie drinnen): 40 €
+- Campingkocher mit 4-8 Gaskartuschen (draußen benutzen, außer er ist für drinnen zugelassen): 40 €
 - Wärmflasche, mit Wasser vom Campingkocher gefüllt: 5 €
 - Tee und Instantkaffee für heiße Getränke vom Campingkocher: 5 €
 - Kohlenmonoxid-Melder (CO-Melder) mit Batterie: 15 €
