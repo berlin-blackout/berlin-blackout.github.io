@@ -18,10 +18,7 @@
 //   ?print=1 windows of an older page are reloaded into the new one.
 // - Activate: check this release's cache is complete (repairing it from the
 //   network if not). Only then delete this app's other caches (names starting
-//   with "berlin-map-"), keeping any live newer release and any older one that
-//   holds the detail file an open window still needs: each window says which
-//   one it still has to load, if any. Those are deleted by a later prune, once
-//   no window needs them. If it cannot be
+//   with "berlin-map-"), keeping any live newer release. If it cannot be
 //   repaired (offline), nothing is deleted and pages come from the newest
 //   older release that is complete, until this one is.
 // - Fetch: the release's files come from the cache, ignoring ?lang=... and #...;
@@ -34,10 +31,10 @@
 //   for the map's "Ready offline" line; {type: "skip-waiting"} activates at once.
 
 // ---- release (written by build.py) ----
-const RELEASE = "a4f14b383f26";
-const BYTES = 10453196;
+const RELEASE = "93e0d7f2b9c9";
+const BYTES = 10450614;
 const FILES = {
-  "berlin_emergency_map.html": "eda6446d79c0e7380f0feb2648122c6797f3fce2cb4b5fbc577c6bb7e9f73a3c",
+  "berlin_emergency_map.html": "fe45ffc222513bd7249335266882f543fb709565c1b30ef892d84882028cc617",
   "manifest.webmanifest": "3ad4c70da964f7f07e0cc526f491d2c10b30a4e6110d35c18a9e8a5e73899c8d",
   "manifest-de.webmanifest": "645461b5f5798ff12fa5d0bbfaa10db1458fb090196c80a63040e6ce9800c8ba",
   "icon-192.png": "e37ee7555af3ee809a421cd1309292b382df63565e43d59d72a99120734bc69f",
@@ -106,25 +103,8 @@ function releaseOf(w) {
   });
 }
 
-// The detail files (URLs) that open windows still have to load: a page that has
-// not loaded its own yet answers with its name (pages of releases without a
-// detail file do not answer).
-async function neededDetails() {
-  const out = new Set();
-  for (const c of await self.clients.matchAll({ type: "window", includeUncontrolled: true })) {
-    const name = await new Promise(done => {
-      const ch = new MessageChannel(), timer = setTimeout(() => done(null), 1500);
-      ch.port1.onmessage = e => { clearTimeout(timer); done(e.data); };
-      try { c.postMessage({ type: "detail?" }, [ch.port2]); } catch (err) { clearTimeout(timer); done(null); }
-    });
-    if (typeof name === "string") out.add(new URL(name, c.url).href);
-  }
-  return out;
-}
-
-// Deletes this app's caches other than this release's, those of the other live workers named,
-// and those holding a detail file an open window still needs.
-// If any of the workers cannot say which release it holds, deletes nothing.
+// Deletes this app's caches other than this release's and those of the other live workers named.
+// If any of them cannot say which release it holds, deletes nothing.
 async function prune(others) {
   const keep = new Set([CACHE]);
   for (const w of others.filter(Boolean)) {
@@ -132,18 +112,7 @@ async function prune(others) {
     if (!r) return;
     for (const x of r) if (x) keep.add(PREFIX + x);
   }
-  const old = (await caches.keys()).filter(k => k.startsWith(PREFIX) && !keep.has(k));
-  if (!old.length) return;
-  const needed = await neededDetails();
-  for (const k of old) {
-    if (needed.size) {
-      const c = await caches.open(k);
-      let used = false;
-      for (const u of needed) if (await c.match(u)) used = true;
-      if (used) continue;
-    }
-    await caches.delete(k);
-  }
+  for (const k of await caches.keys()) if (k.startsWith(PREFIX) && !keep.has(k)) await caches.delete(k);
 }
 
 // The cache pages are served from: this release's if complete, otherwise the
@@ -172,7 +141,6 @@ async function status() {
   const name = await servingCache();
   const missing = await missingIn(name);
   if (name !== CACHE && navigator.onLine) repair();   // try again to complete this release
-  else if (name === CACHE && !missing) repair();   // complete: nothing to fetch, but older caches kept for open windows may go now
   return { ok: missing === 0, own: RELEASE, release: name.slice(PREFIX.length), bytes: BYTES, missing, fallback: name !== CACHE };
 }
 

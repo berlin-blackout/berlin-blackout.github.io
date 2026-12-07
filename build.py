@@ -240,10 +240,9 @@ def page_html(meta, body, name, lang, prefix, offline=False, key=None):
 
 
 def app_files():
-    """Every file of the map app's release, relative to berlin/: the detail file the map loads last (not the
-    previous release's, which is only kept deployed for pages still open from it)."""
-    detail = split_map.detail_name((APP / APP_MAP).read_text(encoding="utf-8"))
-    return APP_FIXED + [f"docs/{lang}/{name}.html" for lang in LANGS for name, _ in APP_DOCS] + ([detail] if detail else [])
+    """Every file of the map app's release, relative to berlin/: the detail file of the base map last."""
+    detail = sorted(p.name for p in APP.glob(split_map.DETAIL_GLOB))
+    return APP_FIXED + [f"docs/{lang}/{name}.html" for lang in LANGS for name, _ in APP_DOCS] + detail
 
 
 def sw_block():
@@ -437,8 +436,8 @@ def check_app(bad):
         if text.count('class="ext"') != text.count(f'({APP_L10N[lang]["net"]})') or re.search(r'<a href="https?:(?![^>]*class="ext")', text):
             bad.append(f"berlin/{f}: a link to the internet is not marked as needing it")
     page, detail_name, detail = split_map.current()
-    details = {p.name for p in APP.glob(split_map.DETAIL_GLOB)}
-    if (APP / APP_MAP).read_text(encoding="utf-8") != page or not ({detail_name} <= details <= split_map.kept(detail_name)) or (APP / detail_name).read_bytes() != detail:
+    details = sorted(p.name for p in APP.glob(split_map.DETAIL_GLOB))
+    if (APP / APP_MAP).read_text(encoding="utf-8") != page or details != [detail_name] or (APP / detail_name).read_bytes() != detail:
         bad.append("the web map (berlin/berlin_emergency_map.html and berlin/map-detail.*.json) is older than "
                    "content/berlin_emergency_map.html: run python3 build.py")
     map_text = (APP / APP_MAP).read_text(encoding="utf-8")
