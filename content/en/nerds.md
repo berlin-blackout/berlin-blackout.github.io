@@ -1,7 +1,7 @@
 ---
 title: "More, for the nerdy"
 short: More
-checked: 2026-12-06
+checked: 2026-12-07
 ---
 
 <p class="lead">Extra material for people who want to go further. You don't need any of it for the basics on the [front page](./).</p>

@@ -1,7 +1,7 @@
 ---
 title: "Mehr für Nerds"
 short: Mehr
-checked: 2026-12-06
+checked: 2026-12-07
 ---
 
 <p class="lead">Hier findest du mehr, falls du tiefer einsteigen möchtest. Für die Grundlagen auf der [Startseite](./) brauchst du das alles nicht.</p>

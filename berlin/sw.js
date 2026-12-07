@@ -25,7 +25,7 @@
 //   for the map's "Ready offline" line; {type: "skip-waiting"} activates at once.
 
 // ---- release (written by build.py) ----
-const RELEASE = "c732ec949657";
+const RELEASE = "02cc3b1b8f16";
 const BYTES = 8664090;
 const FILES = {
   "berlin_emergency_map.html": "759bcfc1f291ae9abaeebb002185db8047fe2c631ce704f7e28af69c53b4cadc",
@@ -34,14 +34,14 @@ const FILES = {
   "icon-192.png": "34f03fe5c77d11e62a43a967e986e976c2b312618bf31386c4c9eb42f6ca4659",
   "icon-512.png": "d8579fa197a9df411fb0293438843fafd5dea7ed5ca62f285471cdfdad486421",
   "docs/app.css": "ef91c8eca34491bd894c0cfe02d5b74ba31b1d83608395f32883fb5f0f934e02",
-  "docs/en/numbers.html": "234b40988585e4095cb10ffca3468bd6b026d09f042bd9722edb4f699d8d2403",
-  "docs/en/first-48-hours.html": "603c65e92fd501bf437d71ed4b14d55a8219936e262c2764af497934ce439467",
-  "docs/en/making-water-safe.html": "1a9c03d3ede6bedd74b5066af431f21b45977810e1b96345b57053ba52b3bea7",
-  "docs/en/january-2026.html": "b6f24ed1fd89c7d18dc4f288fb4145b48c640a579e6bd1db781eb7b564eb5326",
-  "docs/de/numbers.html": "f46b3ed9afd5b95304605671e200dfde09642cffcf3eeb86f2432e21e60a8f57",
-  "docs/de/first-48-hours.html": "d33e9b7539a0464255bea37e5f96bf8d97f2b1cdf9f4b16a7269e26dc6d30774",
-  "docs/de/making-water-safe.html": "4784d1ac31a0996e4397b455ef92437223318320e13126ead1cd3ae651e6e0fd",
-  "docs/de/january-2026.html": "afdeda8b9dccf3bd7fbd61f39a7ba17ca796a5f5537c361db2a7346996e0a7e5"
+  "docs/en/numbers.html": "b554bb66afa149246b85838119cad78e9df4210a4160f01076c7bbd830a8c319",
+  "docs/en/first-48-hours.html": "ced724371143f985f89077770858709083662414fd9458bff661947eeb45917b",
+  "docs/en/making-water-safe.html": "2987909e8cf5763c0c367357c2178c36f0a81040d53626be165fbfa5dbb24076",
+  "docs/en/january-2026.html": "00f927754c194e0a5762d1340ec9beb5ce7e939a119a98e8b03726e9843a1685",
+  "docs/de/numbers.html": "126f26912a54f12af1bb5a6f6436e39bb416682303ac67c6dfe9584cbb49e274",
+  "docs/de/first-48-hours.html": "144cb43cef636d47912ebfd329bf5f1c3484530baee12066fd8208c56154ba87",
+  "docs/de/making-water-safe.html": "57c887b956de422486f257e1da2d24ce93c0725bc5e4b0187f9ff3a9a4f0854f",
+  "docs/de/january-2026.html": "857682e11f6ce3f61edeb2299ccef6feda2facf7cf4dac12b52928dbeede1f1b"
 };
 // ---- end of release ----
 

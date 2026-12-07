@@ -1,7 +1,7 @@
 ---
 title: "Blackout in Berlin"
 short: Home
-checked: 2026-12-06
+checked: 2026-12-07
 ---
 
 <p class="lead">How to get ready for a power cut that lasts multiple days.</p>

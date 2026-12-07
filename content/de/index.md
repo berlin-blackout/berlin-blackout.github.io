@@ -1,7 +1,7 @@
 ---
 title: "Stromausfall in Berlin"
 short: Start
-checked: 2026-12-06
+checked: 2026-12-07
 ---
 
 <p class="lead">So bereitest du dich auf einen Stromausfall vor, der mehrere Tage dauert.</p>
