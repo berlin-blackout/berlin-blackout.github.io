@@ -749,7 +749,7 @@ html:not(.print-mode) #start,html.print-mode #q,html.print-mode #loc,html.print-
 #off.no{color:#b3261e}
 #off.upd{background:#d7191c;color:#fff;font-weight:600;font-size:13px;padding:7px 11px;cursor:pointer}
 /* print my area: a frame over the map (what is inside gets printed) and a one-page A4 sheet kept off screen until printed */
-#pr{background:#111;color:#fff;font-weight:600}
+#pr{display:none!important}
 #frame{position:absolute;z-index:900;box-sizing:border-box;border:2.5px solid #111;border-radius:3px;box-shadow:0 0 0 200vmax rgba(20,20,20,.22);pointer-events:none}
 #frame .hint{position:absolute;left:0;top:100%;margin-top:32px;box-sizing:border-box;display:flex;gap:8px;align-items:center;background:#fff;border-radius:6px;padding:6px 6px 6px 10px;font-size:13px;line-height:1.3;box-shadow:0 1px 5px rgba(0,0,0,.35)}
 #frame .hint span{flex:1;min-width:0}
@@ -894,7 +894,6 @@ const PLZ = {"10115":[52.53219,13.38456,870],"10117":[52.51691,13.38736,1040],"1
   <p><span class="dot" style="background:#2b83ba"></span><b>Street pumps</b>: about 30% don't work. The water is not drinking water: boil it before drinking. <span class="dot" style="background:#888"></span>Grey: pumps reported broken (hidden at first).</p>
   <p><span class="dot" style="background:#1f4e9e"></span><b>Underground stations</b>: in an air-raid alarm, official advice is to go to a basement, underground station or underground car park.</p>
   <p><b>Search</b> (top left): a street, a town or an emergency centre.</p>
-  <p><b>Print my area</b>: press it and a box appears. Move and zoom the map until your area is inside the box, then press <b>Print this area</b> under the box: one A4 page of that area with its pumps, emergency centres and more, then the first 48 hours and making water safe. It is made on your device; nothing is sent anywhere.</p>
   <p>Emergency: 112 (fire, ambulance), 110 (police). News: battery radio, Inforadio 93.1 FM.</p>
   <p style="color:#666">Map data © OpenStreetMap contributors (ODbL); pumps may be out of date. Emergency centres: Berlin Senate, November 2026. Drawn with Leaflet.</p>
 </details>
@@ -982,7 +981,6 @@ const T = {
   <p><span class="dot" style="background:#2b83ba"></span><b>Straßenbrunnen</b>: Rund 30&nbsp;% funktionieren nicht. Das Wasser ist kein Trinkwasser: vor dem Trinken abkochen. <span class="dot" style="background:#888"></span>Grau: als defekt gemeldete Brunnen (zuerst ausgeblendet).</p>
   <p><span class="dot" style="background:#1f4e9e"></span><b>U-Bahnhöfe</b>: Bei Luftalarm lautet die offizielle Empfehlung, in einen Keller, U-Bahnhof oder eine Tiefgarage zu gehen.</p>
   <p><b>Suche</b> (oben links): eine Straße, ein Ort oder ein Kat-Leuchtturm.</p>
-  <p><b>Meine Gegend drucken</b>: Drück darauf, dann erscheint ein Rahmen. Verschieb und zoom die Karte, bis deine Gegend im Rahmen ist, und drück <b>Diesen Ausschnitt drucken</b> unter dem Rahmen. Du bekommst eine A4-Seite mit diesem Ausschnitt, seinen Brunnen, Kat-Leuchttürmen und mehr, dazu die ersten 48 Stunden und wie du Wasser trinkbar machst. Sie entsteht auf deinem Gerät; nichts wird gesendet.</p>
   <p>Notruf: 112 (Feuerwehr, Rettungsdienst), 110 (Polizei). Nachrichten: Batterieradio, Inforadio UKW 93,1.</p>
   <p style="color:#666">Kartendaten © OpenStreetMap-Mitwirkende (ODbL); Brunnen können veraltet sein. Kat-Leuchttürme: Berliner Senat, November 2026. Gezeichnet mit Leaflet.</p>`
 };
