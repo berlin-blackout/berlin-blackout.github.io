@@ -8,13 +8,13 @@ title: "Berlin blackout: the first 48 hours"
 - **Is it just you?** Look out of the window and check the fuse box (Sicherungskasten). If the street is dark too, it's a wider outage.
 - **Light:** torches and headlamps, not candles. Candles start fires.
 - **Switch off** the stove, oven, iron, heaters and anything that could start a fire when power returns. Leave one lamp switched on so you notice when it does.
-- **Fill water now,** while the taps still run: clean bottles and pots for drinking, the bath and buckets for flushing and washing. Keep the two apart. On the upper floors of tall buildings the water can stop at once, because the pumps are electric. Lower floors usually keep cold water for longer, but nobody knows how long.
+- **Fill water now,** while the taps still run: clean bottles and pots for drinking, the bath and buckets for flushing and washing. Keep the two apart. The waterworks have emergency power for about 36 hours, but nobody knows how long your taps keep running. On the upper floors of tall buildings the water can stop at once, because the pumps are electric. Lower floors usually keep cold water for longer.
 - **Fridge and freezer:** keep them shut. A closed fridge stays cold for about 4 hours, a full freezer about 48, a half-full one about 24.
 - **Phone:** battery saving on, brightness down, texts not calls. The network may fail within minutes or last for hours.
 - **Don't call 112 or 110 to report the outage.** Keep those lines free for emergencies.
 - **Doors:** doorbells, electric street doors, gates and roller shutters stop working. Take your keys when you go out; visitors have to knock or arrange a time.
 - **Don't use lifts.** They may stop between floors. Stuck in one: press the alarm button and wait; don't try to climb out.
-- **Radio:** use a battery or wind-up FM radio. Tune to **93.1 (rbb24 Inforadio)** for news and official announcements, or 88.8 (rbb 88.8) or 95.8 (radioeins).
+- **Radio:** use a battery or wind-up FM radio. Tune to **93.1 (rbb24 Inforadio)** for news and official announcements, or 88.8 (rbb 88.8) or 95.8 (radioeins). In a serious crisis, rbb can put the Inforadio programme on all its stations.
 
 # Getting information and help
 
@@ -25,7 +25,7 @@ title: "Berlin blackout: the first 48 hours"
 - **Check rumours:** would the source actually know (Berliner Wasserbetriebe, Stromnetz Berlin, BVG)? The same message on the radio, your phone and an app is still one source.
 - **Pass it on:** tell neighbours what the radio says, especially those without German or without a radio.
 - **Pay cash,** in small notes: card readers and cash machines may not work, and shops may not be able to give change.
-- **Shops, cash machines, phone signal:** if your area is dark, walk to a nearby area that has power.
+- **Shops, cash machines, petrol stations, phone signal:** if your area is dark, walk to a nearby area that has power.
 
 # Staying warm
 
@@ -34,7 +34,7 @@ Central heating, district heating, gas boilers (Gastherme) and electric heaters 
 - **Live in one small room,** ideally a sunny one, all of you together, day and night. Your body heat keeps it warmer. Close its doors, hang blankets over windows and doors, put rugs on the floor. Air it for a few minutes a few times a day, with the window wide open.
 - **Layers:** hats, thermal underwear, several thin layers. Sleep in a hat, under all the duvets, together if you can.
 - **Never** use a barbecue, charcoal or a generator indoors, on an enclosed balcony or in a garage, and never use any stove or oven to heat the room. They give off carbon monoxide, which you can't see or smell. If anyone gets a headache, dizziness, nausea, weakness or confusion, or a CO alarm sounds: get everyone out into fresh air, **call 112**, and don't go back in.
-- **Frozen pipes** are the likeliest damage: run each tap now and then, including once at night, and open the cupboards under the sinks. A tap that stops in frost probably means a frozen pipe: never thaw it with a flame. If a pipe leaks, close the flat's water valve.
+- **Frozen pipes** are the likeliest damage: run each tap now and then, including once at night, and open the cupboards under the sinks. A tap that stops in frost probably means a frozen pipe: never thaw it with a flame. If a pipe leaks, close the flat's water valve. Keep an eye on the coldest room with pipes, usually the kitchen or bathroom.
 - **Power banks** are for phones, lights, the radio or a USB heated pad (a 20,000 mAh bank runs one for about 12 hours), never for a heater.
 
 # Water and toilets
@@ -71,6 +71,13 @@ Central heating, district heating, gas boilers (Gastherme) and electric heaters 
 - **Medical devices that need power** (oxygen, ventilators, dialysis): get medical help early, before batteries run out, and call 112 if life is at risk.
 - **Hypothermia:** watch for uncontrolled shivering and stumbling. Confusion, slurred speech, unusual drowsiness, or shivering that stops while they are still cold: call 112, or go for help if phones are down. Warm them slowly; warm sweet drinks only if fully alert and able to swallow.
 - **Diarrhoea:** rehydration drink: 1 litre of clean water, half a level teaspoon of salt, 8 level teaspoons of sugar; before the sugar it must taste less salty than tears. Pharmacies sell ready-made sachets.
+
+# In summer heat
+
+- **Keep the heat out:** by day, keep windows, blinds and curtains closed on the sunny side. Open everything wide at night and early in the morning, when it's cooler outside.
+- **Drink more** than usual, about 3 litres a day each, and more in a heatwave. Keep extra water for washing and cooling down.
+- **Cool down:** wet cloths on the skin, feet in cold water, sleep in the coolest room. Food goes off faster: eat fridge food first.
+- **Heat illness:** confusion, very hot skin, vomiting or collapse: call 112, move them somewhere cooler and cool them with wet cloths. Babies, older and ill people are most at risk: check on them.
 
 # Looking after each other
 

@@ -387,9 +387,10 @@ BUNDLE_ONLY = {"first-48-hours.md", "making-water-safe.md"}   # shipped only ins
 PAGE_BREAK = '\n\n<div style="page-break-before: always"></div>\n\n'
 
 
-def run_pandoc_pdf(md_text, out, lang="en"):
+def run_pandoc_pdf(md_text, out, lang="en", extra_css=None):
+    css = ["--css", str(CONTENT / "print.css")] + (["--css", str(CONTENT / extra_css)] if extra_css else [])
     subprocess.run(["pandoc", "-f", "markdown-smart", "--pdf-engine=weasyprint", "--standalone", "-M", f"lang={lang}",
-                    "--css", str(CONTENT / "print.css"), "-o", str(out)], input=md_text, text=True, check=True)
+                    *css, "-o", str(out)], input=md_text, text=True, check=True)
     print(f"wrote {out.relative_to(ROOT)}")
 
 
@@ -414,7 +415,7 @@ def pdfs():
                     text = f"# {meta['title']} {{.sheet}}\n\n" + text.replace("\n# ", "\n## ")
                 bodies.append(text)
             md = f'---\ntitle: "{title}"\n---\n\n' + "\n\n".join(bodies)
-            run_pandoc_pdf(md, ROOT / "downloads" / name, lang)
+            run_pandoc_pdf(md, ROOT / "downloads" / name, lang, extra_css="print-sheet.css")
 
 
 def check():
