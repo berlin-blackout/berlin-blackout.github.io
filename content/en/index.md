@@ -53,11 +53,11 @@ Berlin's waterworks need electricity. Their emergency generators keep water flow
 
 ## Fridge and freezer
 
-Keep them shut. A closed fridge stays cold for about 4 hours, a full freezer for about 2 days. Eat what's in the fridge first.
+Keep them shut. A closed fridge stays cold for about 4 hours, a full freezer for about 2 days. In a blackout, eat what's in the fridge before eating shelf-stable foods.
 
 ## Shopping list {#shopping}
 
-Start with level 1. Berlin's blackout in January 2026 lasted five days, which level 2 covers. Prices are rough German prices in December 2026, for one person.
+Start with level 1. Berlin's blackout in January 2026 lasted five days, which level 2 covers. The federal government (BBK) recommends 10 days of food and water: 2 litres per person per day. Prices are rough German prices in December 2026, for one person.
 
 ::: level
 ### Level 1: three days
