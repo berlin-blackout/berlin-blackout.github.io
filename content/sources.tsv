@@ -24,6 +24,7 @@ radio	downloads/berlin-radio-frequencies-winter-2026-27.pdf	Berlin radio frequen
 rights	downloads/RIGHTS.md	Licence and source of every file offered for download
 print	downloads/blackout-print-sheet.pdf	Berlin blackout: what to do (numbers, the first 48 hours, making water safe)
 leaflet	berlin/LEAFLET-LICENSE.txt	Leaflet 1.9.4 licence (BSD 2-clause)
+pdf-libs	berlin/vendor/LICENSES.txt	Licences of pdf-lib and html2canvas (MIT), used by the map to make the custom sheet as a PDF
 print-de	downloads/notfallblatt-stromausfall.pdf	Stromausfall in Berlin: was tun (Notrufnummern, die ersten 48 Stunden, Wasser trinkbar machen), German version of print
 case-de	downloads/stromausfall-januar-2026.pdf	Berlin, Januar 2026: so war ein fünftägiger Stromausfall (1 Seite), German version of case
 map-de	berlin/berlin_emergency_map.html?lang=de	The offline map with its interface in German

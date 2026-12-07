@@ -43,3 +43,4 @@ Installier die kostenlose [Kiwix-App](src:kiwix-apps). Lade in der App oder auf 
 
 - [Herkunft und Lizenz jeder Datei](src:rights) (auf Englisch)
 - [Leaflet-Lizenz](src:leaflet) (Leaflet ist die Software für die Karte)
+- [Lizenzen von pdf-lib und html2canvas](src:pdf-libs) (damit macht die Karte dein Blatt als PDF; auf Englisch)

@@ -25,15 +25,17 @@
 //   for the map's "Ready offline" line; {type: "skip-waiting"} activates at once.
 
 // ---- release (written by build.py) ----
-const RELEASE = "48b76a75345a";
-const BYTES = 8664352;
+const RELEASE = "b97e2d0e1a74";
+const BYTES = 9527693;
 const FILES = {
-  "berlin_emergency_map.html": "f81c85916bb074feefb2e2f4e54add735fcba0585597dbb1e0203c946d47011d",
+  "berlin_emergency_map.html": "3052bc981b04cdf6f6f1131c76e1373591f438b5572bd8686025145f945b7e14",
   "manifest.webmanifest": "3ad4c70da964f7f07e0cc526f491d2c10b30a4e6110d35c18a9e8a5e73899c8d",
   "manifest-de.webmanifest": "645461b5f5798ff12fa5d0bbfaa10db1458fb090196c80a63040e6ce9800c8ba",
   "icon-192.png": "34f03fe5c77d11e62a43a967e986e976c2b312618bf31386c4c9eb42f6ca4659",
   "icon-512.png": "d8579fa197a9df411fb0293438843fafd5dea7ed5ca62f285471cdfdad486421",
   "docs/app.css": "ef91c8eca34491bd894c0cfe02d5b74ba31b1d83608395f32883fb5f0f934e02",
+  "vendor/pdf-lib-1.17.1.min.js": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
+  "vendor/html2canvas-1.4.1.min.js": "e87e550794322e574a1fda0c1549a3c70dae5a93d9113417a429016838eab8cb",
   "docs/en/numbers.html": "b554bb66afa149246b85838119cad78e9df4210a4160f01076c7bbd830a8c319",
   "docs/en/first-48-hours.html": "ced724371143f985f89077770858709083662414fd9458bff661947eeb45917b",
   "docs/en/making-water-safe.html": "2987909e8cf5763c0c367357c2178c36f0a81040d53626be165fbfa5dbb24076",
@@ -41,7 +43,9 @@ const FILES = {
   "docs/de/numbers.html": "126f26912a54f12af1bb5a6f6436e39bb416682303ac67c6dfe9584cbb49e274",
   "docs/de/first-48-hours.html": "144cb43cef636d47912ebfd329bf5f1c3484530baee12066fd8208c56154ba87",
   "docs/de/making-water-safe.html": "57c887b956de422486f257e1da2d24ce93c0725bc5e4b0187f9ff3a9a4f0854f",
-  "docs/de/january-2026.html": "857682e11f6ce3f61edeb2299ccef6feda2facf7cf4dac12b52928dbeede1f1b"
+  "docs/de/january-2026.html": "857682e11f6ce3f61edeb2299ccef6feda2facf7cf4dac12b52928dbeede1f1b",
+  "docs/en/sheet-pages.pdf": "3ef2a6a061ebabc1c13230994fbf9d6fe3c601d4044d3d25f9298169d3b5509a",
+  "docs/de/sheet-pages.pdf": "f80aaba7f8632035027ac78f04d0a89d8c41937a8ac5344e86bce45e24f47a7d"
 };
 // ---- end of release ----
 
@@ -49,7 +53,8 @@ const PREFIX = "berlin-map-";
 const CACHE = PREFIX + RELEASE;
 const abs = p => new URL(p, self.location).href;
 const KEYS = new Map(Object.keys(FILES).map(p => [abs(p), p]));
-const TYPES = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", png: "image/png", webmanifest: "application/manifest+json" };
+const TYPES = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8", png: "image/png",
+  pdf: "application/pdf", webmanifest: "application/manifest+json" };
 const hex = buf => Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, "0")).join("");
 
 // One file of the release as a Response, or a reason why not.

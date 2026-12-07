@@ -22,6 +22,11 @@ const DE = LANG === "de";
 document.documentElement.lang = LANG;
 const PRINT_MODE = new URLSearchParams(location.search).get("print") === "1";
 if (PRINT_MODE) document.documentElement.classList.add("print-mode", "pm-loading");
+// With ?pdf=1 the print screen's button makes the sheet as one PDF file instead of printing it; only on the
+// web: the copy opened as a file prints. PDF_DEFAULT = true would make the PDF the default (then ?pdf=0 prints).
+const PDF_DEFAULT = false;
+const PDF_MODE = PRINT_MODE && /^https?:$/.test(location.protocol) &&
+  (new URLSearchParams(location.search).get("pdf") || (PDF_DEFAULT ? "1" : "0")) === "1";
 // Safari, and every browser on an iPhone or iPad (all use Safari's engine), print with their
 // own page margins and ignore "@page { margin: 0 }": wk-print gives them a layout without our
 // padding and a shorter page 1, so nothing spills onto an almost empty page 2.
@@ -723,14 +728,23 @@ html.pm-loading #start{background:#eef1f4}
 #start .alt button{border:0;background:none;padding:6px 0;color:#0645ad;font-size:15px;text-decoration:underline;cursor:pointer}
 #start .priv{margin:10px 0 0;color:#555;font-size:13px}
 /* after the print dialog closes: back to the front page, print again, or change the area */
-#done{position:fixed;inset:0;z-index:1500;display:flex;align-items:center;justify-content:center;background:rgba(20,20,20,.45);padding:16px}
-#done[hidden]{display:none}
-#done .card{box-sizing:border-box;width:100%;max-width:380px;background:#fff;border-radius:14px;padding:22px 20px 16px;box-shadow:0 4px 24px rgba(0,0,0,.35);font-size:15px}
-#done h2{margin:0 0 4px;font-size:21px;line-height:1.25}
-#done .cont{display:block;box-sizing:border-box;width:100%;margin-top:14px;border-radius:26px;padding:12px;background:#d7191c;color:#fff;font:700 18px/1.2 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;text-align:center;text-decoration:none}
-#done .alt{display:flex;justify-content:space-between;gap:10px;margin:14px 0 0}
-#done .alt button{border:0;background:none;padding:6px 0;color:#0645ad;font-size:15px;text-decoration:underline;cursor:pointer}
-@media print{#done{display:none!important}}
+#done,#pdfready{position:fixed;inset:0;z-index:1500;display:flex;align-items:center;justify-content:center;background:rgba(20,20,20,.45);padding:16px}
+#done[hidden],#pdfready[hidden]{display:none}
+#done .card,#pdfready .card{box-sizing:border-box;width:100%;max-width:380px;background:#fff;border-radius:14px;padding:22px 20px 16px;box-shadow:0 4px 24px rgba(0,0,0,.35);font-size:15px}
+#done h2,#pdfready h2{margin:0 0 4px;font-size:21px;line-height:1.25}
+#done .cont,#pdfready .cont{display:block;box-sizing:border-box;width:100%;margin-top:14px;border:0;border-radius:26px;padding:12px;background:#d7191c;color:#fff;font:700 18px/1.2 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+#done .alt,#pdfready .alt{display:flex;justify-content:space-between;gap:10px;margin:14px 0 0}
+#done .alt button,#pdfready .alt button,#pdfready .alt a{border:0;background:none;padding:6px 0;color:#0645ad;font-size:15px;text-decoration:underline;cursor:pointer}
+#pdfready .msg{margin:6px 0 0;color:#333}
+#pdfready .sec{display:block;box-sizing:border-box;width:100%;margin-top:10px;border:2px solid #d7191c;border-radius:26px;padding:10px;background:#fff;color:#d7191c;font:700 17px/1.2 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;text-align:center;text-decoration:none}
+#pdfready [hidden]{display:none}
+@media print{#done,#pdfready{display:none!important}}
+/* the PDF's page 1: a copy of the sheet laid out as one A4 page, off screen; the map is one flat picture (see mapArt) */
+#pdfsheet{position:fixed;left:-12000px;top:0;width:210mm;height:297mm;padding:10mm;box-sizing:border-box;background:#fff;overflow:hidden}
+#pdfsheet #sheet{position:static;width:190mm}
+#pdfsheet #smap canvas{display:block;width:100%;height:100%}
+#pdfsheet .plist{display:flex;align-items:flex-start}
+#pdfsheet .plist>div{flex:1 1 0;min-width:0}
 html:not(.print-mode) #start,html.print-mode #q,html.print-mode #loc,html.print-mode #frame .x,html.print-mode #pr,html.print-mode #docs,html.print-mode #lay,html.print-mode #bl,html.print-mode #inst,html.print-mode #near,html.print-mode .leaflet-control-layers{display:none!important}
 #q{flex:1 1 180px;min-width:0;max-width:340px;padding:8px 10px;border:0;font-size:15px}
 .btn{border:0;padding:8px 12px;font-size:14px;cursor:pointer}
@@ -859,6 +873,14 @@ html.print-mode #frame .hint{top:auto;bottom:100%;left:0;right:0;margin:0 auto 1
   <a class="cont" href="../index.html">Back to the main page</a>
   <p class="alt"><button type="button" class="again">Print again</button><button type="button" class="redo">Change the area</button></p>
 </div></div>
+<div id="pdfready" role="dialog" aria-modal="true" aria-labelledby="pdfH" hidden><div class="card">
+  <h2 id="pdfH">Your PDF is ready</h2>
+  <p class="msg"></p>
+  <button type="button" class="cont share">Save or share PDF</button>
+  <a class="sec dl" href="#">Download PDF</a>
+  <p class="alt"><button type="button" class="prt">Print instead</button><button type="button" class="redo">Change the area</button></p>
+  <p class="alt"><a class="back" href="../index.html">Back to the main page</a></p>
+</div></div>
 <script>
 // The print screen's postcode card works before the 9 MB of map below have
 // loaded: a choice made early is kept ("Loading map…" on the button) and applied
@@ -944,6 +966,15 @@ const T = {
   "Move and zoom the map until your area is inside the box. Nothing is sent anywhere.": "Verschieb und zoom die Karte, bis deine Gegend im Rahmen ist. Es wird nichts gesendet.",
   "Close the print box": "Druckrahmen schließen", "Key:": "Legende:", "Zoom in more to print this area": "Zoom weiter hinein, um diesen Ausschnitt zu drucken", "Print this area": "Diesen Ausschnitt drucken",
   "Close print box": "Druckrahmen schließen", "Back": "Zurück",
+  "Make my PDF": "Mein PDF erstellen", "Making your PDF…": "PDF wird erstellt…", "Your PDF is ready": "Dein PDF ist fertig",
+  "Save or share PDF": "PDF speichern oder teilen", "Download PDF": "PDF herunterladen", "Print instead": "Stattdessen drucken",
+  "On iPhone choose Save to Files.": "Auf dem iPhone wähle „In Dateien sichern“.",
+  "It may open in a new tab: then save it from there.": "Es kann sich in einem neuen Tab öffnen: Speichere es dann von dort aus.",
+  "Sharing didn't work here. Use Download PDF instead.": "Teilen hat hier nicht geklappt. Nimm stattdessen „PDF herunterladen“.",
+  "The PDF couldn't be made": "Das PDF ließ sich nicht erstellen",
+  "You can print the sheet instead.": "Du kannst das Blatt stattdessen drucken.",
+  "The map page did not fit on one A4 page.": "Die Kartenseite passte nicht auf eine A4-Seite.",
+  "Back to the main page": "Zurück zur Startseite", "Change the area": "Bereich ändern",
   "The extra pages couldn't be loaded; only the map page will print.": "Die Zusatzseiten ließen sich nicht laden; nur die Kartenseite wird gedruckt.",
   "Move and zoom the map so that where you live is roughly in the centre.": "Verschieb und zoom die Karte, bis deine Wohnung ungefähr in der Mitte ist.", "Change postcode": "Postleitzahl ändern",
   "outside this map": "außerhalb der Karte", "Help nearby": "Hilfe in der Nähe",
@@ -1664,6 +1695,7 @@ function limitZoom() {
   map.setMaxZoom(Math.min(MAP_MAX_ZOOM, Math.floor(z * 4) / 4));
 }
 let pmap = null, pBase = null, pLabels = null, pLayer = null, builtAt = 0;
+let making = false, sheetDots = [];   // a PDF is being made; the small dots on the built sheet's map ([lat, lon])
 // ---- the frame ----
 function layoutFrame() {
   if (frameEl.hidden) return;
@@ -1710,7 +1742,7 @@ function frameTo(c, metres) {
 function frameMetres() { const f = frameView(); return hav(f.centre.lat, f.bounds.getWest(), f.centre.lat, f.bounds.getEast()); }
 function checkFrame() {
   const far = !frameEl.hidden && frameMetres() > MAX_FRAME_M;
-  goBtn.disabled = far;
+  goBtn.disabled = far || making;
   frameEl.classList.toggle("far", far);
   prBtn.textContent = t(frameEl.hidden ? "Print my area" : "Close print box"); prBtn.classList.toggle("open", !frameEl.hidden);
 }
@@ -1767,11 +1799,12 @@ function nameOf(p) {
 // pump list (more pumps as dots) or overflow the page. If the lists still overflow
 // at MAP_H, the map gets shorter instead.
 const MAP_H_MAX = 190;
-function buildSheet() {
+function buildSheet(pdf) {
   const a = buildSheetAt(MAP_H);
   if (!a) return;
   // page 1 holds 275 mm (A4 less our 10 mm padding); Safari's own margins take more, so plan 255 mm there
-  const spare = ((WK_PRINT ? 964 : 1040) - sheet.scrollHeight) * 25.4 / 96;   // mm left on the page
+  // when printing (pdf: for the PDF's page 1, the same on every browser)
+  const spare = ((WK_PRINT && !pdf ? 964 : 1040) - sheet.scrollHeight) * 25.4 / 96;   // mm left on the page
   if (spare < 0) { buildSheetAt(Math.max(90, MAP_H + spare - 1)); return; }   // long lists that cannot shrink further: a shorter map
   if (spare > 6) {
     const b = buildSheetAt(Math.min(MAP_H_MAX, MAP_H + spare - 2));
@@ -1876,6 +1909,7 @@ function buildSheetAt(mapH) {
 
   // markers: small dots for the pumps not in the list, numbered badges for the listed places (the lowest number on top)
   pLayer.clearLayers();
+  sheetDots = dots.map(it => [it.p[0], it.p[1]]);
   for (const it of dots) L.circleMarker([it.p[0], it.p[1]], { radius: 3.5, color: "#fff", weight: 1.2, fillColor: STY.pump[1], fillOpacity: 1, interactive: false }).addTo(pLayer);
   for (const it of shown.filter(it => !it.out).reverse())
     L.marker([it.p[0], it.p[1]], { icon: L.divIcon({ className: "pn-icon", html: badge(it), iconSize: [18, 18], iconAnchor: [9, 9] }),
@@ -1955,17 +1989,219 @@ function afterPrint() {
   printing = false; doneEl.hidden = false; doneEl.querySelector(".cont").focus({ preventScroll: true });
 }
 addEventListener("afterprint", afterPrint);
-doneEl.querySelector(".again").onclick = () => { doneEl.hidden = true; goBtn.click(); };
+doneEl.querySelector(".again").onclick = () => { doneEl.hidden = true; printArea(); };
 doneEl.querySelector(".redo").onclick = () => { doneEl.hidden = true; goBtn.focus({ preventScroll: true }); };
 doneEl.addEventListener("keydown", e => { if (e.key === "Escape") doneEl.hidden = true; });
-goBtn.onclick = async () => {
+async function printArea() {
   checkFrame(); if (goBtn.disabled) return;
   if (window.bbCount) bbCount("print area" + (DE ? " (de)" : ""), true);   // an anonymous count, no place or postcode
   buildSheet();
   if (await loadDocs()) return setTimeout(printNow, 250);
   say(t("The extra pages couldn't be loaded; only the map page will print."), 15000);   // seen before the print dialog opens
   setTimeout(printNow, 2500);
+}
+goBtn.onclick = () => PDF_MODE ? makePdf() : printArea();
+// ---- the sheet as a PDF (PDF_MODE) ----
+// "Make my PDF" builds the same sheet as printing (same places, same numbers), then makes a 4-page A4 PDF on this
+// device: page 1 is a copy of the sheet laid out as an A4 page (#pdfsheet) with the map flattened into one picture,
+// photographed by html2canvas; pages 2-4 are docs/<lang>/sheet-pages.pdf, made by build.py, copied in by pdf-lib.
+// The libraries are loaded only now (vendor/, kept offline by sw.js). The file is offered on a second tap: sharing
+// needs a fresh tap, and nothing can tell whether a file was saved, so the card says only that it is ready.
+const PDF_LIBS = ["vendor/pdf-lib-1.17.1.min.js", "vendor/html2canvas-1.4.1.min.js"];
+const PDF_NAME = DE ? "notfallblatt-berlin.pdf" : "berlin-emergency-sheet.pdf";
+// page 1's picture: PNG keeps the small print sharp (about 1 MB per PDF); JPEG at 0.92 was about a quarter
+// smaller but blurred the small and coloured text, and took half the time
+const PDF_IMAGE = ["image/png"];
+const A4 = [595.28, 841.89];   // PDF points
+let libsLoaded = null;
+function loadLibs() {
+  const one = src => new Promise((ok, no) => {
+    const el = document.createElement("script"); el.src = src; el.onload = ok;
+    el.onerror = () => { el.remove(); no(new Error("could not load " + src)); };
+    document.head.appendChild(el);
+  });
+  if (!libsLoaded) libsLoaded = Promise.all(PDF_LIBS.map(one)).catch(e => { libsLoaded = null; throw e; });
+  return libsLoaded;
+}
+// a rounded rectangle path (canvas roundRect is missing in older Safari)
+function rrect(g, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+// an element's text as the browser sets it (its font box centred in the element's box r), in canvas units
+function drawText(g, el, r, centre) {
+  const cs = getComputedStyle(el), s = el.textContent;
+  g.font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily; g.fillStyle = cs.color;
+  const m = g.measureText(s), up = m.fontBoundingBoxAscent, down = m.fontBoundingBoxDescent;
+  g.textAlign = centre ? "center" : "left";
+  if (up === undefined) { g.textBaseline = "middle"; g.fillText(s, centre ? r.x + r.w / 2 : r.x, r.y + r.h / 2); return; }
+  g.textBaseline = "alphabetic"; g.fillText(s, centre ? r.x + r.w / 2 : r.x, r.y + r.h / 2 + (up - down) / 2);
+}
+// a badge or key dot as styled (.pn, .key i): a 1 px black ring (the CSS outline) outside its white border, its colour, its number
+function drawBadge(g, el, r) {
+  const cs = getComputedStyle(el), bw = parseFloat(cs.borderTopWidth) || 0, rad = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, r.w / 2, r.h / 2);
+  g.fillStyle = "#000"; rrect(g, r.x - 1, r.y - 1, r.w + 2, r.h + 2, rad + 1); g.fill();
+  g.fillStyle = "#fff"; rrect(g, r.x, r.y, r.w, r.h, rad); g.fill();
+  g.fillStyle = cs.backgroundColor; rrect(g, r.x + bw, r.y + bw, r.w - 2 * bw, r.h - 2 * bw, Math.max(0, rad - bw)); g.fill();
+  if (el.textContent) drawText(g, el, r, true);
+}
+// The printed map as one canvas at the snapshot's resolution: the snapshot (tiles and labels), then the small
+// dots, the numbered badges (lowest number on top), the north arrow and the edge labels, drawn where the
+// sheet's own map has them, so the picture is the printed map.
+function mapArt() {
+  const box = pmap.getContainer(), B = box.getBoundingClientRect(), ox = B.left + box.clientLeft, oy = B.top + box.clientTop;
+  const snap = box.querySelector("canvas.snap"), k = snap.width / B.width;
+  const c = document.createElement("canvas");
+  c.width = Math.round(box.clientWidth * k); c.height = Math.round(box.clientHeight * k);
+  const g = c.getContext("2d");
+  g.drawImage(snap, 0, 0, c.width, c.height);   // as printed: the snapshot fills the map's inner box
+  g.scale(c.width / box.clientWidth, c.height / box.clientHeight);   // from here on in the map's CSS pixels
+  const R = el => { const r = el.getBoundingClientRect(); return { x: r.left - ox, y: r.top - oy, w: r.width, h: r.height }; };
+  const text = (el, r, centre) => drawText(g, el, r, centre), badge = el => drawBadge(g, el, R(el));
+  for (const [la, lo] of sheetDots) {
+    const q = pmap.latLngToContainerPoint([la, lo]);
+    g.beginPath(); g.arc(q.x, q.y, 3.5, 0, 2 * Math.PI); g.fillStyle = STY.pump[1]; g.fill();
+    g.lineWidth = 1.2; g.strokeStyle = "#fff"; g.stroke();
+  }
+  [...box.querySelectorAll(".leaflet-marker-pane .pn")].sort((a, b) => b.textContent - a.textContent).forEach(badge);
+  const narr = box.querySelector(".narr");
+  if (narr) {
+    const r = R(narr);
+    g.fillStyle = "rgba(255,255,255,.88)"; rrect(g, r.x, r.y, r.w, r.h, 4); g.fill();
+    g.save(); g.translate(r.x, r.y); g.fillStyle = "#000"; g.font = "bold 11px sans-serif"; g.textAlign = "center"; g.textBaseline = "alphabetic";
+    g.fillText("N", 13, 11); g.fill(new Path2D("M13 13 L19 33 L13 28 L7 33 Z")); g.restore();
+  }
+  for (const el of box.querySelectorAll(".edge")) {
+    const r = R(el);
+    g.fillStyle = "rgba(255,255,255,.94)"; rrect(g, r.x, r.y, r.w, r.h, 11); g.fill();
+    g.lineWidth = 1; g.strokeStyle = "#222"; rrect(g, r.x + .5, r.y + .5, r.w - 1, r.h - 1, 10.5); g.stroke();
+    const svg = el.querySelector("svg"), a = R(svg), turn = /rotate\(([-\d.e]+)rad\)/.exec(svg.style.transform);
+    g.save(); g.translate(a.x + a.w / 2, a.y + a.h / 2); g.rotate(turn ? +turn[1] : 0); g.scale(13 / 14, 13 / 14); g.translate(-7, -7);
+    g.fillStyle = "#000"; g.fill(new Path2D("M1 4.5h7V1l5.5 6L8 13V9.5H1z")); g.restore();
+    const pn = el.querySelector(".pn"), b = el.querySelector("b");
+    if (pn) badge(pn);
+    if (b) text(b, R(b), false);
+  }
+  return c;
+}
+// Page 1 laid out for the PDF: a copy of the built sheet on an A4 page (10 mm margins), the map replaced by its
+// picture, the pump list in explicit columns (filled top to bottom, as the printed columns) and long addresses
+// cut with "…". Throws if the page does not fit.
+function exportPage(art) {
+  const node = document.createElement("div"); node.id = "pdfsheet"; node.setAttribute("aria-hidden", "true");
+  const s = sheet.cloneNode(true); s.removeAttribute("aria-hidden");
+  const m = s.querySelector("#smap"); m.removeAttribute("class"); m.style.position = ""; m.textContent = ""; m.appendChild(art);
+  for (const pl of s.querySelectorAll(".plist")) {
+    const n = Math.max(1, parseInt(pl.style.columnCount, 10) || 1), items = [...pl.children], per = Math.ceil(items.length / n);
+    pl.style.columnCount = ""; pl.textContent = "";
+    for (let i = 0; i < n; i++) { const col = document.createElement("div"); items.slice(i * per, (i + 1) * per).forEach(x => col.appendChild(x)); pl.appendChild(col); }
+  }
+  node.appendChild(s); document.body.appendChild(node);
+  // html2canvas draws no outlines: each badge and key dot outside the map becomes a small picture of itself
+  for (const el of s.querySelectorAll(".pn, .key i")) {
+    const r = el.getBoundingClientRect(), bw = parseFloat(getComputedStyle(el).borderTopWidth) || 0, k = 4;
+    const c = document.createElement("canvas"); c.width = Math.ceil((r.width + 2) * k); c.height = Math.ceil((r.height + 2) * k);
+    const g = c.getContext("2d"); g.scale(k, k); drawBadge(g, el, { x: 1, y: 1, w: r.width, h: r.height });
+    c.style.cssText = "position:absolute;left:" + (-bw - 1) + "px;top:" + (-bw - 1) + "px;width:" + c.width / k + "px;height:" + c.height / k + "px";
+    el.style.position = "relative"; el.style.outline = "0"; el.style.borderColor = el.style.background = el.style.color = "transparent";
+    el.appendChild(c);
+  }
+  for (const a of s.querySelectorAll(".pe .a")) {
+    if (a.scrollWidth <= a.clientWidth) continue;
+    const full = a.textContent; let lo = 0, hi = full.length;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; a.textContent = full.slice(0, mid).trimEnd() + "…"; if (a.scrollWidth <= a.clientWidth) lo = mid; else hi = mid - 1; }
+    a.textContent = full.slice(0, lo).trimEnd() + "…";
+  }
+  const cs = getComputedStyle(node), room = node.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  if (s.offsetHeight > room + 0.5 || s.scrollWidth > s.clientWidth + 1) {
+    node.remove(); const e = new Error("page 1 overflows (" + s.offsetHeight + " px)"); e.overflow = true; throw e;
+  }
+  return node;
+}
+// page 1 as an image: at 200 dpi, or 150 if the browser cannot make a canvas that big
+async function pagePicture(node) {
+  for (const dpi of [200, 150]) {
+    let c = null;
+    try {
+      const r = node.getBoundingClientRect();
+      c = await html2canvas(node, { scale: dpi / 96, width: r.width, height: r.height, backgroundColor: "#ffffff", logging: false,
+        // only the page itself is copied (not the 9 MB map page): every other part of <body> is left out
+        ignoreElements: el => el.parentNode === document.body && el !== node,
+        onclone: doc => { const n = doc.getElementById("pdfsheet"); n.style.left = "0"; n.style.top = "0"; } });
+      const blob = await new Promise(done => c.toBlob(done, PDF_IMAGE[0], PDF_IMAGE[1]));
+      if (blob && blob.size > 1000) return blob;
+    } catch (e) { console.warn("page 1 at " + dpi + " dpi:", e); }
+    finally { if (c) c.width = c.height = 0; }
+  }
+  throw new Error("page 1 could not be drawn");
+}
+let pdfUrl = null, pdfFile = null;
+const readyEl = document.getElementById("pdfready");
+function closeReady() {
+  readyEl.hidden = true; pdfFile = null;
+  if (pdfUrl) { URL.revokeObjectURL(pdfUrl); pdfUrl = null; }
+}
+// the card after making: share (if this browser can share files), download, or print instead; or why it failed
+function showReady(file, why) {
+  closeReady();
+  const share = readyEl.querySelector(".share"), dl = readyEl.querySelector(".dl"), msg = readyEl.querySelector(".msg");
+  let canShare = false;
+  if (file) try { canShare = !!(navigator.canShare && navigator.share && navigator.canShare({ files: [file] })); } catch (e) {}
+  readyEl.querySelector("h2").textContent = t(file ? "Your PDF is ready" : "The PDF couldn't be made");
+  msg.textContent = file ? t(canShare ? "On iPhone choose Save to Files." : "It may open in a new tab: then save it from there.")
+    : (why ? why + " " : "") + t("You can print the sheet instead.");
+  share.textContent = t(file ? "Save or share PDF" : "Print instead");
+  share.hidden = !!file && !canShare;
+  readyEl.querySelector(".prt").hidden = !file;
+  dl.hidden = !file; dl.className = canShare ? "sec dl" : "cont dl";
+  if (file) { pdfFile = file; pdfUrl = URL.createObjectURL(file); dl.href = pdfUrl; dl.download = file.name; }
+  readyEl.hidden = false;
+  (share.hidden ? dl : share).focus({ preventScroll: true });
+}
+readyEl.querySelector(".share").onclick = () => {
+  if (!pdfFile) { closeReady(); return printArea(); }
+  // called straight from the tap, with the finished file: no waiting before share()
+  navigator.share({ files: [pdfFile] }).catch(e => {
+    if (e && e.name !== "AbortError") readyEl.querySelector(".msg").textContent = t("Sharing didn't work here. Use Download PDF instead.");
+  });
 };
+readyEl.querySelector(".prt").onclick = () => { closeReady(); printArea(); };
+readyEl.querySelector(".redo").onclick = () => { closeReady(); goBtn.focus({ preventScroll: true }); };
+readyEl.addEventListener("keydown", e => { if (e.key === "Escape") closeReady(); });
+async function makePdf() {
+  checkFrame(); if (goBtn.disabled || making) return;
+  making = true; closeReady();
+  const label = goBtn.textContent; goBtn.textContent = t("Making your PDF…"); checkFrame();
+  let art = null, node = null;
+  try {
+    buildSheet(true);
+    const pages = fetch("docs/" + LANG + "/sheet-pages.pdf").then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error("sheet pages: HTTP " + r.status)));
+    pages.catch(() => {});
+    await loadLibs();
+    art = mapArt();
+    node = exportPage(art);
+    const pic = await pagePicture(node);
+    node.remove(); node = null; art.width = art.height = 0; art = null;
+    const pdf = await PDFLib.PDFDocument.create();
+    const img = PDF_IMAGE[0] === "image/png" ? await pdf.embedPng(await pic.arrayBuffer()) : await pdf.embedJpg(await pic.arrayBuffer());
+    pdf.addPage(A4).drawImage(img, { x: 0, y: 0, width: A4[0], height: A4[1] });
+    const rest = await PDFLib.PDFDocument.load(await pages);
+    for (const pg of await pdf.copyPages(rest, rest.getPageIndices())) pdf.addPage(pg);
+    pdf.setTitle(DE ? "Notfallblatt Berlin" : "Berlin emergency sheet"); pdf.setLanguage(LANG);
+    pdf.setCreator("berlinblackout.com"); pdf.setProducer("berlinblackout.com");
+    const file = new File([await pdf.save()], PDF_NAME, { type: "application/pdf" });
+    if (window.bbCount) bbCount("pdf made" + (DE ? " (de)" : ""), true);   // an anonymous count, no place or postcode
+    showReady(file);
+  } catch (e) {
+    console.error("PDF:", e);
+    showReady(null, e && e.overflow ? t("The map page did not fit on one A4 page.") : "");
+  } finally {
+    if (node) node.remove();
+    if (art) art.width = art.height = 0;
+    making = false; goBtn.textContent = label; checkFrame();
+  }
+}
 // The print screen: only the map, the box, search, My location and zoom, with a
 // way back to the front page; the box's × goes back too.
 if (PRINT_MODE) {
@@ -1973,6 +2209,10 @@ if (PRINT_MODE) {
   const back = document.getElementById("back");
   back.href = location.protocol === "file:" ? (DE ? "../de/index.html" : "../index.html") : (DE ? "../de/" : "../"); back.textContent = "← " + t("Back"); back.hidden = false;
   doneEl.querySelector(".cont").href = back.href;
+  readyEl.querySelector(".back").href = back.href;
+  if (PDF_MODE) goBtn.textContent = t("Make my PDF");
+  if (DE) for (const [sel, en] of [[".dl", "Download PDF"], [".prt", "Print instead"], [".redo", "Change the area"], [".back", "Back to the main page"]])
+    readyEl.querySelector(sel).textContent = t(en);
   if (DE) {
     doneEl.querySelector("h2").textContent = "Gedruckt oder gespeichert?";
     doneEl.querySelector(".cont").textContent = "Zurück zur Startseite";

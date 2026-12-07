@@ -1,0 +1,19 @@
+/* Pages 2-4 of the custom emergency sheet PDF (berlin/docs/<lang>/sheet-pages.pdf, made by build.py with WeasyPrint
+   from the app's first-48-hours page). Matches the printed sheet (#sheetdocs in the map). It must stay at exactly
+   3 A4 pages with the whole text: if it runs over, make the type smaller here; never drop text. */
+@page { size: A4; margin: 11mm 14mm; }
+html { font: 10.1pt/1.3 Helvetica, Arial, sans-serif; color: #111; }
+html:lang(de) { font-size: 9.7pt; }
+body { margin: 0; }
+h1 { font-size: 15pt; margin: 0 0 2mm; }
+h2 { font-size: 11pt; margin: 3mm 0 1mm; border-bottom: 1px solid #c0392b; padding-bottom: .4mm; break-after: avoid; }
+p { margin: 1.2mm 0; }
+ul, ol { margin: 1mm 0; padding-left: 5mm; }
+li { margin: .7mm 0; }
+table { border-collapse: collapse; width: 100%; break-inside: avoid; }
+td, th { border: 1px solid #999; padding: 1.5mm; text-align: left; vertical-align: top; }
+thead { display: none; }
+.src { color: #666; font-size: 8pt; margin-top: 3mm; }
+.sub { color: #555; }
+a { color: inherit; text-decoration: none; }
+.net { display: none; }

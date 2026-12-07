@@ -43,3 +43,4 @@ Install the free [Kiwix app](src:kiwix-apps). In the app, or at [library.kiwix.o
 
 - [Where every file comes from, and its licence](src:rights)
 - [Leaflet licence](src:leaflet) (the map is drawn with Leaflet)
+- [pdf-lib and html2canvas licences](src:pdf-libs) (the map uses them to make your sheet as a PDF)

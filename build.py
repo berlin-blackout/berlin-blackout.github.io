@@ -2,7 +2,8 @@
 """Builds the Berlin Blackout site from the Markdown in content/.
 
   python3 build.py              -> the pages, English at the root and German in de/, the map app's documents in
-                                   berlin/docs/ and the release list in berlin/sw.js (needs pandoc)
+                                   berlin/docs/ (with the sheet's pages 2-4 as PDFs) and the release list in
+                                   berlin/sw.js (needs pandoc and WeasyPrint)
   python3 build.py pdfs         -> the print sheets in downloads/ from content/<lang>/print/ (needs pandoc and WeasyPrint)
   python3 build.py check        -> every local link and download in the built pages exists
   python3 build.py pack OUT [LANG] -> OUT/berlin-blackout-offline.zip and OUT/berlin-blackout-offline-de.zip with their
@@ -17,6 +18,10 @@ The map (berlin/berlin_emergency_map.html) is a home-screen web app. Its documen
 into berlin/docs/<lang>/ (APP_DOCS), and its service worker berlin/sw.js precaches one release: the files in
 app_files() with their SHA-256, written by build() between the markers in sw.js. Edit the map by hand, then rebuild,
 or `check` fails because the release list no longer matches the files.
+The map's print screen can also make the custom emergency sheet as one PDF (?print=1&pdf=1): page 1 is drawn in the
+browser, pages 2-4 are berlin/docs/<lang>/sheet-pages.pdf (SHEET_PDF, made here from the app's first-48-hours page with
+content/sheet-pages.css, before the release list is written; exactly 3 A4 pages or the build stops). It uses pdf-lib and
+html2canvas from berlin/vendor/ (APP_VENDOR: versioned names, licences in berlin/vendor/LICENSES.txt and RIGHTS.md).
 """
 import csv
 import json
@@ -25,10 +30,12 @@ import hashlib
 import html
 import io
 import re
+import shutil
 import subprocess
 import sys
 import urllib.parse
 import zipfile
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -40,7 +47,7 @@ SITE_URL = "https://berlinblackout.com/"
 REPO_URL = "https://github.com/berlin-blackout/berlin-blackout.github.io"
 # Anonymous visit counting with GoatCounter (on berlinblackout.com, and the old github.io address) (dashboard: https://cian.goatcounter.com): no cookies, no outside script.
 # Sends only the page address (with ?print= and ?lang= kept, " (app)" for the home-screen app), the site a visitor
-# came from (or the ?ref= tag of a shared link), and named events (downloads of .zip/.pdf links, "print area" from the map). Nothing is sent from copies
+# came from (or the ?ref= tag of a shared link), and named events (downloads of .zip/.pdf links, "print area" and "pdf made" from the map). Nothing is sent from copies
 # on a device (the zip), localhost or any other host. The same block goes into every site page and, between the
 # markers, into the map; build.py check says when the map's copy is out of date.
 COUNT_JS = """<!-- count: written by build.py (COUNT_JS); edit it there -->
@@ -108,6 +115,11 @@ APP_DOCS = [("numbers", "_numbers.md"), ("first-48-hours", "first-48-hours.md"),
 APP_FIXED = ["berlin_emergency_map.html", "manifest.webmanifest", "manifest-de.webmanifest", "icon-192.png", "icon-512.png",
              "docs/app.css"]
 APP_MAP = "berlin_emergency_map.html"
+# The PDF of the custom sheet: libraries the map loads when the PDF is made (pinned, versioned file names so an open page
+# of an older release never gets a different version under the same name), and pages 2-4 per language, made from the
+# app document SHEET_DOC (PRINT_DOCS in the map) with SHEET_CSS.
+APP_VENDOR = ["vendor/pdf-lib-1.17.1.min.js", "vendor/html2canvas-1.4.1.min.js"]
+SHEET_DOC, SHEET_PDF, SHEET_CSS, SHEET_PAGES = "first-48-hours", "sheet-pages.pdf", "sheet-pages.css", 3
 SW_START, SW_END = "// ---- release (written by build.py) ----\n", "// ---- end of release ----\n"
 # Short names of the documents, as in the Documents list of the map (its DOCS list must use the same ones).
 APP_L10N = {
@@ -269,7 +281,8 @@ def page_html(meta, body, name, lang, prefix, offline=False, key=None):
 
 def app_files():
     """Every file of the map app's release, relative to berlin/."""
-    return APP_FIXED + [f"docs/{lang}/{name}.html" for lang in LANGS for name, _ in APP_DOCS]
+    return (APP_FIXED + APP_VENDOR + [f"docs/{lang}/{name}.html" for lang in LANGS for name, _ in APP_DOCS]
+            + [f"docs/{lang}/{SHEET_PDF}" for lang in LANGS])
 
 
 def sw_block():
@@ -341,6 +354,7 @@ def build_app(src):
             out = docs / lang / f"{name}.html"
             out.write_text(app_page(lang, name, md_file, src, checked), encoding="utf-8")
             print(f"wrote {out.relative_to(ROOT)}")
+        build_sheet_pdf(lang)
     m = map_with_count()
     if m != (APP / APP_MAP).read_text(encoding="utf-8"):
         (APP / APP_MAP).write_text(m, encoding="utf-8")
@@ -348,6 +362,68 @@ def build_app(src):
     text, a, b = sw_current()
     (APP / "sw.js").write_text(text[:a] + sw_block() + text[b:], encoding="utf-8")
     print(f"wrote berlin/sw.js (release of {len(app_files())} files, {human_size(app_bytes())})")
+
+
+def sheet_html(lang):
+    """The text of pages 2-4 of the sheet PDF: the <main> of the app's SHEET_DOC page, as the print screen uses it."""
+    page = (APP / "docs" / lang / f"{SHEET_DOC}.html").read_text(encoding="utf-8")
+    main = re.search(r"<main>(.*)</main>", page, re.S).group(1)
+    return (f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><title>{SHEET_DOC}</title></head>'
+            f'<body><main>{main}</main></body></html>\n')
+
+
+def build_sheet_pdf(lang):
+    """berlin/docs/<lang>/sheet-pages.pdf with WeasyPrint (same input, same bytes); stops the build if it is wrong."""
+    out = APP / "docs" / lang / SHEET_PDF
+    subprocess.run(["weasyprint", "-s", str(CONTENT / SHEET_CSS), "-", str(out)], input=sheet_html(lang).encode(), check=True)
+    problems = sheet_pdf_problems(lang)
+    assert not problems, "; ".join(problems)
+    print(f"wrote {out.relative_to(ROOT)} ({human_size(out.stat().st_size)})")
+
+
+def words(text):
+    import unicodedata
+    return sorted(re.findall(r"\w+", unicodedata.normalize("NFKC", text).lower()))
+
+
+def sheet_pdf_problems(lang):
+    """Why berlin/docs/<lang>/sheet-pages.pdf is not right: not SHEET_PAGES A4 pages, text missing, or fonts not embedded."""
+    out, name = APP / "docs" / lang / SHEET_PDF, f"berlin/docs/{lang}/{SHEET_PDF}"
+    if not out.is_file():
+        return [f"{name} is missing: run python3 build.py"]
+    bad = []
+    if not shutil.which("pdftotext"):   # no poppler (the offline-pack workflow): pages and sizes only, read with Python
+        data = out.read_bytes()
+        parts = [data]
+        for m in re.finditer(rb"stream\r?\n", data):
+            try:
+                parts.append(zlib.decompressobj().decompress(data[m.end():]))
+            except zlib.error:
+                pass
+        raw = b"\n".join(parts)
+        sizes = [b.split()[2:] for b in re.findall(rb"/MediaBox\s*\[([^\]]*)\]", raw)]
+        if len(re.findall(rb"/Type\s*/Page(?![A-Za-z])", raw)) != SHEET_PAGES or len(sizes) != SHEET_PAGES:
+            bad.append(f"{name} does not have {SHEET_PAGES} pages: make the type smaller in content/{SHEET_CSS}")
+        if any(abs(float(w) - 595.3) > 1 or abs(float(h) - 841.9) > 1 for w, h in sizes):
+            bad.append(f"{name} has a page that is not A4")
+        print(f"(no poppler: {name} checked for pages and size only, not its text)")
+        return bad
+    info = subprocess.run(["pdfinfo", "-f", "1", "-l", "99", str(out)], capture_output=True, text=True, check=True).stdout
+    sizes = re.findall(r"^Page\s+\d+ size:\s+([\d.]+) x ([\d.]+)", info, re.M)
+    if len(sizes) != SHEET_PAGES:
+        bad.append(f"{name} has {len(sizes)} pages, not {SHEET_PAGES}: make the type smaller in content/{SHEET_CSS}")
+    if any(abs(float(w) - 595.3) > 1 or abs(float(h) - 841.9) > 1 for w, h in sizes):
+        bad.append(f"{name} has a page that is not A4")
+    text = subprocess.run(["pdftotext", "-layout", str(out), "-"], capture_output=True, text=True, check=True).stdout
+    main = re.sub(r'<span class="net">.*?</span>', "", re.search(r"<main>(.*)</main>", sheet_html(lang), re.S).group(1), flags=re.S)
+    # numbered lists print their numbers
+    main = re.sub(r"<ol[^>]*>.*?</ol>", lambda m: re.sub(r"<li>", lambda _, n=iter(range(1, 999)): f"<li>{next(n)}. ", m.group(0)), main, flags=re.S)
+    if words(text) != words(html.unescape(re.sub(r"<[^>]+>", " ", main))):
+        bad.append(f"{name} does not have the whole text of docs/{lang}/{SHEET_DOC}.html: run python3 build.py")
+    fonts = subprocess.run(["pdffonts", str(out)], capture_output=True, text=True, check=True).stdout.splitlines()[2:]
+    if not fonts or any(line.split()[-5] != "yes" for line in fonts):
+        bad.append(f"{name} has a font that is not embedded")
+    return bad
 
 
 def map_with_count():
@@ -491,6 +567,18 @@ def check_app(bad):
             bad.append(f"berlin/{m}: start_url {start} is not kept offline")
     if map_with_count() != (APP / APP_MAP).read_text(encoding="utf-8"):
         bad.append(f"berlin/{APP_MAP} has an older visit counting block: run python3 build.py")
+    for lang in LANGS:
+        bad += sheet_pdf_problems(lang)
+    rights = (ROOT / "downloads/RIGHTS.md").read_text(encoding="utf-8")
+    licences = (APP / "vendor/LICENSES.txt").read_text(encoding="utf-8") if (APP / "vendor/LICENSES.txt").is_file() else ""
+    vendored = sorted(p.relative_to(APP).as_posix() for p in (APP / "vendor").iterdir() if p.name != "LICENSES.txt")
+    for f in vendored:
+        if f not in APP_VENDOR:
+            bad.append(f"berlin/{f} is not in APP_VENDOR (the app's release); delete it or add it")
+        if f"`{Path(f).name}`" not in rights or Path(f).name not in licences:
+            bad.append(f"berlin/{f} needs an entry in downloads/RIGHTS.md and its licence in berlin/vendor/LICENSES.txt")
+        if Path(f).name not in map_text:
+            bad.append(f"berlin/{f} is not loaded by the map (its file name is not in {APP_MAP})")
     text, a, b = sw_current()
     if text[a:b] != sw_block():
         bad.append("berlin/sw.js lists an older release: run python3 build.py")
