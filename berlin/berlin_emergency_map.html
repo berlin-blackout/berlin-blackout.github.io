@@ -967,8 +967,8 @@ const T = {
   "Move and zoom the map until your area is inside the box. Nothing is sent anywhere.": "Verschieb und zoom die Karte, bis deine Gegend im Rahmen ist. Es wird nichts gesendet.",
   "Close the print box": "Druckrahmen schließen", "Key:": "Legende:", "Zoom in more to print this area": "Zoom weiter hinein, um diesen Ausschnitt zu drucken", "Print this area": "Diesen Ausschnitt drucken",
   "Close print box": "Druckrahmen schließen", "Back": "Zurück",
-  "Make my PDF": "Mein PDF erstellen", "Making your PDF…": "PDF wird erstellt…", "Your PDF is ready": "Dein PDF ist fertig",
-  "Save or share PDF": "PDF speichern oder teilen", "Save PDF": "PDF speichern", "Share (e.g. WhatsApp)": "Teilen (z. B. WhatsApp)", "Download instead": "Stattdessen herunterladen", "On iPhone it goes to the Files app, in Downloads.": "Auf dem iPhone landet es in der Dateien-App unter Downloads.", "Save to Files or share": "In Dateien sichern oder teilen", "Download PDF": "PDF herunterladen", "Print instead": "Stattdessen drucken",
+  "Download my PDF": "Mein PDF herunterladen", "Your PDF is downloading": "Dein PDF wird heruntergeladen", "Look in your Downloads folder.": "Du findest es in deinem Download-Ordner.", "Didn't download? Try again": "Kein Download? Nochmal versuchen", "Making your PDF…": "PDF wird erstellt…", "Your PDF is ready": "Dein PDF ist fertig",
+  "Save or share PDF": "PDF speichern oder teilen", "Save PDF": "PDF speichern", "Share (e.g. WhatsApp)": "Teilen (z. B. WhatsApp)", "Download instead": "Stattdessen herunterladen", "On iPhone it goes to the Files app, in Downloads.": "Auf dem iPhone landet es in der Dateien-App unter Downloads.", "On iPhone: Files app, Downloads.": "Auf dem iPhone: Dateien-App, Downloads.", "Save to Files or share": "In Dateien sichern oder teilen", "Download PDF": "PDF herunterladen", "Print instead": "Stattdessen drucken",
   "On iPhone choose Save to Files.": "Auf dem iPhone wähle „In Dateien sichern“.",
   "It may open in a new tab: then save it from there.": "Es kann sich in einem neuen Tab öffnen: Speichere es dann von dort aus.",
   "Sharing didn't work here. Use Download PDF instead.": "Teilen hat hier nicht geklappt. Nimm stattdessen „PDF herunterladen“.",
@@ -2149,23 +2149,24 @@ function showReady(file, why) {
   const share = readyEl.querySelector(".share"), dl = readyEl.querySelector(".dl"), msg = readyEl.querySelector(".msg");
   let canShare = false;
   if (file) try { canShare = !!(navigator.canShare && navigator.share && navigator.canShare({ files: [file] })); } catch (e) {}
-  readyEl.querySelector("h2").textContent = t(file ? "Your PDF is ready" : "The PDF couldn't be made");
-  // One main button everywhere: Download PDF (iPhones put it in Files > Downloads). On phones that can
-  // share files, a small link opens the share sheet (Save to Files, WhatsApp...); laptops just download.
+  readyEl.querySelector("h2").textContent = t(file ? "Your PDF is downloading" : "The PDF couldn't be made");
+  // One button everywhere: Download PDF (iPhones put it in Files > Downloads). No share button: two ways
+  // to save the same file confused people (Cian, 7 Dec); the share code stays for the failure card only.
   const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const mobile = ios || /Android/i.test(navigator.userAgent);
-  const shareFirst = false, offerShare = canShare && mobile;
-  msg.textContent = file ? (ios ? t("On iPhone it goes to the Files app, in Downloads.") : "")
+  const shareFirst = false, offerShare = false;
+  msg.textContent = file ? t(ios ? "On iPhone it goes to the Files app, in Downloads." : "Look in your Downloads folder.")
     : (why ? why + " " : "") + t("You can print the sheet instead.");
   msg.hidden = !msg.textContent;
   share.textContent = t(!file ? "Print instead" : ios ? "Save to Files or share" : "Share (e.g. WhatsApp)");
   share.hidden = !!file && !offerShare;
   share.className = (!file || shareFirst ? "cont" : "lnk") + " share";
   readyEl.querySelector(".prt").hidden = !file;
-  dl.hidden = !file; dl.textContent = t(shareFirst ? "Download instead" : "Download PDF");
-  dl.className = (shareFirst ? "lnk" : "cont") + " dl";
+  // one tap: the file downloads by itself; the card only confirms it, with a small retry link
+  dl.hidden = !file; dl.textContent = t("Didn't download? Try again");
+  dl.className = "lnk dl";
   if (!shareFirst && file) share.before(dl); else dl.before(share);   // the main button first
-  if (file) { pdfFile = file; pdfUrl = URL.createObjectURL(file); dl.href = pdfUrl; dl.download = file.name; }
+  if (file) { pdfFile = file; pdfUrl = URL.createObjectURL(file); dl.href = pdfUrl; dl.download = file.name; setTimeout(() => dl.click(), 30); }
   readyEl.hidden = false;
   (share.hidden ? dl : share).focus({ preventScroll: true });
 }
@@ -2220,7 +2221,7 @@ if (PRINT_MODE) {
   back.href = location.protocol === "file:" ? (DE ? "../de/index.html" : "../index.html") : (DE ? "../de/" : "../"); back.textContent = "← " + t("Back"); back.hidden = false;
   doneEl.querySelector(".cont").href = back.href;
   readyEl.querySelector(".back").href = back.href;
-  if (PDF_MODE) goBtn.textContent = t("Make my PDF");
+  if (PDF_MODE) goBtn.textContent = t("Download my PDF");
   if (DE) for (const [sel, en] of [[".dl", "Download PDF"], [".prt", "Print instead"], [".redo", "Change the area"], [".back", "Back to the main page"]])
     readyEl.querySelector(sel).textContent = t(en);
   if (DE) {
