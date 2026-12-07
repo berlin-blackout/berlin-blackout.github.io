@@ -35,7 +35,6 @@ Central heating, district heating, gas boilers (Gastherme) and electric heaters 
 - **Layers:** hats, thermal underwear, several thin layers. Sleep in a hat, under all the duvets, together if you can.
 - **Never** use a barbecue, charcoal or a generator indoors, on an enclosed balcony or in a garage, and never use any stove or oven to heat the room. They give off carbon monoxide, which you can't see or smell. If anyone gets a headache, dizziness, nausea, weakness or confusion, or a CO alarm sounds: get everyone out into fresh air, **call 112**, and don't go back in.
 - **Frozen pipes** are the likeliest damage: run each tap now and then, including once at night, and open the cupboards under the sinks. A tap that stops in frost probably means a frozen pipe: never thaw it with a flame. If a pipe leaks, close the flat's water valve. Keep an eye on the coldest room with pipes, usually the kitchen or bathroom.
-- **Power banks** are for phones, lights, the radio or a USB heated pad (a 20,000 mAh bank runs one for about 12 hours), never for a heater.
 
 # Water and toilets
 
@@ -50,10 +49,10 @@ Central heating, district heating, gas boilers (Gastherme) and electric heaters 
 
 # Making water safe
 
-- **Treat** water from street pumps, rain barrels or anything doubtful before you drink it, cook with it or brush your teeth. Untreated, it is fine for flushing and washing floors.
+- **Treat** water from street pumps, rain barrels or anything doubtful before you drink it, cook with it, or use it to brush your teeth. Untreated, it is fine for flushing and washing floors.
 - **Cloudy water:** let it settle, then pour the clear water through a clean cloth or coffee filter.
 - **Boiling works best:** a rolling boil for 1 minute kills germs. Let it cool with a lid on.
-- **Tablets:** follow the label exactly: dose, waiting time, and what to do with cold water. If it says nothing about cold water, boil instead. Chlorine tablets are weak against some parasites.
+- **Water purification tablets:** follow the label exactly: dose and waiting time. The waiting time is normally longer for cold water. Chlorine tablets are weak against some parasites.
 - **Filters** remove bacteria and parasites but not reliably viruses: boil or add a tablet afterwards.
 - **Nothing removes chemicals.** Water that smells odd, has a colour or an oily film, or comes from a flood: don't drink it.
 
