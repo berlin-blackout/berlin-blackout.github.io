@@ -25,14 +25,14 @@
 //   for the map's "Ready offline" line; {type: "skip-waiting"} activates at once.
 
 // ---- release (written by build.py) ----
-const RELEASE = "921c6b6853ae";
-const BYTES = 8670080;
+const RELEASE = "2ca0318f3632";
+const BYTES = 8663621;
 const FILES = {
-  "berlin_emergency_map.html": "95e215c3eca26a7889edf25023ca451e1e7656b83bdce8b65698ab77789de515",
+  "berlin_emergency_map.html": "012031ba15879cdcb4c8a597ce4a606c888eaf6f9fd3506fdbbe5f6289c7a6a4",
   "manifest.webmanifest": "3ad4c70da964f7f07e0cc526f491d2c10b30a4e6110d35c18a9e8a5e73899c8d",
   "manifest-de.webmanifest": "645461b5f5798ff12fa5d0bbfaa10db1458fb090196c80a63040e6ce9800c8ba",
-  "icon-192.png": "e37ee7555af3ee809a421cd1309292b382df63565e43d59d72a99120734bc69f",
-  "icon-512.png": "6c2225a504ca34afc2c57ff22967b106b0619763ee9d7b9cb6d52a3e4ff4190c",
+  "icon-192.png": "0f63ccfdb385536ab6d676a8e45f7b162297d8eefc0ab7dbd1baba0afc7a6c18",
+  "icon-512.png": "4cfdb2ff12dc5bed65996f5d797b66f632299912500ea0610684d23c4df4fab9",
   "docs/app.css": "ef91c8eca34491bd894c0cfe02d5b74ba31b1d83608395f32883fb5f0f934e02",
   "docs/en/numbers.html": "234b40988585e4095cb10ffca3468bd6b026d09f042bd9722edb4f699d8d2403",
   "docs/en/first-48-hours.html": "603c65e92fd501bf437d71ed4b14d55a8219936e262c2764af497934ce439467",
