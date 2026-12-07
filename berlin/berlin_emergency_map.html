@@ -19,6 +19,7 @@ const LANG = (() => {
   return /^de/i.test(navigator.language || "") ? "de" : "en";
 })();
 const DE = LANG === "de";
+document.documentElement.lang = LANG;
 const PRINT_MODE = new URLSearchParams(location.search).get("print") === "1";
 if (PRINT_MODE) document.documentElement.classList.add("print-mode", "pm-loading");
 </script>
