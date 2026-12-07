@@ -921,7 +921,7 @@ const T = {
   "Move and zoom the map until your area is inside the box. Nothing is sent anywhere.": "Verschieb und zoom die Karte, bis deine Gegend im Rahmen ist. Es wird nichts gesendet.",
   "Close the print box": "Druckrahmen schließen", "Key:": "Legende:", "Zoom in more to print this area": "Zoom weiter hinein, um diesen Ausschnitt zu drucken", "Print this area": "Diesen Ausschnitt drucken",
   "Close print box": "Druckrahmen schließen", "Back": "Zurück",
-  "The two extra pages couldn't be loaded; only the map page will print.": "Die beiden Zusatzseiten ließen sich nicht laden; nur die Kartenseite wird gedruckt.",
+  "The extra pages couldn't be loaded; only the map page will print.": "Die Zusatzseiten ließen sich nicht laden; nur die Kartenseite wird gedruckt.",
   "Move and zoom the map to your area.": "Verschieb und zoom die Karte auf deine Gegend.", "Change postcode": "Postleitzahl ändern",
   "outside this map": "außerhalb der Karte", "Help nearby": "Hilfe in der Nähe",
   "Pump for about a minute before water comes.": "Pumpe etwa eine Minute lang, bis Wasser kommt.",
@@ -1900,7 +1900,7 @@ function buildSheetAt(mapH) {
 // The two documents printed after the area page, read from the app's own pages
 // (docs/<lang>/, kept offline by sw.js). Opened as a file there are none: then
 // only the area page prints.
-const PRINT_DOCS = ["first-48-hours", "making-water-safe"];
+const PRINT_DOCS = ["first-48-hours"];
 // Loaded pages are kept; a page that failed is tried again on the next call
 // (the print button calls it again). Resolves true when both are in.
 const docHtml = {};
@@ -1922,7 +1922,7 @@ goBtn.onclick = async () => {
   checkFrame(); if (goBtn.disabled) return;
   buildSheet();
   if (await loadDocs()) return setTimeout(() => window.print(), 250);
-  say(t("The two extra pages couldn't be loaded; only the map page will print."), 15000);   // seen before the print dialog opens
+  say(t("The extra pages couldn't be loaded; only the map page will print."), 15000);   // seen before the print dialog opens
   setTimeout(() => window.print(), 2500);
 };
 // The print screen: only the map, the box, search, My location and zoom, with a
