@@ -959,7 +959,7 @@ const T = {
   "not yet listed as ready": "noch nicht als einsatzbereit gemeldet",
   "Hospital with A&E": "Krankenhaus mit Notaufnahme",
   "Emergency numbers and radio": "Notrufnummern und Radio",
-  "Map data © OpenStreetMap contributors (ODbL); pumps may be out of date. Emergency centres: Berlin Senate, November 2026. More: berlin-blackout.github.io": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL); Brunnen können veraltet sein. Kat-Leuchttürme: Berliner Senat, November 2026. Mehr: berlin-blackout.github.io",
+  "Map data © OpenStreetMap contributors (ODbL); pumps may be out of date. Emergency centres: Berlin Senate, November 2026. More: berlinblackout.com": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL); Brunnen können veraltet sein. Kat-Leuchttürme: Berliner Senat, November 2026. Mehr: berlinblackout.com",
   "My location": "Mein Standort", "Stop location": "Ortung stoppen", "Back to me": "Zu meinem Standort", "Layers": "Kartenebenen",
   "Install": "Installieren", "Not now": "Nicht jetzt", "Install this map": "Diese Karte installieren", "Close": "Schließen",
   "Zoom in": "Vergrößern", "Zoom out": "Verkleinern", "© OpenStreetMap contributors": "© OpenStreetMap-Mitwirkende",
@@ -1865,7 +1865,7 @@ function buildSheetAt(mapH) {
   sheet.querySelector(".nums").innerHTML = "<h2>" + t("Emergency numbers and radio") + "</h2><div class='grid'>" + ntab(nums.slice(0, half)) + ntab(nums.slice(half)) +
     "</div><p class='radio'>" + esc(radio[0]) + ": <b>" + esc(radio[1]) + "</b> " + esc(radio[2]) + "</p><p class='siren'>" + siren + "</p><p class='note'>" + esc(NUMS[LANG + "_note"]) + "</p>";
   sheet.querySelector(".foot").innerHTML =
-    t("Map data © OpenStreetMap contributors (ODbL); pumps may be out of date. Emergency centres: Berlin Senate, November 2026. More: berlin-blackout.github.io");
+    t("Map data © OpenStreetMap contributors (ODbL); pumps may be out of date. Emergency centres: Berlin Senate, November 2026. More: berlinblackout.com");
   // One page (277 mm of content): all pumps, in two then three columns and a
   // slightly smaller font; only as a last resort the nearest ones.
   const fits = () => sheet.scrollHeight <= 1040;
@@ -2121,7 +2121,7 @@ map.on("click", () => { if (Date.now() - nearAt > 700) closeDocs(); });
 <!-- count: written by build.py (COUNT_JS); edit it there -->
 <script>
 (function () {
-  if (location.hostname !== "berlin-blackout.github.io") return;
+  if (!/^((www\.)?berlinblackout\.com|berlin-blackout\.github\.io)$/.test(location.hostname)) return;
   function send(p, ev) {
     try {
       var r = document.referrer && new URL(document.referrer).hostname !== location.hostname ? document.referrer : "";

@@ -25,22 +25,22 @@
 //   for the map's "Ready offline" line; {type: "skip-waiting"} activates at once.
 
 // ---- release (written by build.py) ----
-const RELEASE = "6f2b18bbb00d";
-const BYTES = 8670092;
+const RELEASE = "921c6b6853ae";
+const BYTES = 8670080;
 const FILES = {
-  "berlin_emergency_map.html": "0a8fdc595a9b325256fa0d89172ed38db327e62362a9c939b0d0cf29a85ee474",
+  "berlin_emergency_map.html": "95e215c3eca26a7889edf25023ca451e1e7656b83bdce8b65698ab77789de515",
   "manifest.webmanifest": "3ad4c70da964f7f07e0cc526f491d2c10b30a4e6110d35c18a9e8a5e73899c8d",
   "manifest-de.webmanifest": "645461b5f5798ff12fa5d0bbfaa10db1458fb090196c80a63040e6ce9800c8ba",
   "icon-192.png": "e37ee7555af3ee809a421cd1309292b382df63565e43d59d72a99120734bc69f",
   "icon-512.png": "6c2225a504ca34afc2c57ff22967b106b0619763ee9d7b9cb6d52a3e4ff4190c",
   "docs/app.css": "ef91c8eca34491bd894c0cfe02d5b74ba31b1d83608395f32883fb5f0f934e02",
   "docs/en/numbers.html": "234b40988585e4095cb10ffca3468bd6b026d09f042bd9722edb4f699d8d2403",
-  "docs/en/first-48-hours.html": "1bd80eac5b8477af5514e32c9dfc812fcf217cd9b9835439963bfc5841967ff3",
-  "docs/en/making-water-safe.html": "7897ff2efc84bc778ba738f7ba0e1d27fc3af23ce4baf0de7f1b710f0a2d97ca",
+  "docs/en/first-48-hours.html": "603c65e92fd501bf437d71ed4b14d55a8219936e262c2764af497934ce439467",
+  "docs/en/making-water-safe.html": "1a9c03d3ede6bedd74b5066af431f21b45977810e1b96345b57053ba52b3bea7",
   "docs/en/january-2026.html": "b6f24ed1fd89c7d18dc4f288fb4145b48c640a579e6bd1db781eb7b564eb5326",
   "docs/de/numbers.html": "f46b3ed9afd5b95304605671e200dfde09642cffcf3eeb86f2432e21e60a8f57",
-  "docs/de/first-48-hours.html": "287aaf0467690777202615434fff69775771d557a9bc22a3f7c66748dff78783",
-  "docs/de/making-water-safe.html": "15b8973fa38689ef03cd64ffb9bd60ff01a672253a16685c9bd47e76b1ba3f14",
+  "docs/de/first-48-hours.html": "d33e9b7539a0464255bea37e5f96bf8d97f2b1cdf9f4b16a7269e26dc6d30774",
+  "docs/de/making-water-safe.html": "4784d1ac31a0996e4397b455ef92437223318320e13126ead1cd3ae651e6e0fd",
   "docs/de/january-2026.html": "afdeda8b9dccf3bd7fbd61f39a7ba17ca796a5f5537c361db2a7346996e0a7e5"
 };
 // ---- end of release ----

@@ -1,7 +1,7 @@
 # Berlin Blackout
 
 A short website for anyone in Berlin on what to do in a long power cut, plus the files worth downloading before one:
-https://berlin-blackout.github.io/
+https://berlinblackout.com/
 
 - `index.html`: the front page: one PDF to print, the map app for phones, the zip for laptops, and a shopping list.
 - `nerds.html`: "More, for the nerdy", linked only from the footer: the radio card, official guides, map data, licences.

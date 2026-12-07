@@ -18,7 +18,7 @@ BEGIN = "<!-- ===== FILE: {} ===== -->"
 MAPMARK = "<!-- ===== MAP LABELS (one per line: English => German; change only the German side) ===== -->"
 END = "<!-- ===== END ===== -->"
 
-HEADER = """# German text of berlin-blackout.github.io, for editing
+HEADER = """# German text of berlinblackout.com, for editing
 
 Who reads it: ordinary people in Berlin who think prepping is a bit odd; a friend sends them the link. Make the German sound natural, plain and friendly, as a Berliner would write it. Use "du". Short sentences. No em dashes.
 

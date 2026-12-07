@@ -36,9 +36,9 @@ CONTENT = ROOT / "content"
 LANGS = {"en": "", "de": "de/"}   # language -> output folder ("" = site root)
 PAGES = ["index", "nerds"]
 NAV = []   # the site name in the header links home
-SITE_URL = "https://berlin-blackout.github.io/"
+SITE_URL = "https://berlinblackout.com/"
 REPO_URL = "https://github.com/berlin-blackout/berlin-blackout.github.io"
-# Anonymous visit counting with GoatCounter (dashboard: https://cian.goatcounter.com): no cookies, no outside script.
+# Anonymous visit counting with GoatCounter (on berlinblackout.com, and the old github.io address) (dashboard: https://cian.goatcounter.com): no cookies, no outside script.
 # Sends only the page address (with ?print= and ?lang= kept, " (app)" for the home-screen app), the site a visitor
 # came from, and named events (downloads of .zip/.pdf links, "print area" from the map). Nothing is sent from copies
 # on a device (the zip), localhost or any other host. The same block goes into every site page and, between the
@@ -46,7 +46,7 @@ REPO_URL = "https://github.com/berlin-blackout/berlin-blackout.github.io"
 COUNT_JS = """<!-- count: written by build.py (COUNT_JS); edit it there -->
 <script>
 (function () {
-  if (location.hostname !== "berlin-blackout.github.io") return;
+  if (!/^((www\\.)?berlinblackout\\.com|berlin-blackout\\.github\\.io)$/.test(location.hostname)) return;
   function send(p, ev) {
     try {
       var r = document.referrer && new URL(document.referrer).hostname !== location.hostname ? document.referrer : "";

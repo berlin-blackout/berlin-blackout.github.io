@@ -1,7 +1,7 @@
 Über diese Dateien
 
 Das Notfallblatt, das Blatt zum Januar 2026 und die Radiokarte wurden für
-berlin-blackout.github.io mit einem KI-Modell (Claude) geschrieben und nicht von Fachleuten geprüft.
+berlinblackout.com mit einem KI-Modell (Claude) geschrieben und nicht von Fachleuten geprüft.
 Druck sie aus und gib sie gern weiter.
 
 Die Karte nutzt Daten von OpenStreetMap, (c) OpenStreetMap-Mitwirkende, unter der

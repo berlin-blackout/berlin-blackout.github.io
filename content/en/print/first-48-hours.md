@@ -107,4 +107,4 @@ Central heating, district heating, gas boilers (Gastherme) and electric heaters 
 - **Check the pipes** for leaks and air the flat well against mould. A cold building takes 2 to 3 days to warm up.
 - **If heating, water or toilets still don't work,** tell the building management, or Berliner Wasserbetriebe for water. Don't flush a blocked toilet.
 
-<p class="src">Sources: Berlin Senate, Berliner Wasserbetriebe, rbb, BBK, CDC, FDA, MedlinePlus, Hesperian. December 2026, written with an AI model, not reviewed by experts. Follow the authorities. berlin-blackout.github.io</p>
+<p class="src">Sources: Berlin Senate, Berliner Wasserbetriebe, rbb, BBK, CDC, FDA, MedlinePlus, Hesperian. December 2026, written with an AI model, not reviewed by experts. Follow the authorities. berlinblackout.com</p>

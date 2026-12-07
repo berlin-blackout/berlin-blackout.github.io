@@ -60,7 +60,7 @@ Extra material for people who want to go further. You don't need any of it for t
 <!-- count: written by build.py (COUNT_JS); edit it there -->
 <script>
 (function () {
-  if (location.hostname !== "berlin-blackout.github.io") return;
+  if (!/^((www\.)?berlinblackout\.com|berlin-blackout\.github\.io)$/.test(location.hostname)) return;
   function send(p, ev) {
     try {
       var r = document.referrer && new URL(document.referrer).hostname !== location.hostname ? document.referrer : "";

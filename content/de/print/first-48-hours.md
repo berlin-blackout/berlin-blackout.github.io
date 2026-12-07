@@ -107,4 +107,4 @@ Zentralheizung, Fernwärme, Gastherme und Elektroheizung brauchen Strom. Meist f
 - **Prüf die Rohre** auf Lecks, lüfte gut gegen Schimmel. Ein ausgekühltes Haus braucht 2 bis 3 Tage, bis es wieder warm ist.
 - **Laufen Heizung, Wasser oder Toilette noch nicht,** sag der Hausverwaltung Bescheid, beim Wasser den Berliner Wasserbetrieben. Spül keine verstopfte Toilette.
 
-<p class="src">Quellen: Senat, Wasserbetriebe, rbb, BBK, CDC, FDA, MedlinePlus, Hesperian. Dezember 2026, mit einem KI-Modell verfasst, nicht von Fachleuten geprüft. Folge den Behörden. berlin-blackout.github.io</p>
+<p class="src">Quellen: Senat, Wasserbetriebe, rbb, BBK, CDC, FDA, MedlinePlus, Hesperian. Dezember 2026, mit einem KI-Modell verfasst, nicht von Fachleuten geprüft. Folge den Behörden. berlinblackout.com</p>
