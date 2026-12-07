@@ -22,6 +22,12 @@ const DE = LANG === "de";
 document.documentElement.lang = LANG;
 const PRINT_MODE = new URLSearchParams(location.search).get("print") === "1";
 if (PRINT_MODE) document.documentElement.classList.add("print-mode", "pm-loading");
+// Safari, and every browser on an iPhone or iPad (all use Safari's engine), print with their
+// own page margins and ignore "@page { margin: 0 }": wk-print gives them a layout without our
+// padding and a shorter page 1, so nothing spills onto an almost empty page 2.
+const WK_PRINT = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ||
+  /^((?!chrome|chromium|crios|fxios|edg|opr|android).)*safari/i.test(navigator.userAgent);
+if (WK_PRINT) document.documentElement.classList.add("wk-print");
 </script>
 <style>/* required styles */
 
@@ -825,6 +831,8 @@ html.print-mode #frame .hint{top:auto;bottom:100%;left:0;right:0;margin:0 auto 1
   html.print-box #sheetdocs{display:block}
   html.print-box #m{visibility:hidden!important}   /* not display:none: the map would be resized to nothing */
   html.print-box #sheet{position:static;width:210mm;height:297mm;padding:10mm;overflow:hidden}
+  html.wk-print.print-box #sheet{width:auto;max-width:190mm;height:auto;padding:0;overflow:visible}
+  html.wk-print #sheetdocs .doc{padding:0}
   html:not(.print-box) #sheet{display:none}
 }
 </style>
@@ -1762,7 +1770,8 @@ const MAP_H_MAX = 190;
 function buildSheet() {
   const a = buildSheetAt(MAP_H);
   if (!a) return;
-  const spare = (1040 - sheet.scrollHeight) * 25.4 / 96;   // mm left on the page
+  // page 1 holds 275 mm (A4 less our 10 mm padding); Safari's own margins take more, so plan 255 mm there
+  const spare = ((WK_PRINT ? 964 : 1040) - sheet.scrollHeight) * 25.4 / 96;   // mm left on the page
   if (spare < 0) { buildSheetAt(Math.max(90, MAP_H + spare - 1)); return; }   // long lists that cannot shrink further: a shorter map
   if (spare > 6) {
     const b = buildSheetAt(Math.min(MAP_H_MAX, MAP_H + spare - 2));
