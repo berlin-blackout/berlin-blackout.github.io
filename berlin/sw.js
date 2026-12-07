@@ -25,8 +25,8 @@
 //   for the map's "Ready offline" line; {type: "skip-waiting"} activates at once.
 
 // ---- release (written by build.py) ----
-const RELEASE = "c633466cf248";
-const BYTES = 8665284;
+const RELEASE = "62dc47e2b92e";
+const BYTES = 8668836;
 const FILES = {
   "berlin_emergency_map.html": "5a224f5d402af6e9aed4616e3c1d7a508b9230b86093f47ee87937a383dbd08c",
   "manifest.webmanifest": "3ad4c70da964f7f07e0cc526f491d2c10b30a4e6110d35c18a9e8a5e73899c8d",
@@ -38,8 +38,8 @@ const FILES = {
   "docs/en/first-48-hours.html": "1bd80eac5b8477af5514e32c9dfc812fcf217cd9b9835439963bfc5841967ff3",
   "docs/en/making-water-safe.html": "7897ff2efc84bc778ba738f7ba0e1d27fc3af23ce4baf0de7f1b710f0a2d97ca",
   "docs/en/january-2026.html": "b6f24ed1fd89c7d18dc4f288fb4145b48c640a579e6bd1db781eb7b564eb5326",
-  "docs/de/numbers.html": "f19c7c64251b750f4238de2fb943bda5173c47b4db5f43a1f97d51b15fcf130e",
-  "docs/de/first-48-hours.html": "8d6fc7455bc1c2c0f2e8d43d8b7316a6d7bbb8e93e209f401e116fdef1077cc3",
+  "docs/de/numbers.html": "f46b3ed9afd5b95304605671e200dfde09642cffcf3eeb86f2432e21e60a8f57",
+  "docs/de/first-48-hours.html": "d3b6fd119783900f566163cb65fa4bdbd207e4e9e4240536fcf31414697a1ebf",
   "docs/de/making-water-safe.html": "15b8973fa38689ef03cd64ffb9bd60ff01a672253a16685c9bd47e76b1ba3f14",
   "docs/de/january-2026.html": "afdeda8b9dccf3bd7fbd61f39a7ba17ca796a5f5537c361db2a7346996e0a7e5"
 };
