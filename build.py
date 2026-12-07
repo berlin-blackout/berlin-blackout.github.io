@@ -283,10 +283,12 @@ def sw_current():
     return text, a, b + len(SW_END)
 
 
-def app_page(lang, name, md_file, src, checked):
-    """One document page of the map app: plain, with a way back to the map in the same language at top and bottom."""
+def app_page(lang, name, md_file, src, checked, text=None):
+    """One document page of the map app: plain, with a way back to the map in the same language at top and bottom.
+    text: the Markdown to use instead of the file (the sheet editor's unsaved text)."""
     t = APP_L10N[lang]
-    text = (CONTENT / lang / "print" / md_file).read_text(encoding="utf-8")
+    if text is None:
+        text = (CONTENT / lang / "print" / md_file).read_text(encoding="utf-8")
     if text.startswith("---\n"):
         meta, md = front_matter(text)
     else:   # a part of the print sheet without front matter: its first heading is the title
