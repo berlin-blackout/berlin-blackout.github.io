@@ -9,7 +9,7 @@ checked: 2026-12-06
 ::: choice
 [Dein Notfallblatt drucken](src:map-print-de){.big}
 
-Zoom die Karte auf deine Gegend. Gedruckt wird eine Karte deiner Gegend mit den nächsten Brunnen und Anlaufstellen, dazu, was du tun solltest.
+Gib deine Postleitzahl ein, und du bekommst eine Karte deiner Gegend mit den nächsten Wasserpumpen und Anlaufstellen, dazu 3 Seiten mit Tipps.
 
 [Ohne Karte drucken](src:print-de)
 :::

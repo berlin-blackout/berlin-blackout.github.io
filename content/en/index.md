@@ -9,7 +9,7 @@ checked: 2026-12-06
 ::: choice
 [Print your emergency sheet](src:map-print){.big}
 
-Zoom the map to your area, and it prints a map of your area with the nearest pumps and help points, plus what to do.
+Enter your postcode and it prints a map of your area with the nearest water pumps and help points, plus 3 pages of advice.
 
 [Print without a map](src:print)
 :::
