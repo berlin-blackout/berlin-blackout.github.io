@@ -259,7 +259,7 @@ def page_html(meta, body, name, lang, prefix, offline=False, key=None):
 {body}
 </main>
 <footer class="site">
-<p>{t["checked"].format(date=checked)} {more}</p>{"" if offline else f'{chr(10)}<p class="count">{t["by"] + " " if name == "index" else ""}{t["count"]}</p>'}
+<p>{t["checked"].format(date=checked)} {more}</p>{"" if offline else f'{chr(10)}<p class="count">{t["by"] + " " if name in ("index", "nerds") else ""}{t["count"]}</p>'}
 </footer>{"" if offline else chr(10) + COUNT_JS}
 </body></html>
 """
