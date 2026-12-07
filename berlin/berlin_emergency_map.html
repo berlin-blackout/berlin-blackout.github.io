@@ -736,6 +736,7 @@ html.pm-loading #start{background:#eef1f4}
 #done .alt,#pdfready .alt{display:flex;justify-content:space-between;gap:10px;margin:14px 0 0}
 #done .alt button,#pdfready .alt button,#pdfready .alt a{border:0;background:none;padding:6px 0;color:#0645ad;font-size:15px;text-decoration:underline;cursor:pointer}
 #pdfready .msg{margin:6px 0 0;color:#333}
+#pdfready .lnk{display:block;margin:12px auto 0;border:0;background:none;padding:4px 0;color:#0645ad;font-size:15px;text-decoration:underline;cursor:pointer;text-align:center}
 #pdfready .sec{display:block;box-sizing:border-box;width:100%;margin-top:10px;border:2px solid #d7191c;border-radius:26px;padding:10px;background:#fff;color:#d7191c;font:700 17px/1.2 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;text-align:center;text-decoration:none}
 #pdfready [hidden]{display:none}
 @media print{#done,#pdfready{display:none!important}}
@@ -967,7 +968,7 @@ const T = {
   "Close the print box": "Druckrahmen schließen", "Key:": "Legende:", "Zoom in more to print this area": "Zoom weiter hinein, um diesen Ausschnitt zu drucken", "Print this area": "Diesen Ausschnitt drucken",
   "Close print box": "Druckrahmen schließen", "Back": "Zurück",
   "Make my PDF": "Mein PDF erstellen", "Making your PDF…": "PDF wird erstellt…", "Your PDF is ready": "Dein PDF ist fertig",
-  "Save or share PDF": "PDF speichern oder teilen", "Download PDF": "PDF herunterladen", "Print instead": "Stattdessen drucken",
+  "Save or share PDF": "PDF speichern oder teilen", "Save PDF": "PDF speichern", "Share (e.g. WhatsApp)": "Teilen (z. B. WhatsApp)", "Download instead": "Stattdessen herunterladen", "Tap Save PDF, then choose Save to Files.": "Tippe auf „PDF speichern“ und wähle dann „In Dateien sichern“.", "Download PDF": "PDF herunterladen", "Print instead": "Stattdessen drucken",
   "On iPhone choose Save to Files.": "Auf dem iPhone wähle „In Dateien sichern“.",
   "It may open in a new tab: then save it from there.": "Es kann sich in einem neuen Tab öffnen: Speichere es dann von dort aus.",
   "Sharing didn't work here. Use Download PDF instead.": "Teilen hat hier nicht geklappt. Nimm stattdessen „PDF herunterladen“.",
@@ -2149,12 +2150,21 @@ function showReady(file, why) {
   let canShare = false;
   if (file) try { canShare = !!(navigator.canShare && navigator.share && navigator.canShare({ files: [file] })); } catch (e) {}
   readyEl.querySelector("h2").textContent = t(file ? "Your PDF is ready" : "The PDF couldn't be made");
-  msg.textContent = file ? t(canShare ? "On iPhone choose Save to Files." : "It may open in a new tab: then save it from there.")
+  // One main button per device: iPhones save through the share sheet (downloads there are unreliable);
+  // Android downloads, with sharing as a small link; laptops just download.
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const mobile = ios || /Android/i.test(navigator.userAgent);
+  const shareFirst = canShare && ios, offerShare = canShare && mobile;
+  msg.textContent = file ? (shareFirst ? t("Tap Save PDF, then choose Save to Files.") : "")
     : (why ? why + " " : "") + t("You can print the sheet instead.");
-  share.textContent = t(file ? "Save or share PDF" : "Print instead");
-  share.hidden = !!file && !canShare;
+  msg.hidden = !msg.textContent;
+  share.textContent = t(!file ? "Print instead" : shareFirst ? "Save PDF" : "Share (e.g. WhatsApp)");
+  share.hidden = !!file && !offerShare;
+  share.className = (!file || shareFirst ? "cont" : "lnk") + " share";
   readyEl.querySelector(".prt").hidden = !file;
-  dl.hidden = !file; dl.className = canShare ? "sec dl" : "cont dl";
+  dl.hidden = !file; dl.textContent = t(shareFirst ? "Download instead" : "Download PDF");
+  dl.className = (shareFirst ? "lnk" : "cont") + " dl";
+  if (!shareFirst && file) share.before(dl); else dl.before(share);   // the main button first
   if (file) { pdfFile = file; pdfUrl = URL.createObjectURL(file); dl.href = pdfUrl; dl.download = file.name; }
   readyEl.hidden = false;
   (share.hidden ? dl : share).focus({ preventScroll: true });
