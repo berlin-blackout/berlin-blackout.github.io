@@ -107,7 +107,7 @@ Two weeks of water and food, plus a way to cook, stay safe and recharge. Everyth
 - Small foldable solar panel (about 20-30 W, USB) to recharge the power banks. In winter it only gives much on sunny days: €40
 - Power station of about 300 Wh (a week of phones, lights and radio; the solar panel can refill it slowly): €130-200
 - Fire extinguisher, 2-6 kg (powder is cheaper, €15, but foam ones, €60, are much easier to clean up after)
-- Pepper spray, sold as "Tierabwehr" (animal repellent). Legal to own; use it on people only in self-defence: €10
+- Pepper spray: €10
 - Plus any food or supplies your pets need for the same time
 - Cash: €800 per person in all
 

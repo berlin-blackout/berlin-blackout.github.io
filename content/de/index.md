@@ -107,7 +107,7 @@ Wasser und Essen für zwei Wochen. Dazu brauchst du etwas zum Kochen, zum Auflad
 - Kleines faltbares Solarpanel (etwa 20-30 W, USB) zum Laden der Powerbanks. Im Winter liefert es nur an sonnigen Tagen viel Strom: 40 €
 - Powerstation mit etwa 300 Wh (reicht eine Woche für Handy, Licht und Radio; das Solarpanel kann sie langsam wieder aufladen): 130-200 €
 - Feuerlöscher, 2-6 kg (Pulverlöscher sind mit 15 € billiger; Schaumlöscher kosten 60 €, hinterlassen aber viel weniger Dreck)
-- Pfefferspray, als "Tierabwehr" verkauft. Du darfst es besitzen und nur in Notwehr gegen Menschen einsetzen: 10 €
+- Pfefferspray: 10 €
 - Dazu Futter und alles, was deine Haustiere für diese Zeit sonst noch brauchen
 - Bargeld: insgesamt 800 € pro Person
 
