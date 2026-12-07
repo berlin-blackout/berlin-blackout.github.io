@@ -65,6 +65,7 @@ Start with level 1. Berlin's blackout in January 2026 lasted five days, which le
 The basics for the first three days.
 
 - FM battery radio (charged by USB-C, or wind-up): €20
+- The NINA warning app on your phone, for official warnings. Install it now; it needs a mobile signal or internet: free
 - Torch or head torch that recharges by USB-C: €10
 - Power bank, 20,000 mAh (about 3-4 phone charges), charged: €30
 - Drinking water, 10 litres: €5

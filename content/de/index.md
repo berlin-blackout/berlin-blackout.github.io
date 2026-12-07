@@ -65,6 +65,7 @@ Fang mit Stufe 1 an. Der Berliner Stromausfall im Januar 2026 dauerte fünf Tage
 Das Nötigste für die ersten drei Tage.
 
 - UKW-Radio mit Akku (über USB-C aufladbar) oder Kurbelradio: 20 €
+- Die Warn-App NINA auf dem Handy, für offizielle Warnungen. Installier sie jetzt, sie braucht Mobilfunk oder Internet: kostenlos
 - Taschenlampe oder Stirnlampe, per USB-C aufladbar: 10 €
 - Powerbank mit 20.000 mAh (etwa 3-4 Handyladungen), aufgeladen: 30 €
 - Trinkwasser, 10 Liter: 5 €
