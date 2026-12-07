@@ -71,6 +71,7 @@ Das Nötigste für die ersten drei Tage.
 - Trinkwasser, 10 Liter: 5 €
 - Essen für 3 Tage, das du kalt essen kannst (Konserven, Haferflocken, Nüsse, Erdnussbutter, Cracker, Trockenobst, Schokolade): 15 €
 - Feuchttücher, Handdesinfektionsmittel, reißfeste Müllbeutel (etwa 60 Liter), Binden oder Tampons: 5 €
+- Deine regelmäßigen Medikamente für ein bis zwei Wochen. Apotheken im dunklen Gebiet schließen, und E-Rezepte funktionieren vielleicht nicht
 - Dazu Futter und alles, was deine Haustiere für diese Zeit sonst noch brauchen
 - Bargeld in kleinen Scheinen: 300 € pro Person (Kartenzahlung funktioniert bei Stromausfall nicht)
 
@@ -117,7 +118,7 @@ Wasser und Essen für zwei Wochen. Dazu brauchst du etwas zum Kochen, zum Auflad
 
 Wie lange hält der Akku? Ein Handyakku speichert etwa 15-20 Wh. In einer Powerbank mit 20.000 mAh stecken etwa 74 Wh. Beim Laden geht etwas Energie verloren. Trotzdem reicht sie für etwa 3-4 volle Handyladungen.
 
-Für jede Stufe brauchst du außerdem warmes Bettzeug und einen Vorrat deiner Medikamente für ein bis zwei Wochen. Überleg dir auch, wo du im Warmen unterkommen kannst, samt Haustieren.
+Für jede Stufe brauchst du außerdem warmes Bettzeug. Überleg dir auch, wo du im Warmen unterkommen kannst, samt Haustieren.
 
 ## Nützliche Links
 

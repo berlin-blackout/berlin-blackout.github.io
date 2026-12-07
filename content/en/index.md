@@ -71,6 +71,7 @@ The basics for the first three days.
 - Drinking water, 10 litres: €5
 - Food you can eat cold for 3 days (tins, oats, nuts, peanut butter, crackers, dried fruit, chocolate): €15
 - Wet wipes, hand sanitiser, heavy-duty bin bags (about 60 litres), women's sanitary products: €5
+- A week or two of any medicines you take regularly. Pharmacies in a dark area close, and e-prescriptions may not work
 - Plus any food or supplies your pets need for the same time
 - Cash in small notes: €300 per person (card machines don't work in a blackout)
 
@@ -117,7 +118,7 @@ Two weeks of water and food, plus a way to cook, stay safe and recharge. Everyth
 
 How far power goes: a phone battery holds about 15-20 Wh. A 20,000 mAh power bank holds about 74 Wh, which is about 3-4 full phone charges after losses.
 
-Whatever level: warm bedding, a week or two of any medicines you take, and somewhere warm to go that takes your pets.
+Whatever level: warm bedding, and somewhere warm to go that takes your pets.
 
 ## Useful links
 
