@@ -4,6 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Berlin emergency map</title>
+<script>
+// Before anything renders: the language, and whether this is the print screen
+// (?print=1, the front page's "Print your emergency sheet"). The class
+// print-mode hides the normal map controls from the first paint; pm-loading
+// marks the time until the map exists.
+const LANG = (() => {
+  const q = (new URLSearchParams(location.search).get("lang") || "").slice(0, 2).toLowerCase();
+  let saved = "";
+  try { if (q === "de" || q === "en") localStorage.setItem("mapLang", q); else saved = localStorage.getItem("mapLang") || ""; } catch (e) {}
+  if (q === "de" || q === "en") return q;
+  if (saved === "de" || saved === "en") return saved;
+  try { if (/Karte/.test(decodeURIComponent(location.pathname))) return "de"; } catch (e) {}
+  return /^de/i.test(navigator.language || "") ? "de" : "en";
+})();
+const DE = LANG === "de";
+const PRINT_MODE = new URLSearchParams(location.search).get("print") === "1";
+if (PRINT_MODE) document.documentElement.classList.add("print-mode", "pm-loading");
+</script>
 <style>/* required styles */
 
 .leaflet-pane,
@@ -686,6 +704,7 @@ html,body{height:100%;margin:0;font-family:-apple-system,Segoe UI,Helvetica,Aria
 #back{text-decoration:none;color:#111;font-weight:600}
 #start{position:fixed;inset:0;z-index:1500;display:flex;align-items:center;justify-content:center;background:rgba(20,20,20,.45);padding:16px}
 #start[hidden]{display:none}
+html.pm-loading #start{background:#eef1f4}
 #start .card{box-sizing:border-box;width:100%;max-width:380px;background:#fff;border-radius:14px;padding:22px 20px 16px;box-shadow:0 4px 24px rgba(0,0,0,.35);font-size:15px}
 #start h2{margin:0 0 14px;font-size:21px;line-height:1.25}
 #start label{display:block;font-weight:600;margin-bottom:6px}
@@ -806,6 +825,49 @@ html.print-mode #frame .hint{top:auto;bottom:100%;left:0;right:0;margin:0 auto 1
 <meta name="apple-mobile-web-app-title" content="Berlin map">
 </head>
 <body>
+<div id="start" role="dialog" aria-modal="true" aria-labelledby="startH"><form class="card" novalidate>
+  <h2 id="startH">Create your custom emergency sheet</h2>
+  <label for="plz">Enter your postcode</label>
+  <input id="plz" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="postal-code" placeholder="10969">
+  <p class="err" hidden></p>
+  <button class="cont" type="submit">Continue</button>
+  <p class="alt"><button type="button" class="useloc">Use my location</button><button type="button" class="self">Move the map myself</button></p>
+  <p class="priv">Your postcode stays on this device.</p>
+</form></div>
+<script>
+// The print screen's postcode card works before the 9 MB of map below have
+// loaded: a choice made early is kept ("Loading map…" on the button) and applied
+// by the map script as soon as the map exists (window.printApply).
+// PLZ: postcode -> [lat, lon, radius in m] of each Berlin postcode area, from
+// OpenStreetMap (boundary=postal_code, ODbL); written by tools/berlin_postcodes.py.
+const PLZ = {"10115":[52.53219,13.38456,870],"10117":[52.51691,13.38736,1040],"10119":[52.53048,13.40533,550],"10178":[52.52128,13.4098,770],"10179":[52.5121,13.41644,830],"10243":[52.51227,13.43942,950],"10245":[52.50062,13.46481,1030],"10247":[52.51608,13.46547,750],"10249":[52.52381,13.44296,850],"10315":[52.51387,13.51498,1070],"10317":[52.49794,13.49073,1150],"10318":[52.48346,13.52881,1460],"10319":[52.49924,13.51836,1060],"10365":[52.52082,13.49579,1230],"10367":[52.52447,13.48199,730],"10369":[52.52944,13.46937,700],"10405":[52.53517,13.42555,770],"10407":[52.53369,13.44899,930],"10409":[52.54429,13.4414,740],"10435":[52.53777,13.41114,520],"10437":[52.54484,13.41256,680],"10439":[52.55215,13.41214,730],"10551":[52.53078,13.33705,560],"10553":[52.53053,13.32148,710],"10555":[52.52152,13.33551,550],"10557":[52.52324,13.3595,1090],"10559":[52.5301,13.34989,620],"10585":[52.51521,13.30568,490],"10587":[52.51849,13.31946,680],"10589":[52.52755,13.30574,760],"10623":[52.50886,13.32735,610],"10625":[52.50947,13.3147,450],"10627":[52.50799,13.30301,480],"10629":[52.50278,13.30855,450],"10707":[52.49656,13.31372,520],"10709":[52.49393,13.30305,550],"10711":[52.49812,13.29047,580],"10713":[52.48509,13.31325,640],"10715":[52.48246,13.32889,610],"10717":[52.49081,13.32753,510],"10719":[52.49887,13.32569,530],"10777":[52.49747,13.34272,470],"10779":[52.49213,13.33944,400],"10781":[52.49356,13.3529,470],"10783":[52.49642,13.36241,450],"10785":[52.50735,13.36422,980],"10787":[52.50786,13.34387,680],"10789":[52.5017,13.33771,380],"10823":[52.48733,13.35096,400],"10825":[52.4838,13.34128,470],"10827":[52.48383,13.35432,520],"10829":[52.47639,13.36089,910],"10961":[52.49264,13.39744,670],"10963":[52.50019,13.38114,680],"10965":[52.48576,13.39439,960],"10967":[52.49018,13.41644,630],"10969":[52.50249,13.40111,790],"10997":[52.50096,13.4355,700],"10999":[52.49693,13.42656,670],"12043":[52.47992,13.43707,480],"12045":[52.48547,13.43923,460],"12047":[52.49056,13.4285,400],"12049":[52.47624,13.42264,610],"12051":[52.4669,13.42986,690],"12053":[52.4771,13.43245,500],"12055":[52.4713,13.4486,520],"12057":[52.46839,13.46321,1000],"12059":[52.48091,13.45126,620],"12099":[52.46395,13.4029,1380],"12101":[52.47813,13.38173,950],"12103":[52.464,13.37463,830],"12105":[52.44921,13.37128,1030],"12107":[52.43129,13.39168,1180],"12109":[52.44649,13.39941,970],"12157":[52.46522,13.34635,810],"12159":[52.4737,13.33697,560],"12161":[52.47038,13.32697,550],"12163":[52.46264,13.31849,650],"12165":[52.45566,13.31482,540],"12167":[52.44858,13.33377,720],"12169":[52.45479,13.34353,820],"12203":[52.44419,13.30981,1000],"12205":[52.43403,13.29443,980],"12207":[52.41986,13.31335,1320],"12209":[52.41744,13.32919,970],"12247":[52.43943,13.34632,1040],"12249":[52.42634,13.3517,1110],"12277":[52.41354,13.37513,1450],"12279":[52.41061,13.35307,740],"12305":[52.40327,13.40207,1130],"12307":[52.38881,13.39019,1150],"12309":[52.3904,13.41711,960],"12347":[52.45088,13.42815,1120],"12349":[52.42524,13.42202,1440],"12351":[52.43275,13.45551,1030],"12353":[52.42273,13.45894,930],"12355":[52.41101,13.49782,1590],"12357":[52.4293,13.49052,1090],"12359":[52.44734,13.45317,1230],"12435":[52.48696,13.46627,1110],"12437":[52.46241,13.48222,1430],"12439":[52.4528,13.52602,990],"12459":[52.46525,13.52809,1600],"12487":[52.44266,13.50548,1450],"12489":[52.43575,13.54312,1390],"12524":[52.41276,13.54163,1590],"12526":[52.39767,13.56434,1420],"12527":[52.38562,13.63379,2870],"12555":[52.46284,13.57887,1780],"12557":[52.42892,13.58855,1600],"12559":[52.41563,13.66191,3450],"12587":[52.45843,13.63554,2200],"12589":[52.44418,13.70274,2600],"12619":[52.52341,13.58846,920],"12621":[52.50254,13.58768,1610],"12623":[52.50259,13.61654,2060],"12627":[52.53716,13.61339,1120],"12629":[52.54162,13.5902,720],"12679":[52.54925,13.5638,860],"12681":[52.5372,13.53682,1680],"12683":[52.50745,13.55916,2000],"12685":[52.53908,13.56536,1050],"12687":[52.55664,13.56557,710],"12689":[52.56552,13.56884,980],"13051":[52.58152,13.49349,1510],"13053":[52.54977,13.50613,1420],"13055":[52.54023,13.49558,1010],"13057":[52.57166,13.54178,1220],"13059":[52.58086,13.52169,1420],"13086":[52.55644,13.44858,1020],"13088":[52.56013,13.47179,1480],"13089":[52.57076,13.44109,1110],"13125":[52.63344,13.48124,2750],"13127":[52.61894,13.43341,2180],"13129":[52.59067,13.45952,1550],"13156":[52.58247,13.39991,1350],"13158":[52.59315,13.38343,1480],"13159":[52.62174,13.3949,1850],"13187":[52.56956,13.40845,1020],"13189":[52.56415,13.42184,890],"13347":[52.54904,13.36552,720],"13349":[52.55799,13.34735,680],"13351":[52.55064,13.33285,910],"13353":[52.54158,13.34955,980],"13355":[52.54183,13.39056,730],"13357":[52.55028,13.38258,790],"13359":[52.55987,13.3851,730],"13403":[52.57394,13.32252,1050],"13405":[52.5589,13.29788,1580],"13407":[52.5726,13.3509,1180],"13409":[52.5681,13.37168,910],"13435":[52.60206,13.3456,820],"13437":[52.59058,13.32846,1160],"13439":[52.59853,13.35873,830],"13465":[52.6399,13.28956,1590],"13467":[52.6171,13.3075,1350],"13469":[52.61192,13.34164,1550],"13503":[52.61218,13.24879,2300],"13505":[52.58391,13.2404,1820],"13507":[52.57627,13.27337,1670],"13509":[52.58914,13.30071,1200],"13581":[52.53105,13.17937,1120],"13583":[52.54366,13.18232,860],"13585":[52.54773,13.2049,920],"13587":[52.5769,13.1856,2350],"13589":[52.55753,13.16791,1480],"13591":[52.53455,13.14068,1690],"13593":[52.51471,13.16747,1210],"13595":[52.51163,13.19648,1290],"13597":[52.52726,13.21949,1350],"13599":[52.54753,13.23596,1520],"13627":[52.5399,13.29941,1240],"13629":[52.54219,13.26637,1380],"14050":[52.52097,13.26861,910],"14052":[52.51593,13.25607,860],"14053":[52.51536,13.2382,680],"14055":[52.50467,13.24475,1580],"14057":[52.50725,13.28794,580],"14059":[52.52054,13.28791,940],"14089":[52.47078,13.15165,2800],"14109":[52.41974,13.144,2820],"14129":[52.44628,13.2026,2540],"14163":[52.43688,13.23855,1380],"14165":[52.41755,13.25351,1030],"14167":[52.42116,13.27656,1350],"14169":[52.44967,13.25722,1270],"14193":[52.48313,13.23652,2560],"14195":[52.4589,13.28292,1600],"14197":[52.47336,13.31179,710],"14199":[52.47766,13.29507,870]};
+(() => {
+  if (!PRINT_MODE) return;
+  const card = document.getElementById("start"), form = card.querySelector("form"), plz = document.getElementById("plz"), err = card.querySelector(".err"), cont = card.querySelector(".cont");
+  const W = DE ? { h: "Erstelle dein persönliches Notfallblatt", l: "Gib deine Postleitzahl ein", c: "Weiter", u: "Meinen Standort nutzen", s: "Karte selbst verschieben",
+      p: "Deine Postleitzahl bleibt auf diesem Gerät.", bad: "Das ist keine Berliner Postleitzahl.", five: "Bitte gib eine fünfstellige Postleitzahl ein.", load: "Karte wird geladen…" }
+    : { bad: "That is not a Berlin postcode.", five: "Please enter a 5-digit postcode.", load: "Loading map…" };
+  if (DE) {
+    card.querySelector("h2").textContent = W.h; card.querySelector("label").textContent = W.l; cont.textContent = W.c;
+    card.querySelector(".useloc").textContent = W.u; card.querySelector(".self").textContent = W.s; card.querySelector(".priv").textContent = W.p;
+  }
+  const choose = c => {
+    if (window.printApply) return window.printApply(c);
+    window.printPending = c;   // the map script applies it when ready
+    cont.textContent = W.load; cont.disabled = true;
+  };
+  form.onsubmit = e => {
+    e.preventDefault();
+    const v = plz.value.replace(/\s+/g, "");
+    if (!PLZ[v]) { err.textContent = /^\d{5}$/.test(v) ? W.bad : W.five; err.hidden = false; plz.focus(); return; }
+    choose({ plz: v });
+  };
+  plz.oninput = () => { err.hidden = true; };
+  card.querySelector(".useloc").onclick = () => choose({ loc: true });
+  card.querySelector(".self").onclick = () => choose({ self: true });
+  try { plz.focus({ preventScroll: true }); } catch (e) {}
+})();
+</script>
 <div id="m"></div>
 <div id="top">
   <a id="back" class="panel btn" href="../index.html" hidden>← Back</a>
@@ -836,15 +898,6 @@ html.print-mode #frame .hint{top:auto;bottom:100%;left:0;right:0;margin:0 auto 1
   <p style="color:#666">Map data © OpenStreetMap contributors (ODbL); pumps may be out of date. Emergency centres: Berlin Senate, November 2026. Drawn with Leaflet.</p>
 </details>
 </div>
-<div id="start" hidden role="dialog" aria-modal="true" aria-labelledby="startH"><form class="card" novalidate>
-  <h2 id="startH">Create your custom emergency sheet</h2>
-  <label for="plz">Enter your postcode</label>
-  <input id="plz" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="postal-code" placeholder="10969">
-  <p class="err" hidden></p>
-  <button class="cont" type="submit">Continue</button>
-  <p class="alt"><button type="button" class="useloc">Use my location</button><button type="button" class="self">Move the map myself</button></p>
-  <p class="priv">Your postcode stays on this device.</p>
-</form></div>
 <div id="frame" hidden><div class="toofar">Zoom in more to print this area</div><button class="go">Print this area</button><div class="hint"><span>Move and zoom the map until your area is inside the box. Nothing is sent anywhere.</span><button class="x" aria-label="Close the print box">×</button></div></div>
 <div id="sheet" aria-hidden="true"><div id="smap"></div><div class="key"></div><div class="pumps"></div><div class="cols"></div><div class="nums"></div><div class="foot"></div></div>
 <div id="sheetdocs" aria-hidden="true"></div>
@@ -860,18 +913,7 @@ html.print-mode #frame .hint{top:auto;bottom:100%;left:0;right:0;margin:0 auto 1
 // German with ?lang=de; otherwise the last ?lang= choice (so the home-screen app
 // opens the same way), a German file name ("Karte..." in the German download), or a
 // German browser. ?lang=en forces English. Place names stay as they are.
-const LANG = (() => {
-  const q = (new URLSearchParams(location.search).get("lang") || "").slice(0, 2).toLowerCase();
-  let saved = "";
-  try { if (q === "de" || q === "en") localStorage.setItem("mapLang", q); else saved = localStorage.getItem("mapLang") || ""; } catch (e) {}
-  if (q === "de" || q === "en") return q;
-  if (saved === "de" || saved === "en") return saved;
-  try { if (/Karte/.test(decodeURIComponent(location.pathname))) return "de"; } catch (e) {}
-  return /^de/i.test(navigator.language || "") ? "de" : "en";
-})();
-const DE = LANG === "de";
-// ?print=1 (the front page's "Print your emergency sheet"): a print screen, not the general map
-const PRINT_MODE = new URLSearchParams(location.search).get("print") === "1";
+// LANG, DE and PRINT_MODE are set by the small script at the top of <head>.
 const T = {
   "Find a street, town or emergency centre": "Straße, Ort, Kat-Leuchtturm",
   "Print my area": "Meine Gegend drucken",
@@ -879,9 +921,6 @@ const T = {
   "Close the print box": "Druckrahmen schließen", "Key:": "Legende:", "Zoom in more to print this area": "Zoom weiter hinein, um diesen Ausschnitt zu drucken", "Print this area": "Diesen Ausschnitt drucken",
   "Close print box": "Druckrahmen schließen", "Back": "Zurück",
   "The two extra pages couldn't be loaded; only the map page will print.": "Die beiden Zusatzseiten ließen sich nicht laden; nur die Kartenseite wird gedruckt.",
-  "Create your custom emergency sheet": "Erstelle dein persönliches Notfallblatt", "Enter your postcode": "Gib deine Postleitzahl ein", "Continue": "Weiter",
-  "Use my location": "Meinen Standort nutzen", "Move the map myself": "Karte selbst verschieben", "Your postcode stays on this device.": "Deine Postleitzahl bleibt auf diesem Gerät.",
-  "That is not a Berlin postcode.": "Das ist keine Berliner Postleitzahl.", "Please enter a 5-digit postcode.": "Bitte gib eine fünfstellige Postleitzahl ein.",
   "Move and zoom the map to your area.": "Verschieb und zoom die Karte auf deine Gegend.", "Change postcode": "Postleitzahl ändern",
   "outside this map": "außerhalb der Karte", "Help nearby": "Hilfe in der Nähe",
   "Pump for about a minute before water comes.": "Pumpe etwa eine Minute lang, bis Wasser kommt.",
@@ -1570,10 +1609,6 @@ q.addEventListener("keydown", e => { if (e.key === "Enter") { go(q.value); q.blu
 // print job. All of it is worked out in this page: nothing is sent anywhere.
 // The sheet (#sheet) and the documents (#sheetdocs) are kept off screen and
 // shown only by @media print.
-// PLZ: postcode -> [lat, lon, radius in m] of each Berlin postcode area, for the
-// print screen's postcode card; from OpenStreetMap (boundary=postal_code, ODbL),
-// written by tools/berlin_postcodes.py.
-const PLZ = {"10115":[52.53219,13.38456,870],"10117":[52.51691,13.38736,1040],"10119":[52.53048,13.40533,550],"10178":[52.52128,13.4098,770],"10179":[52.5121,13.41644,830],"10243":[52.51227,13.43942,950],"10245":[52.50062,13.46481,1030],"10247":[52.51608,13.46547,750],"10249":[52.52381,13.44296,850],"10315":[52.51387,13.51498,1070],"10317":[52.49794,13.49073,1150],"10318":[52.48346,13.52881,1460],"10319":[52.49924,13.51836,1060],"10365":[52.52082,13.49579,1230],"10367":[52.52447,13.48199,730],"10369":[52.52944,13.46937,700],"10405":[52.53517,13.42555,770],"10407":[52.53369,13.44899,930],"10409":[52.54429,13.4414,740],"10435":[52.53777,13.41114,520],"10437":[52.54484,13.41256,680],"10439":[52.55215,13.41214,730],"10551":[52.53078,13.33705,560],"10553":[52.53053,13.32148,710],"10555":[52.52152,13.33551,550],"10557":[52.52324,13.3595,1090],"10559":[52.5301,13.34989,620],"10585":[52.51521,13.30568,490],"10587":[52.51849,13.31946,680],"10589":[52.52755,13.30574,760],"10623":[52.50886,13.32735,610],"10625":[52.50947,13.3147,450],"10627":[52.50799,13.30301,480],"10629":[52.50278,13.30855,450],"10707":[52.49656,13.31372,520],"10709":[52.49393,13.30305,550],"10711":[52.49812,13.29047,580],"10713":[52.48509,13.31325,640],"10715":[52.48246,13.32889,610],"10717":[52.49081,13.32753,510],"10719":[52.49887,13.32569,530],"10777":[52.49747,13.34272,470],"10779":[52.49213,13.33944,400],"10781":[52.49356,13.3529,470],"10783":[52.49642,13.36241,450],"10785":[52.50735,13.36422,980],"10787":[52.50786,13.34387,680],"10789":[52.5017,13.33771,380],"10823":[52.48733,13.35096,400],"10825":[52.4838,13.34128,470],"10827":[52.48383,13.35432,520],"10829":[52.47639,13.36089,910],"10961":[52.49264,13.39744,670],"10963":[52.50019,13.38114,680],"10965":[52.48576,13.39439,960],"10967":[52.49018,13.41644,630],"10969":[52.50249,13.40111,790],"10997":[52.50096,13.4355,700],"10999":[52.49693,13.42656,670],"12043":[52.47992,13.43707,480],"12045":[52.48547,13.43923,460],"12047":[52.49056,13.4285,400],"12049":[52.47624,13.42264,610],"12051":[52.4669,13.42986,690],"12053":[52.4771,13.43245,500],"12055":[52.4713,13.4486,520],"12057":[52.46839,13.46321,1000],"12059":[52.48091,13.45126,620],"12099":[52.46395,13.4029,1380],"12101":[52.47813,13.38173,950],"12103":[52.464,13.37463,830],"12105":[52.44921,13.37128,1030],"12107":[52.43129,13.39168,1180],"12109":[52.44649,13.39941,970],"12157":[52.46522,13.34635,810],"12159":[52.4737,13.33697,560],"12161":[52.47038,13.32697,550],"12163":[52.46264,13.31849,650],"12165":[52.45566,13.31482,540],"12167":[52.44858,13.33377,720],"12169":[52.45479,13.34353,820],"12203":[52.44419,13.30981,1000],"12205":[52.43403,13.29443,980],"12207":[52.41986,13.31335,1320],"12209":[52.41744,13.32919,970],"12247":[52.43943,13.34632,1040],"12249":[52.42634,13.3517,1110],"12277":[52.41354,13.37513,1450],"12279":[52.41061,13.35307,740],"12305":[52.40327,13.40207,1130],"12307":[52.38881,13.39019,1150],"12309":[52.3904,13.41711,960],"12347":[52.45088,13.42815,1120],"12349":[52.42524,13.42202,1440],"12351":[52.43275,13.45551,1030],"12353":[52.42273,13.45894,930],"12355":[52.41101,13.49782,1590],"12357":[52.4293,13.49052,1090],"12359":[52.44734,13.45317,1230],"12435":[52.48696,13.46627,1110],"12437":[52.46241,13.48222,1430],"12439":[52.4528,13.52602,990],"12459":[52.46525,13.52809,1600],"12487":[52.44266,13.50548,1450],"12489":[52.43575,13.54312,1390],"12524":[52.41276,13.54163,1590],"12526":[52.39767,13.56434,1420],"12527":[52.38562,13.63379,2870],"12555":[52.46284,13.57887,1780],"12557":[52.42892,13.58855,1600],"12559":[52.41563,13.66191,3450],"12587":[52.45843,13.63554,2200],"12589":[52.44418,13.70274,2600],"12619":[52.52341,13.58846,920],"12621":[52.50254,13.58768,1610],"12623":[52.50259,13.61654,2060],"12627":[52.53716,13.61339,1120],"12629":[52.54162,13.5902,720],"12679":[52.54925,13.5638,860],"12681":[52.5372,13.53682,1680],"12683":[52.50745,13.55916,2000],"12685":[52.53908,13.56536,1050],"12687":[52.55664,13.56557,710],"12689":[52.56552,13.56884,980],"13051":[52.58152,13.49349,1510],"13053":[52.54977,13.50613,1420],"13055":[52.54023,13.49558,1010],"13057":[52.57166,13.54178,1220],"13059":[52.58086,13.52169,1420],"13086":[52.55644,13.44858,1020],"13088":[52.56013,13.47179,1480],"13089":[52.57076,13.44109,1110],"13125":[52.63344,13.48124,2750],"13127":[52.61894,13.43341,2180],"13129":[52.59067,13.45952,1550],"13156":[52.58247,13.39991,1350],"13158":[52.59315,13.38343,1480],"13159":[52.62174,13.3949,1850],"13187":[52.56956,13.40845,1020],"13189":[52.56415,13.42184,890],"13347":[52.54904,13.36552,720],"13349":[52.55799,13.34735,680],"13351":[52.55064,13.33285,910],"13353":[52.54158,13.34955,980],"13355":[52.54183,13.39056,730],"13357":[52.55028,13.38258,790],"13359":[52.55987,13.3851,730],"13403":[52.57394,13.32252,1050],"13405":[52.5589,13.29788,1580],"13407":[52.5726,13.3509,1180],"13409":[52.5681,13.37168,910],"13435":[52.60206,13.3456,820],"13437":[52.59058,13.32846,1160],"13439":[52.59853,13.35873,830],"13465":[52.6399,13.28956,1590],"13467":[52.6171,13.3075,1350],"13469":[52.61192,13.34164,1550],"13503":[52.61218,13.24879,2300],"13505":[52.58391,13.2404,1820],"13507":[52.57627,13.27337,1670],"13509":[52.58914,13.30071,1200],"13581":[52.53105,13.17937,1120],"13583":[52.54366,13.18232,860],"13585":[52.54773,13.2049,920],"13587":[52.5769,13.1856,2350],"13589":[52.55753,13.16791,1480],"13591":[52.53455,13.14068,1690],"13593":[52.51471,13.16747,1210],"13595":[52.51163,13.19648,1290],"13597":[52.52726,13.21949,1350],"13599":[52.54753,13.23596,1520],"13627":[52.5399,13.29941,1240],"13629":[52.54219,13.26637,1380],"14050":[52.52097,13.26861,910],"14052":[52.51593,13.25607,860],"14053":[52.51536,13.2382,680],"14055":[52.50467,13.24475,1580],"14057":[52.50725,13.28794,580],"14059":[52.52054,13.28791,940],"14089":[52.47078,13.15165,2800],"14109":[52.41974,13.144,2820],"14129":[52.44628,13.2026,2540],"14163":[52.43688,13.23855,1380],"14165":[52.41755,13.25351,1030],"14167":[52.42116,13.27656,1350],"14169":[52.44967,13.25722,1270],"14193":[52.48313,13.23652,2560],"14195":[52.4589,13.28292,1600],"14197":[52.47336,13.31179,710],"14199":[52.47766,13.29507,870]};
 // Copied from content/<lang>/print/_numbers.md: keep them the same.
 const NUMS = {
   en: [["Fire brigade and ambulance", "112"], ["Police", "110"], ["Medical on-call service (not an emergency)", "116117"],
@@ -1889,21 +1924,12 @@ goBtn.onclick = async () => {
 // The print screen: only the map, the box, search, My location and zoom, with a
 // way back to the front page; the box's × goes back too.
 if (PRINT_MODE) {
-  document.documentElement.classList.add("print-mode");
   baseLayer.options.districts = false; baseLayer.redraw();   // no district borders on the print screen either
   const back = document.getElementById("back");
   back.href = DE ? "../de/index.html" : "../index.html"; back.textContent = "← " + t("Back"); back.hidden = false;
   hintEl.querySelector("span").textContent = t("Move and zoom the map to your area.");
-  // first a card: a postcode, my location, or move the map myself
-  const card = document.getElementById("start"), form = card.querySelector("form"), plz = document.getElementById("plz"), err = card.querySelector(".err");
-  if (DE) {
-    card.querySelector("h2").textContent = t("Create your custom emergency sheet");
-    card.querySelector("label").textContent = t("Enter your postcode");
-    card.querySelector(".cont").textContent = t("Continue");
-    card.querySelector(".useloc").textContent = t("Use my location");
-    card.querySelector(".self").textContent = t("Move the map myself");
-    card.querySelector(".priv").textContent = t("Your postcode stays on this device.");
-  }
+  // the card (at the top of <body>, working before the map loaded): a postcode, my location, or move the map myself
+  const card = document.getElementById("start"), plz = document.getElementById("plz"), err = card.querySelector(".err"), cont = card.querySelector(".cont");
   const chg = document.getElementById("chg");
   // modal: the rest of the page is inert while the card is open (so focus cannot leave it)
   const openCard = open => {
@@ -1911,19 +1937,17 @@ if (PRINT_MODE) {
     for (const el of document.body.children) if (el !== card && el.tagName !== "SCRIPT") el.inert = open;
   };
   const done = () => { if (watchId !== null) stopLoc(); openCard(false); showFrame(); goBtn.focus({ preventScroll: true }); };
-  form.onsubmit = e => {
-    e.preventDefault();
-    const v = plz.value.replace(/\s+/g, ""), p = PLZ[v];
-    if (!p) { err.textContent = t(/^\d{5}$/.test(v) ? "That is not a Berlin postcode." : "Please enter a 5-digit postcode."); err.hidden = false; plz.focus(); return; }
-    done(); frameTo(L.latLng(p[0], p[1]), p[2] * 2.4);
+  window.printApply = c => {
+    done();
+    if (c.plz) { const p = PLZ[c.plz]; frameTo(L.latLng(p[0], p[1]), p[2] * 2.4); }
+    else if (c.loc) startLoc();   // done() stopped any earlier watch: a fresh fix frames the box
   };
-  plz.oninput = () => { err.hidden = true; };
-  card.querySelector(".useloc").onclick = () => { done(); startLoc(); };   // done() stopped any earlier watch: a fresh fix frames the box
-  card.querySelector(".self").onclick = done;
   chg.textContent = t("Change postcode");
   chg.onclick = () => { err.hidden = true; openCard(true); plz.select(); };
-  openCard(true);
-  setTimeout(() => { try { plz.focus({ preventScroll: true }); } catch (e) {} }, 50);
+  document.documentElement.classList.remove("pm-loading");
+  cont.disabled = false; cont.textContent = DE ? "Weiter" : "Continue";
+  if (window.printPending) window.printApply(window.printPending);
+  else { openCard(true); if (!card.contains(document.activeElement)) try { plz.focus({ preventScroll: true }); } catch (e) {} }
 }
 addEventListener("beforeprint", () => { if (!frameEl.hidden && Date.now() - builtAt > 2000) buildSheet(); });
 
