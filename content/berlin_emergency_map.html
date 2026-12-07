@@ -918,9 +918,9 @@ const PLZ = {"10115":[52.53219,13.38456,870],"10117":[52.51691,13.38736,1040],"1
 const T = {
   "Find a street, town or emergency centre": "Straße, Ort, Kat-Leuchtturm",
   "Preparing your map…": "Karte wird vorbereitet…", "Retry": "Nochmal versuchen", "Print basic map": "Einfache Karte drucken",
-  "The detailed map is still loading.": "Die genaue Karte lädt noch.", "The detailed map couldn't be loaded.": "Die genaue Karte ließ sich nicht laden.",
+  "The detailed map is taking too long to load.": "Die genaue Karte braucht zu lange zum Laden.", "The detailed map couldn't be loaded.": "Die genaue Karte ließ sich nicht laden.",
   "Basic map: printed without the detailed street map, so small streets are missing.": "Einfache Karte: ohne die genaue Straßenkarte gedruckt, daher fehlen kleine Straßen.",
-  "Loading the street map…": "Straßenkarte wird geladen…",
+  "Loading the street map…": "Straßenkarte wird geladen…", "Street map couldn't load; retrying.": "Straßenkarte ließ sich nicht laden; neuer Versuch folgt.",
   "Key:": "Legende:", "Zoom in more to print this area": "Zoom weiter hinein, um diesen Ausschnitt zu drucken", "Print this area": "Diesen Ausschnitt drucken",
   "Back": "Zurück",
   "The extra pages couldn't be loaded; only the map page will print.": "Die Zusatzseiten ließen sich nicht laden; nur die Kartenseite wird gedruckt.",
@@ -1614,11 +1614,20 @@ function fillSearch() {
   dl.innerHTML = opts.map(o => "<option value=\"" + esc(o) + "\">").join("");
 }
 fillSearch();
-let hl = null;
-function go(v) {
+let hl = null, hlKey = null;
+const NOTHING = v => say(DE ? "„" + v + "“ gibt es auf dieser Karte nicht." : "Nothing called \"" + v + "\" on this map.", 4000);
+// the search's pink line along every piece of a street; fit: move the map to it
+function highlight(key, fit) {
+  if (hl) map.removeLayer(hl);
+  const lines = STREETS.get(key).map(f => { const r = f.rings[0], o = []; for (let i = 0; i < r.length; i += 2) o.push(toLL(r[i], r[i + 1])); return o; });
+  hl = L.polyline(lines, { color: "#ff00aa", weight: 6, opacity: .7, interactive: false }).addTo(map); hlKey = key;
+  if (fit) map.fitBounds(hl.getBounds(), { maxZoom: 16, padding: [40, 40] });
+}
+// coreOnly: the detail file could not be loaded, so match what the core has
+function go(v, coreOnly) {
   v = v.trim(); if (!v) return;
   unfollow();
-  if (hl) { map.removeLayer(hl); hl = null; }
+  if (hl) { map.removeLayer(hl); hl = hlKey = null; }
   const cm = v.endsWith(SUF_C) && centreMarkers.get(v.slice(0, -SUF_C.length));
   if (cm) { map.setView(cm.getLatLng(), 16); cm.openPopup(); return; }
   const pl = v.endsWith(SUF_T) && PLACES.get(v.slice(0, -SUF_T.length));
@@ -1626,19 +1635,20 @@ function go(v) {
   const nz = x => x.toLowerCase().replace(/[\s.-]+/g, ""), lv = nz(v), SK = [...STREETS.keys()], PK = [...PLACES.keys()];
   const exactS = SK.find(n => nz(n) === lv), exactP = PK.find(n => nz(n) === lv);
   const goPlace = n => { const p = PLACES.get(n); map.setView(toLL(p[2], p[3]), p[1] === 2 ? 14 : 12); document.getElementById("q").value = n; };
+  // Before the detail file is in, the core knows only the main streets: anything
+  // but an exact name waits for it, so "Lutherstraße" does not become the
+  // "Martin-Luther-Straße" of the core.
+  if (!FULL && !coreOnly && !exactS && !exactP) {
+    say(t("Loading the street map…"));
+    return loadDetail().then(ok => { status.style.display = "none"; go(v, !ok); });
+  }
   if (!exactS && exactP) return goPlace(exactP);
   const preP = !exactS && PK.find(n => nz(n).startsWith(lv));
   if (preP) return goPlace(preP);
   let key = exactS || SK.find(n => nz(n).startsWith(lv)) || SK.find(n => nz(n).includes(lv));
-  if (!key && !FULL) {   // a small street: wait for the detail file
-    say(t("Loading the street map…"));
-    return loadDetail().then(ok => { status.style.display = "none"; if (ok) go(v); else say(DE ? "„" + v + "“ gibt es auf dieser Karte nicht." : "Nothing called \"" + v + "\" on this map.", 4000); });
-  }
   if (!key) { const cP = PK.find(n => nz(n).includes(lv)); if (cP) return goPlace(cP); }
-  if (!key) return say(DE ? "„" + v + "“ gibt es auf dieser Karte nicht." : "Nothing called \"" + v + "\" on this map.", 4000);
-  const lines = STREETS.get(key).map(f => { const r = f.rings[0], o = []; for (let i = 0; i < r.length; i += 2) o.push(toLL(r[i], r[i + 1])); return o; });
-  hl = L.polyline(lines, { color: "#ff00aa", weight: 6, opacity: .7, interactive: false }).addTo(map);
-  map.fitBounds(hl.getBounds(), { maxZoom: 16, padding: [40, 40] });
+  if (!key) return NOTHING(v);
+  highlight(key, true);
   document.getElementById("q").value = key;
 }
 const q = document.getElementById("q");
@@ -1649,15 +1659,17 @@ q.addEventListener("keydown", e => { if (e.key === "Enter") { go(q.value); q.blu
 // On the web the page has only the core of the base map inline (see DETAIL_URL);
 // the rest comes in one file, fetched in the background after the first render
 // (and by the print box, which waits for it), from the offline store when the
-// app is installed. Resolves true once it is in; after a failure the next call
-// tries again.
-let detailP = null;
+// app is installed. Resolves true once it is in, false if it failed or was
+// stopped (stopDetail); the next call starts a fresh request.
+let detailP = null, detailCtl = null, detailFails = 0, detailRetry = 0;
 function loadDetail() {
   if (FULL) return Promise.resolve(true);
   if (!detailP) detailP = (async () => {
-    const r = await fetch(DETAIL_URL);
+    detailCtl = new AbortController();
+    const r = await fetch(DETAIL_URL, { signal: detailCtl.signal });
     if (!r.ok) throw new Error("HTTP " + r.status);
     const d = await r.json(), S = { F: [] };
+    detailCtl = null;   // downloaded: decoding takes a moment and is not stopped
     await slowly(feats(d.BASE, S.F, false)); await slowly(feats(d.BB, S.F, true));
     const streets = streetsOf(S.F);
     S.F.push(...SHARED); await slowly(indexed(S));
@@ -1665,11 +1677,36 @@ function loadDetail() {
     baseLayer.redraw(); labelLayer._draw();
     if (pBase) { pBase.redraw(); pLabels._draw(); }
     document.querySelector("#frame .prep").hidden = true;   // "still loading": now it is in, Print this area prints in full
+    if (hl && hlKey && STREETS.has(hlKey)) highlight(hlKey, false);   // the whole street, not just its main parts
+    detailFails = 0; clearTimeout(detailRetry);
+    if (status.textContent === t("Street map couldn't load; retrying.")) status.style.display = "none";
     return true;
-  })().catch(() => { detailP = null; return false; });
+  })().catch(() => {
+    detailP = detailCtl = null; detailFails++;
+    retryDetail();
+    return false;
+  });
   return detailP;
 }
-if (DETAIL_URL) addEventListener("load", () => requestAnimationFrame(() => setTimeout(loadDetail, 0)));
+// stops a download in progress (the print box gives up waiting); not the decoding after it
+function stopDetail() { if (detailCtl) detailCtl.abort(); }
+// After a failure: again when the map is at street zoom (now, or when it gets
+// there) or the browser is back online, waiting longer each time (5 s, 10 s, ...
+// up to 5 minutes). A small note shows only if it keeps failing at street zoom.
+let detailNext = 0;
+function retryDetail() {
+  if (FULL || detailP || !/^https?:$/.test(location.protocol)) return;
+  const wait = Math.min(300000, 5000 * 2 ** Math.max(0, detailFails - 1));
+  detailNext = Date.now() + wait;
+  clearTimeout(detailRetry);
+  detailRetry = setTimeout(() => { if (map.getZoom() >= DETAIL_Z) loadDetail(); }, wait);
+  if (detailFails >= 2 && map.getZoom() >= DETAIL_Z && !PRINT_MODE) say(t("Street map couldn't load; retrying."), 6000);
+}
+if (DETAIL_URL) {
+  addEventListener("load", () => requestAnimationFrame(() => setTimeout(loadDetail, 0)));
+  map.on("zoomend", () => { if (!FULL && !detailP && detailFails && map.getZoom() >= DETAIL_Z && Date.now() >= detailNext) loadDetail(); });
+  addEventListener("online", () => { if (!FULL && !detailP && detailFails) loadDetail(); });
+}
 
 // ---------- print my area ----------
 // Only on the print screen (?print=1, the front page's "Print your emergency
@@ -1981,7 +2018,8 @@ function loadDocs() {
 }
 // "Print this area" first makes sure the detailed base map is in (the box started
 // loading it when it opened): "Preparing your map…" on the button meanwhile. If it
-// takes longer than PREP_MS or fails, the reader can wait again or print the
+// takes longer than PREP_MS (then the download is stopped) or fails, the reader
+// can try again with a fresh download or print the
 // basic map, which then says so on the paper. (Ctrl/Cmd+P prints at once, with
 // whatever is loaded: see beforeprint.)
 const PREP_MS = 30000, prepEl = frameEl.querySelector(".prep");
@@ -1999,9 +2037,10 @@ goBtn.onclick = async () => {
     let timer;
     const ok = await Promise.race([loadDetail(), new Promise(r => { timer = setTimeout(() => r(null), PREP_MS); })]);
     clearTimeout(timer);
+    if (ok === null) stopDetail();   // too slow: Retry starts a fresh download
     preparing = false; goBtn.textContent = t("Print this area"); checkFrame();
     if (!ok) {
-      prepEl.querySelector("p").textContent = t(ok === null ? "The detailed map is still loading." : "The detailed map couldn't be loaded.");
+      prepEl.querySelector("p").textContent = t(ok === null ? "The detailed map is taking too long to load." : "The detailed map couldn't be loaded.");
       prepEl.hidden = false;
       return;
     }
@@ -2113,6 +2152,8 @@ map.on("click", () => { if (Date.now() - nearAt > 700) closeDocs(); });
   const track = w => { if (w) w.addEventListener("statechange", update); };
   sw.addEventListener("message", e => {
     if (e.data && e.data.type === "print-screen?" && e.ports[0]) return e.ports[0].postMessage(PRINT_MODE);
+    // a newer release is clearing out older ones: this page still needs its own detail file until it has loaded it
+    if (e.data && e.data.type === "detail?" && e.ports[0]) return e.ports[0].postMessage(DETAIL_URL && !FULL ? DETAIL_URL : null);
     const d = e.data || {};
     if (d.type !== "install-failed" || sw.controller) return;   // a failed update leaves the saved release working
     failed = t(d.quota ? "Couldn't save for offline use: not enough storage space on this device." : "Couldn't save for offline use. Open the map again with a good connection.");

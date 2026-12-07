@@ -15,6 +15,7 @@ zip (content/pack.txt), since it has to work opened from a file. For the web, wh
   which the page has). The page loads it after its first render and draws it from zoom DETAIL_Z (set in the
   map's script), and the print screen waits for it before printing. The name carries a hash of the content, so a
   page of one release never loads another release's detail. sw.js keeps it offline with the page (build.py).
+  The previous release's detail file stays deployed beside it (kept(); see there), for pages still open from it.
 
 Deterministic: the same full map gives the same files. Only the page's `const DETAIL_URL = null;` line and the
 BASE and BB lines differ from the full map, plus a comment at the top saying the page is built.
@@ -23,6 +24,7 @@ import gzip
 import hashlib
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -226,11 +228,36 @@ def current():
     return split(SRC.read_text(encoding="utf-8"))
 
 
+def detail_name(page):
+    """The detail file a built page loads, or None (a page with the whole map inline)."""
+    m = re.search(r'^const DETAIL_URL = "([^"]+)";$', page, re.M)
+    return m.group(1) if m else None
+
+
+def git(*args):
+    r = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else ""
+
+
+def kept(name):
+    """The detail files that belong in berlin/ next to a page loading `name`: that one, and the previous release's,
+    so that a page still open from the previous release (in a browser tab, not yet updated) can load its own.
+    The previous one is the file the committed page loads; once that is the current one (the new release is
+    committed), it is the older file committed with it, until the next release replaces it."""
+    committed = detail_name(git("show", f"HEAD:{PAGE.relative_to(ROOT).as_posix()}"))
+    if committed and committed != name:
+        return {name, committed}
+    in_head = {Path(f).name for f in git("ls-tree", "--name-only", "HEAD", "berlin/").split()
+               if re.fullmatch(r"map-detail\.[0-9a-f]+\.json", Path(f).name)}
+    return {name} | in_head
+
+
 def write():
     page, name, detail = current()
     PAGE.write_text(page, encoding="utf-8")
+    keep = kept(name)
     for old in APP.glob(DETAIL_GLOB):
-        if old.name != name:
+        if old.name not in keep:
             old.unlink()
     (APP / name).write_bytes(detail)
     print(f"wrote {PAGE.relative_to(ROOT)} ({size(page.encode())}) and berlin/{name} ({size(detail)})")
