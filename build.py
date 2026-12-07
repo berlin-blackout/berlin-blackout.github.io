@@ -85,7 +85,7 @@ L10N = {
                      ["_numbers.md", "first-48-hours.md"])],
         "pack": "pack.txt", "zip": "berlin-blackout-offline.zip", "manifest": "berlin-blackout-offline-MANIFEST.txt",
         "manifest_head": "Berlin Blackout download for phones, built {date}",
-        "switch": "Deutsch", "checked": "Last checked {date}.", "count": "Visits are counted anonymously, without cookies.", "more": "More, for the nerdy", "online": "Online at",
+        "switch": "Deutsch", "checked": "Last checked {date}.", "count": "Visits are counted anonymously, without cookies.", "by": "Made by Cian Hamilton.", "more": "More, for the nerdy", "online": "Online at",
     },
     "de": {
         "print_pages": {"januar-2026": "case-study-jan-2026.md"},
@@ -94,7 +94,7 @@ L10N = {
                      ["_numbers.md", "first-48-hours.md"])],
         "pack": "pack-de.txt", "zip": "berlin-blackout-offline-de.zip", "manifest": "berlin-blackout-offline-de-MANIFEST.txt",
         "manifest_head": "Berlin Blackout, Download fürs Handy, erstellt am {date}",
-        "switch": "English", "checked": "Zuletzt geprüft am {date}.", "count": "Besuche werden anonym gezählt, ohne Cookies.", "more": "Mehr für Nerds", "online": "Online unter",
+        "switch": "English", "checked": "Zuletzt geprüft am {date}.", "count": "Besuche werden anonym gezählt, ohne Cookies.", "by": "Gemacht von Cian Hamilton.", "more": "Mehr für Nerds", "online": "Online unter",
     },
 }
 
@@ -259,7 +259,7 @@ def page_html(meta, body, name, lang, prefix, offline=False, key=None):
 {body}
 </main>
 <footer class="site">
-<p>{t["checked"].format(date=checked)} {more}</p>{"" if offline else f'{chr(10)}<p class="count">{t["count"]}</p>'}
+<p>{t["checked"].format(date=checked)} {more}</p>{"" if offline else f'{chr(10)}<p class="count">{t["by"] + " " if name == "index" else ""}{t["count"]}</p>'}
 </footer>{"" if offline else chr(10) + COUNT_JS}
 </body></html>
 """
