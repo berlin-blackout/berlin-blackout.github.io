@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FILES = ["content/de/index.md", "content/de/nerds.md", "content/de/print/_numbers.md",
          "content/de/print/first-48-hours.md", "content/de/print/making-water-safe.md",
          "content/de/print/case-study-jan-2026.md"]
-MAP = ROOT / "berlin/berlin_emergency_map.html"
+MAP = ROOT / "content/berlin_emergency_map.html"
 PAIR = re.compile(r'"((?:[^"\\]|\\.)*)"\s*:\s*"((?:[^"\\]|\\.)*)"')
 BEGIN = "<!-- ===== FILE: {} ===== -->"
 MAPMARK = "<!-- ===== MAP LABELS (one per line: English => German; change only the German side) ===== -->"

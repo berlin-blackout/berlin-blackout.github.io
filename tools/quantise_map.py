@@ -5,14 +5,14 @@ first point and then differences. This rounds every point to a multiple of Q uni
 stores the differences divided by Q (the map's dec() multiplies them back), and drops points that become
 duplicates. Station and place coordinates are left as they are.
 
-    python3 tools/quantise_map.py      # rewrites berlin/berlin_emergency_map.html; then python3 build.py
+    python3 tools/quantise_map.py      # rewrites content/berlin_emergency_map.html; then python3 build.py
 """
 import json
 import re
 from pathlib import Path
 
 Q = 3
-MAP = Path(__file__).resolve().parent.parent / "berlin" / "berlin_emergency_map.html"
+MAP = Path(__file__).resolve().parent.parent / "content" / "berlin_emergency_map.html"
 
 
 def requant(a, i0, ring):
@@ -37,7 +37,7 @@ def requant(a, i0, ring):
 
 def main():
     text = MAP.read_text(encoding="utf-8")
-    assert "x += a[i] * Q" not in text, "already quantised"
+    assert "const Q = " not in text, "already quantised"
     for name in ("BASE", "BB", "ROUTES"):
         m = re.search(r"^const " + name + r" = (\{.*\});$", text, re.M)
         d = json.loads(m.group(1))
