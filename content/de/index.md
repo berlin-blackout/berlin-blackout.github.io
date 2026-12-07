@@ -57,7 +57,7 @@ Lass sie zu. Ein geschlossener Kühlschrank bleibt etwa 4 Stunden kalt, ein voll
 
 ## Einkaufsliste {#einkaufsliste}
 
-Fang mit Stufe 1 an. Der Berliner Stromausfall im Januar 2026 dauerte fünf Tage. Dafür reicht Stufe 2. Das Bundesamt für Bevölkerungsschutz (BBK) empfiehlt Essen und Trinken für 10 Tage: 2 Liter pro Person und Tag. Die Preise sind ungefähre Angaben für Deutschland vom Dezember 2026 und gelten für eine Person.
+Fang mit Stufe 1 an. Der Berliner Stromausfall im Januar 2026 dauerte fünf Tage. Dafür reicht Stufe 2. Das Bundesamt für Bevölkerungsschutz (BBK) [empfiehlt Essen und Trinken für 10 Tage](https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/So-koennen-Sie-sich-vorbereiten/Bevorraten/bevorraten_node.html): 2 Liter pro Person und Tag. Die Preise sind ungefähre Angaben für Deutschland vom Dezember 2026 und gelten für eine Person.
 
 ::: level
 ### Stufe 1: drei Tage

@@ -57,7 +57,7 @@ Keep them shut. A closed fridge stays cold for about 4 hours, a full freezer for
 
 ## Shopping list {#shopping}
 
-Start with level 1. Berlin's blackout in January 2026 lasted five days, which level 2 covers. The federal government (BBK) recommends 10 days of food and water: 2 litres per person per day. Prices are rough German prices in December 2026, for one person.
+Start with level 1. Berlin's blackout in January 2026 lasted five days, which level 2 covers. The federal government (BBK) [recommends 10 days of food and water](https://www.bbk.bund.de/EN/Prepare-for-disasters/Personal-Preparedness/Stockpiling/stockpiling_node.html): 2 litres per person per day. Prices are rough German prices in December 2026, for one person.
 
 ::: level
 ### Level 1: three days
