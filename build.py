@@ -40,7 +40,7 @@ SITE_URL = "https://berlinblackout.com/"
 REPO_URL = "https://github.com/berlin-blackout/berlin-blackout.github.io"
 # Anonymous visit counting with GoatCounter (on berlinblackout.com, and the old github.io address) (dashboard: https://cian.goatcounter.com): no cookies, no outside script.
 # Sends only the page address (with ?print= and ?lang= kept, " (app)" for the home-screen app), the site a visitor
-# came from, and named events (downloads of .zip/.pdf links, "print area" from the map). Nothing is sent from copies
+# came from (or the ?ref= tag of a shared link), and named events (downloads of .zip/.pdf links, "print area" from the map). Nothing is sent from copies
 # on a device (the zip), localhost or any other host. The same block goes into every site page and, between the
 # markers, into the map; build.py check says when the map's copy is out of date.
 COUNT_JS = """<!-- count: written by build.py (COUNT_JS); edit it there -->
@@ -50,13 +50,15 @@ COUNT_JS = """<!-- count: written by build.py (COUNT_JS); edit it there -->
   function send(p, ev) {
     try {
       var r = document.referrer && new URL(document.referrer).hostname !== location.hostname ? document.referrer : "";
-      var u = "https://cian.goatcounter.com/count?p=" + encodeURIComponent(p) + (ev ? "&e=true" : "&r=" + encodeURIComponent(r)) +
+      var u = "https://cian.goatcounter.com/count?p=" + encodeURIComponent(p) + (ev ? "&e=true" : "&r=" + encodeURIComponent(r) + src) +
         "&rnd=" + Math.random().toString(36).slice(2);
       if (!(navigator.sendBeacon && navigator.sendBeacon(u))) new Image().src = u;
     } catch (e) {}
   }
   window.bbCount = send;
   var q = new URLSearchParams(location.search), keep = [];
+  // a shared link can say where it was shared (?ref=telegram): GoatCounter shows it as the source; nothing else in the query is sent
+  var tag = q.get("ref") || q.get("utm_source"), src = tag ? "&q=" + encodeURIComponent("?ref=" + tag.slice(0, 40)) : "";
   ["print", "lang"].forEach(function (k) { if (q.get(k)) keep.push(k + "=" + q.get(k)); });
   var app = window.matchMedia && matchMedia("(display-mode: standalone)").matches;
   // one name per page: "/index.html" and "/" are both "/", "/de" and "/de/" both "/de/"
