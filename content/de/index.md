@@ -106,14 +106,14 @@ Wasser und Essen für zwei Wochen. Dazu brauchst du etwas zum Kochen, zum Auflad
 - Wärmflasche, mit Wasser vom Campingkocher gefüllt: 5 €
 - Tee und Instantkaffee für heiße Getränke vom Campingkocher: 5 €
 - Kohlenmonoxid-Melder (CO-Melder) mit Batterie: 15 €
-- Faltbares Solarpanel mit etwa 50-60 W, zum Laden von Powerstation und Powerbanks (kleinere liefern zu wenig). Im Winter liefert es nur an sonnigen Tagen viel Strom: 70 €
+- Faltbares Solarpanel mit etwa 50-60 W, zum Laden von Powerstation und Powerbanks (kleinere liefern zu wenig). Im Winter liefert es nur an sonnigen Tagen viel Strom: 50 €
 - Powerstation mit etwa 300 Wh (reicht eine Woche für Handy, Licht und Radio; das Solarpanel kann sie an sonnigen Tagen wieder aufladen): 130-200 €
 - Feuerlöscher, 2-6 kg (Pulverlöscher sind mit 15 € billiger; Schaumlöscher kosten 60 €, hinterlassen aber viel weniger Dreck)
 - Pfefferspray: 10 €
 - Dazu Futter und alles, was deine Haustiere für diese Zeit sonst noch brauchen
 - Bargeld: insgesamt 800 € pro Person
 
-**Etwa 485-555 €.** Für jede weitere Person: etwa 95 € mehr.
+**Etwa 465-535 €.** Für jede weitere Person: etwa 95 € mehr.
 :::
 
 Wie lange hält der Akku? Ein Handyakku speichert etwa 15-20 Wh. In einer Powerbank mit 20.000 mAh stecken etwa 74 Wh. Beim Laden geht etwas Energie verloren. Trotzdem reicht sie für etwa 3-4 volle Handyladungen.

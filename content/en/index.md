@@ -106,14 +106,14 @@ Two weeks of water and food, plus a way to cook, stay safe and recharge. Everyth
 - Hot-water bottle, filled with water heated on the stove: €5
 - Tea and instant coffee, for hot drinks from the stove: €5
 - Battery carbon monoxide (CO) alarm: €15
-- Foldable solar panel of about 50-60 W, to recharge the power station and power banks (smaller panels give too little). In winter it only gives much on sunny days: €70
+- Foldable solar panel of about 50-60 W, to recharge the power station and power banks (smaller panels give too little). In winter it only gives much on sunny days: €50
 - Power station of about 300 Wh (a week of phones, lights and radio; the solar panel can refill it on sunny days): €130-200
 - Fire extinguisher, 2-6 kg (powder is cheaper, €15, but foam ones, €60, are much easier to clean up after)
 - Pepper spray: €10
 - Plus any food or supplies your pets need for the same time
 - Cash: €800 per person in all
 
-**About €485-555.** Each extra person: about €95 more.
+**About €465-535.** Each extra person: about €95 more.
 :::
 
 How far power goes: a phone battery holds about 15-20 Wh. A 20,000 mAh power bank holds about 74 Wh, which is about 3-4 full phone charges after losses.
