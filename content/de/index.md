@@ -43,7 +43,7 @@ Was du für drei Tage, eine Woche oder zwei Wochen brauchst und was es kostet.
 - 59 % blieben zu Hause, 39 % kamen zeitweise bei Freunden oder Familie unter, 13 % gingen ins Hotel (etwa 70 € pro Nacht, im Voraus bezahlt). Niemand übernachtete in einer offiziellen Notunterkunft.
 - Eine ältere Person starb. Ob ihr Tod direkt mit dem Stromausfall zusammenhing, ist unklar.
 - Am dritten Tag brachte die Bundeswehr Diesel für die Notstromaggregate. Sie half auch dabei, Essen zu verteilen. Das wurde am Ende kaum gebraucht.
-- In diesem Gebiet leben weniger als 3 % der Berliner Bevölkerung. Trotzdem war dort die Hälfte der Berliner Feuerwehr im Einsatz. Wäre ein größerer Teil Berlins oder die ganze Stadt ohne Strom, müssten sich viel mehr Menschen die verfügbare Hilfe teilen.
+- Das Gebiet umfasste etwa 4 % der Fläche Berlins. Trotzdem waren [die Hälfte der Berliner Feuerwehr und ein Fünftel der Polizei](https://tagesspiegel-stories.podigee.io/2-das-stromnetz-what-can-go-wrong-will-go-wrong-2-6) im Einsatz. Wäre ein größerer Teil Berlins oder die ganze Stadt ohne Strom, müssten sich viel mehr Menschen die verfügbare Hilfe teilen.
 
 <p class="more">[Mehr über den Stromausfall im Januar 2026](januar-2026.html)</p>
 

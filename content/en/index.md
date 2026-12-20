@@ -43,7 +43,7 @@ What to buy for three days, one week or two weeks, with prices.
 - 59% stayed at home, 39% went to friends or family for a while, 13% to a hotel (about €70 a night, paid upfront). None slept in an official shelter.
 - One elderly person died, but whether their death was directly due to the blackout is unclear.
 - On the third day the army arrived to bring diesel for the emergency generators and help hand out food, which in the end was hardly needed.
-- This one area, with under 3% of Berlin's population, tied up half of Berlin's fire brigade. If a larger part of Berlin, or the whole city, lost power, help would be spread much thinner.
+- This one area, about 4% of Berlin by area, tied up [half of Berlin's fire brigade and a fifth of its police](https://tagesspiegel-stories.podigee.io/2-das-stromnetz-what-can-go-wrong-will-go-wrong-2-6). If a larger part of Berlin, or the whole city, lost power, help would be spread much thinner.
 
 <p class="more">[More on what January 2026 was like](january-2026.html)</p>
 
