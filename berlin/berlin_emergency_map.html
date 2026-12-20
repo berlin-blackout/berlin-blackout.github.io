@@ -695,8 +695,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
 		print-color-adjust: exact;
 		}
 	}
-#inst{position:absolute;left:10px;bottom:64px;z-index:1002;box-sizing:border-box;width:min(420px,calc(100% - 20px));padding:10px 12px;display:none;align-items:center;gap:10px}
-#inst p{margin:0;flex:1 1 auto;min-width:0}
+#inst{position:absolute;left:10px;bottom:64px;z-index:1002;box-sizing:border-box;width:min(420px,calc(100% - 20px));max-height:calc(100% - 140px);overflow:auto;padding:10px 12px;display:none;align-items:flex-start;gap:10px}
+#inst .b{flex:1 1 auto;min-width:0} #inst .b p{margin:0 0 6px} #inst ol{margin:6px 0 0;padding-left:20px} #inst li{margin:3px 0} #inst .qr{display:block;width:140px;height:140px;margin:8px 0 2px}
 #inst button{flex:0 0 auto}
 #inst .go{background:#d7191c;color:#fff;border-radius:4px;font-weight:600}
 #inst .x{border:0;background:none;font-size:20px;line-height:1;cursor:pointer;padding:0 2px;color:#555}
@@ -931,7 +931,7 @@ const PLZ = {"10115":[52.53219,13.38456,870],"10117":[52.51691,13.38736,1040],"1
 <div id="status" class="panel"></div>
 <div id="near" class="panel"></div>
 <div id="docl" class="panel" role="dialog" aria-label="Documents"></div>
-<div id="inst" class="panel" role="dialog" aria-label="Install this map"><p></p><button class="btn go" hidden>Install</button><button class="x" aria-label="Not now">×</button></div>
+<div id="inst" class="panel" role="dialog" aria-label="Install this map"><div class="b"></div><button class="btn go" hidden>Install</button><button class="x" aria-label="Not now">×</button></div>
 <div id="bl">
 <button id="off" class="panel" hidden></button>
 <details id="info" class="panel">
@@ -1018,8 +1018,18 @@ const T = {
   "The phone couldn't work out where it is yet. Check that Location is switched on in the phone's settings. Still trying.": "Dein Handy konnte den Standort noch nicht bestimmen. Prüf in den Handy-Einstellungen, ob die Standortdienste eingeschaltet sind. Die Suche läuft weiter.",
   "No GPS fix yet. Still trying; it's quicker outdoors or by a window.": "Noch kein GPS-Standort gefunden. Die Suche läuft weiter. Draußen oder am Fenster geht es schneller.",
   "error ": "Fehler ", "no fix after 2 minutes": "nach 2 Minuten kein Standort gefunden",
-  "Install this map so it opens without internet, GPS included.": "Installier die Karte, damit sie auch ohne Internet funktioniert, samt GPS.",
-  "To use this map without internet: tap Share, then Add to Home Screen. Then open the new icon once with internet and wait for “Ready offline”.": "So nutzt du die Karte ohne Internet: Tipp auf „Teilen“, dann auf „Zum Home-Bildschirm“. Öffne die Karte danach einmal über das neue Symbol, solange du Internet hast. Warte auf „Offline bereit“.",
+  "Keep this map on your phone: then it works without internet, GPS included.": "Hol dir die Karte aufs Handy: Dann funktioniert sie auch ohne Internet, samt GPS.",
+  "Install this map for an emergency: then it works without internet.": "Installier die Karte für den Notfall: Dann funktioniert sie ohne Internet.",
+  "On this computer: click Install.": "Auf diesem Computer: Klick auf „Installieren“.",
+  "On this computer: in Safari, choose File, then Add to Dock.": "Auf diesem Computer: In Safari auf „Ablage“, dann auf „Zum Dock hinzufügen“.",
+  "On this computer: Chrome, Edge and Safari can install it. In other browsers, bookmark it: it is saved in this browser.": "Auf diesem Computer: Chrome, Edge und Safari können sie installieren. In anderen Browsern leg ein Lesezeichen an: Die Karte ist in diesem Browser gespeichert.",
+  "On your phone, with GPS: scan this code with the phone's camera, then add the map to your home screen.": "Auf dem Handy, mit GPS: Scanne diesen Code mit der Handykamera und füge die Karte dann zum Startbildschirm hinzu.",
+  "Tap Install.": "Tipp auf „Installieren“.",
+  "Open the new icon once with internet and wait for “Ready offline”.": "Öffne das neue Symbol einmal mit Internet und warte auf „Offline bereit“.",
+  "Tap Share (the square with an arrow). In Safari it may be under ⋯.": "Tipp auf „Teilen“ (das Quadrat mit dem Pfeil). In Safari steckt es eventuell unter ⋯.",
+  "Tap “Add to Home Screen”. Scroll down if you don't see it.": "Tipp auf „Zum Home-Bildschirm“. Scroll nach unten, falls du es nicht siehst.",
+  "Open the browser menu (⋮ or ≡).": "Öffne das Browser-Menü (⋮ oder ≡).",
+  "Tap “Add to home screen” or “Install app”.": "Tipp auf „Zum Startbildschirm hinzufügen“ oder „App installieren“.",
   "Saved in this browser. After adding it to your home screen, open the icon once with internet.": "In diesem Browser gespeichert. Füge die Karte zum Startbildschirm hinzu. Öffne sie danach einmal über das neue Symbol, solange du Internet hast.",
   "Documents": "Dokumente", "Ready offline": "Offline bereit",
   "Open once with internet to save for offline use": "Zum Offline-Speichern einmal mit Internet öffnen",
@@ -2336,28 +2346,58 @@ map.on("click", () => { if (Date.now() - nearAt > 700) closeDocs(); });
     update();
   }, () => show("wait", t("Open once with internet to save for offline use")));
 })();
-// Ask once to install: Chrome and Edge offer a real install prompt; on an iPhone
-// the page can only explain the Share menu. Not shown when already installed,
-// when opened as a file, or for 30 days after "not now".
+// Ask once to keep the map on the phone, with steps for this device: Chrome and
+// Edge offer a real install prompt; on an iPhone the page can only explain the
+// Share menu; other Android browsers get their menu steps; a computer gets a QR
+// code that opens the map on the phone. Not shown when already installed, when
+// opened as a file, on the print screen (CSS), or for 30 days after "not now".
 (() => {
-  const box = document.getElementById("inst"), txt = box.querySelector("p"), go = box.querySelector(".go");
+  const box = document.getElementById("inst"), body = box.querySelector(".b"), go = box.querySelector(".go");
   const KEY = "installDismissed", DAY = 864e5;
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   let dismissed = 0; try { dismissed = +localStorage.getItem(KEY) || 0; } catch (e) {}
   if (standalone || location.protocol !== "https:" || Date.now() - dismissed < 30 * DAY) return;
-  const show = t => { txt.textContent = t; box.style.display = "flex"; };
+  const ua = navigator.userAgent;
+  const ios = /iP(hone|ad|od)/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const android = /Android/i.test(ua), phone = ios || android || /Mobi/i.test(ua);
+  const esc = x => x.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const HEAD = t("Keep this map on your phone: then it works without internet, GPS included.");
+  const LAST = t("Open the new icon once with internet and wait for “Ready offline”.");
+  let ev = null, shown = "";
+  const steps = (kind, list) => {
+    shown = kind;
+    body.innerHTML = "<p><b>" + esc(HEAD) + "</b></p><ol>" + list.map(x => "<li>" + esc(x) + "</li>").join("") + "</ol>";
+    box.style.display = "flex";
+  };
   const hide = () => { box.style.display = "none"; };
   box.querySelector(".x").onclick = () => { hide(); try { localStorage.setItem(KEY, Date.now()); } catch (e) {} };
-  let ev = null;
   addEventListener("beforeinstallprompt", e => {
     e.preventDefault(); ev = e; go.hidden = false;
-    show(t("Install this map so it opens without internet, GPS included."));
+    if (phone) steps("prompt", [t("Tap Install."), LAST]);
+    else if (shown) desk();
   });
-  go.onclick = async () => { if (!ev) return; ev.prompt(); try { await ev.userChoice; } catch (e) {} ev = null; hide(); };
+  go.onclick = async () => { if (!ev) return; ev.prompt(); try { await ev.userChoice; } catch (e) {} ev = null; go.hidden = true; if (phone) hide(); };
   addEventListener("appinstalled", hide);
-  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  if (ios) setTimeout(() => show(t("To use this map without internet: tap Share, then Add to Home Screen. Then open the new icon once with internet and wait for “Ready offline”.")), 2500);
+  if (ios) setTimeout(() => steps("ios", [t("Tap Share (the square with an arrow). In Safari it may be under ⋯."),
+    t("Tap “Add to Home Screen”. Scroll down if you don't see it."), LAST]), 1500);
+  else if (android) setTimeout(() => { if (!shown) steps("menu", [t("Open the browser menu (⋮ or ≡)."), t("Tap “Add to home screen” or “Install app”."), LAST]); }, 3000);
+  else if (!phone) setTimeout(desk, 1500);
+  // A computer can install it too (Chrome and Edge: the Install button; Safari on a
+  // Mac: Add to Dock); the phone is the one with GPS, so the QR code opens it there.
+  function desk() {
+    shown = "desk";
+    const safari = /Macintosh/.test(ua) && /Safari\//.test(ua) && !/Chrome|Chromium|Edg|Firefox|OPR/.test(ua);
+    const here = ev ? t("On this computer: click Install.")
+      : safari ? t("On this computer: in Safari, choose File, then Add to Dock.")
+      : t("On this computer: Chrome, Edge and Safari can install it. In other browsers, bookmark it: it is saved in this browser.");
+    body.innerHTML = "<p><b>" + esc(t("Install this map for an emergency: then it works without internet.")) + "</b></p>" +
+      "<p>" + esc(here) + "</p><p>" + esc(t("On your phone, with GPS: scan this code with the phone's camera, then add the map to your home screen.")) + "</p>" +
+      (DE ? QR_DE : QR_EN);
+    box.style.display = "flex";
+  }
 })();
+const QR_EN = "<svg class=\"qr\" viewBox=\"0 0 41 41\" shape-rendering=\"crispEdges\" role=\"img\" aria-label=\"QR code\"><rect width=\"41\" height=\"41\" fill=\"#fff\"/><path fill=\"#000\" d=\"M2 2h7v1h-7zM11 2h1v1h-1zM17 2h4v1h-4zM22 2h1v1h-1zM26 2h2v1h-2zM30 2h1v1h-1zM32 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM21 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM38 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h2v1h-2zM13 4h1v1h-1zM21 4h5v1h-5zM29 4h2v1h-2zM32 4h1v1h-1zM34 4h3v1h-3zM38 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h2v1h-2zM15 5h3v1h-3zM19 5h1v1h-1zM21 5h1v1h-1zM24 5h5v1h-5zM32 5h1v1h-1zM34 5h3v1h-3zM38 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h2v1h-2zM16 6h1v1h-1zM20 6h2v1h-2zM25 6h1v1h-1zM27 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM34 6h3v1h-3zM38 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM13 7h3v1h-3zM18 7h1v1h-1zM20 7h1v1h-1zM24 7h1v1h-1zM28 7h2v1h-2zM32 7h1v1h-1zM38 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h7v1h-7zM10 9h1v1h-1zM15 9h1v1h-1zM21 9h2v1h-2zM25 9h2v1h-2zM2 10h1v1h-1zM4 10h5v1h-5zM12 10h3v1h-3zM20 10h5v1h-5zM26 10h2v1h-2zM29 10h1v1h-1zM32 10h5v1h-5zM3 11h2v1h-2zM6 11h2v1h-2zM9 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM17 11h2v1h-2zM25 11h1v1h-1zM28 11h1v1h-1zM30 11h1v1h-1zM33 11h1v1h-1zM35 11h1v1h-1zM37 11h1v1h-1zM3 12h2v1h-2zM6 12h1v1h-1zM8 12h1v1h-1zM11 12h3v1h-3zM15 12h2v1h-2zM19 12h2v1h-2zM22 12h3v1h-3zM29 12h1v1h-1zM32 12h7v1h-7zM4 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM23 13h2v1h-2zM28 13h3v1h-3zM33 13h2v1h-2zM38 13h1v1h-1zM2 14h1v1h-1zM6 14h1v1h-1zM8 14h3v1h-3zM12 14h2v1h-2zM16 14h1v1h-1zM19 14h1v1h-1zM26 14h4v1h-4zM31 14h2v1h-2zM34 14h5v1h-5zM2 15h1v1h-1zM5 15h2v1h-2zM9 15h1v1h-1zM12 15h2v1h-2zM15 15h2v1h-2zM18 15h6v1h-6zM25 15h1v1h-1zM27 15h1v1h-1zM30 15h1v1h-1zM33 15h1v1h-1zM37 15h1v1h-1zM2 16h1v1h-1zM4 16h2v1h-2zM8 16h3v1h-3zM13 16h1v1h-1zM15 16h5v1h-5zM22 16h2v1h-2zM26 16h4v1h-4zM31 16h1v1h-1zM33 16h3v1h-3zM37 16h2v1h-2zM2 17h3v1h-3zM11 17h1v1h-1zM16 17h1v1h-1zM18 17h3v1h-3zM23 17h3v1h-3zM28 17h1v1h-1zM30 17h5v1h-5zM37 17h2v1h-2zM2 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM11 18h2v1h-2zM15 18h2v1h-2zM18 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM25 18h4v1h-4zM30 18h4v1h-4zM36 18h3v1h-3zM4 19h1v1h-1zM10 19h3v1h-3zM14 19h1v1h-1zM16 19h2v1h-2zM20 19h1v1h-1zM22 19h1v1h-1zM24 19h2v1h-2zM30 19h1v1h-1zM33 19h1v1h-1zM37 19h1v1h-1zM4 20h3v1h-3zM8 20h1v1h-1zM11 20h1v1h-1zM13 20h3v1h-3zM17 20h2v1h-2zM21 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM31 20h3v1h-3zM36 20h3v1h-3zM2 21h3v1h-3zM6 21h2v1h-2zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM17 21h1v1h-1zM21 21h4v1h-4zM28 21h2v1h-2zM31 21h2v1h-2zM34 21h1v1h-1zM38 21h1v1h-1zM4 22h1v1h-1zM7 22h3v1h-3zM11 22h1v1h-1zM13 22h1v1h-1zM17 22h3v1h-3zM21 22h1v1h-1zM24 22h5v1h-5zM31 22h2v1h-2zM34 22h3v1h-3zM4 23h1v1h-1zM6 23h2v1h-2zM9 23h2v1h-2zM12 23h1v1h-1zM16 23h3v1h-3zM21 23h2v1h-2zM25 23h3v1h-3zM30 23h2v1h-2zM35 23h1v1h-1zM5 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM28 24h3v1h-3zM32 24h4v1h-4zM37 24h2v1h-2zM5 25h3v1h-3zM10 25h3v1h-3zM14 25h1v1h-1zM18 25h1v1h-1zM22 25h1v1h-1zM29 25h1v1h-1zM31 25h4v1h-4zM37 25h2v1h-2zM2 26h2v1h-2zM5 26h2v1h-2zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM15 26h1v1h-1zM20 26h5v1h-5zM27 26h2v1h-2zM31 26h4v1h-4zM36 26h2v1h-2zM2 27h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM13 27h1v1h-1zM15 27h4v1h-4zM23 27h1v1h-1zM25 27h3v1h-3zM30 27h2v1h-2zM33 27h1v1h-1zM2 28h1v1h-1zM5 28h1v1h-1zM7 28h2v1h-2zM13 28h2v1h-2zM16 28h1v1h-1zM19 28h2v1h-2zM22 28h1v1h-1zM27 28h1v1h-1zM29 28h1v1h-1zM32 28h3v1h-3zM37 28h2v1h-2zM2 29h1v1h-1zM4 29h1v1h-1zM6 29h2v1h-2zM9 29h1v1h-1zM11 29h2v1h-2zM15 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM28 29h1v1h-1zM30 29h1v1h-1zM37 29h1v1h-1zM2 30h1v1h-1zM5 30h1v1h-1zM7 30h2v1h-2zM10 30h1v1h-1zM12 30h4v1h-4zM19 30h1v1h-1zM24 30h1v1h-1zM27 30h2v1h-2zM30 30h7v1h-7zM38 30h1v1h-1zM10 31h1v1h-1zM13 31h2v1h-2zM16 31h1v1h-1zM18 31h6v1h-6zM25 31h1v1h-1zM29 31h2v1h-2zM34 31h2v1h-2zM2 32h7v1h-7zM11 32h1v1h-1zM16 32h4v1h-4zM23 32h1v1h-1zM30 32h1v1h-1zM32 32h1v1h-1zM34 32h1v1h-1zM36 32h3v1h-3zM2 33h1v1h-1zM8 33h1v1h-1zM10 33h4v1h-4zM15 33h1v1h-1zM17 33h1v1h-1zM19 33h3v1h-3zM23 33h2v1h-2zM28 33h1v1h-1zM30 33h1v1h-1zM34 33h2v1h-2zM37 33h2v1h-2zM2 34h1v1h-1zM4 34h3v1h-3zM8 34h1v1h-1zM10 34h1v1h-1zM13 34h4v1h-4zM18 34h1v1h-1zM23 34h1v1h-1zM26 34h9v1h-9zM36 34h3v1h-3zM2 35h1v1h-1zM4 35h3v1h-3zM8 35h1v1h-1zM10 35h1v1h-1zM13 35h1v1h-1zM16 35h2v1h-2zM19 35h2v1h-2zM22 35h4v1h-4zM27 35h1v1h-1zM29 35h1v1h-1zM31 35h2v1h-2zM34 35h1v1h-1zM36 35h1v1h-1zM38 35h1v1h-1zM2 36h1v1h-1zM4 36h3v1h-3zM8 36h1v1h-1zM10 36h1v1h-1zM12 36h2v1h-2zM17 36h2v1h-2zM21 36h1v1h-1zM23 36h2v1h-2zM26 36h3v1h-3zM30 36h1v1h-1zM35 36h4v1h-4zM2 37h1v1h-1zM8 37h1v1h-1zM12 37h1v1h-1zM17 37h1v1h-1zM20 37h6v1h-6zM28 37h3v1h-3zM32 37h1v1h-1zM34 37h1v1h-1zM38 37h1v1h-1zM2 38h7v1h-7zM10 38h1v1h-1zM13 38h1v1h-1zM15 38h3v1h-3zM19 38h1v1h-1zM21 38h2v1h-2zM24 38h2v1h-2zM27 38h3v1h-3zM32 38h1v1h-1zM34 38h5v1h-5z\"/></svg>", QR_DE = "<svg class=\"qr\" viewBox=\"0 0 41 41\" shape-rendering=\"crispEdges\" role=\"img\" aria-label=\"QR code\"><rect width=\"41\" height=\"41\" fill=\"#fff\"/><path fill=\"#000\" d=\"M2 2h7v1h-7zM11 2h4v1h-4zM16 2h1v1h-1zM18 2h3v1h-3zM22 2h1v1h-1zM26 2h2v1h-2zM30 2h1v1h-1zM32 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM12 3h2v1h-2zM19 3h1v1h-1zM21 3h1v1h-1zM24 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM38 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h2v1h-2zM13 4h1v1h-1zM17 4h2v1h-2zM21 4h4v1h-4zM29 4h2v1h-2zM32 4h1v1h-1zM34 4h3v1h-3zM38 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM15 5h3v1h-3zM19 5h1v1h-1zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h3v1h-3zM32 5h1v1h-1zM34 5h3v1h-3zM38 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h2v1h-2zM16 6h1v1h-1zM20 6h2v1h-2zM25 6h1v1h-1zM27 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM34 6h3v1h-3zM38 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h3v1h-3zM16 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM24 7h1v1h-1zM28 7h2v1h-2zM32 7h1v1h-1zM38 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h7v1h-7zM10 9h1v1h-1zM21 9h2v1h-2zM25 9h2v1h-2zM2 10h1v1h-1zM4 10h5v1h-5zM11 10h4v1h-4zM20 10h5v1h-5zM26 10h2v1h-2zM29 10h1v1h-1zM32 10h5v1h-5zM4 11h1v1h-1zM6 11h2v1h-2zM13 11h2v1h-2zM17 11h2v1h-2zM25 11h1v1h-1zM28 11h1v1h-1zM30 11h1v1h-1zM33 11h1v1h-1zM35 11h1v1h-1zM37 11h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM8 12h5v1h-5zM14 12h3v1h-3zM19 12h2v1h-2zM22 12h3v1h-3zM26 12h1v1h-1zM29 12h1v1h-1zM32 12h7v1h-7zM9 13h3v1h-3zM16 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM23 13h2v1h-2zM28 13h3v1h-3zM33 13h2v1h-2zM38 13h1v1h-1zM2 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h3v1h-3zM12 14h2v1h-2zM16 14h1v1h-1zM19 14h1v1h-1zM26 14h4v1h-4zM31 14h2v1h-2zM34 14h5v1h-5zM5 15h2v1h-2zM9 15h1v1h-1zM11 15h3v1h-3zM15 15h2v1h-2zM18 15h6v1h-6zM25 15h1v1h-1zM27 15h1v1h-1zM30 15h1v1h-1zM33 15h1v1h-1zM37 15h1v1h-1zM4 16h3v1h-3zM8 16h3v1h-3zM13 16h1v1h-1zM17 16h3v1h-3zM22 16h2v1h-2zM26 16h4v1h-4zM31 16h1v1h-1zM33 16h3v1h-3zM37 16h2v1h-2zM3 17h2v1h-2zM7 17h1v1h-1zM11 17h1v1h-1zM16 17h1v1h-1zM18 17h3v1h-3zM23 17h3v1h-3zM28 17h1v1h-1zM30 17h5v1h-5zM37 17h2v1h-2zM2 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM25 18h4v1h-4zM30 18h4v1h-4zM36 18h3v1h-3zM3 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h3v1h-3zM14 19h1v1h-1zM17 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM24 19h2v1h-2zM30 19h1v1h-1zM33 19h1v1h-1zM37 19h1v1h-1zM5 20h2v1h-2zM8 20h1v1h-1zM11 20h1v1h-1zM14 20h2v1h-2zM17 20h2v1h-2zM21 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM31 20h3v1h-3zM36 20h3v1h-3zM2 21h2v1h-2zM5 21h3v1h-3zM9 21h3v1h-3zM13 21h1v1h-1zM17 21h1v1h-1zM21 21h4v1h-4zM28 21h2v1h-2zM31 21h2v1h-2zM34 21h1v1h-1zM38 21h1v1h-1zM7 22h2v1h-2zM11 22h1v1h-1zM13 22h1v1h-1zM17 22h3v1h-3zM21 22h1v1h-1zM24 22h5v1h-5zM31 22h2v1h-2zM34 22h3v1h-3zM2 23h1v1h-1zM4 23h1v1h-1zM6 23h2v1h-2zM9 23h4v1h-4zM16 23h3v1h-3zM21 23h2v1h-2zM25 23h3v1h-3zM30 23h2v1h-2zM35 23h1v1h-1zM2 24h1v1h-1zM5 24h2v1h-2zM8 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM28 24h3v1h-3zM32 24h4v1h-4zM37 24h2v1h-2zM2 25h1v1h-1zM5 25h2v1h-2zM10 25h3v1h-3zM14 25h1v1h-1zM16 25h1v1h-1zM18 25h1v1h-1zM22 25h1v1h-1zM29 25h1v1h-1zM31 25h4v1h-4zM37 25h2v1h-2zM2 26h2v1h-2zM5 26h1v1h-1zM7 26h2v1h-2zM11 26h1v1h-1zM15 26h1v1h-1zM20 26h5v1h-5zM27 26h2v1h-2zM31 26h4v1h-4zM36 26h2v1h-2zM2 27h1v1h-1zM4 27h1v1h-1zM7 27h1v1h-1zM12 27h1v1h-1zM14 27h5v1h-5zM23 27h1v1h-1zM25 27h3v1h-3zM30 27h2v1h-2zM33 27h1v1h-1zM2 28h1v1h-1zM4 28h2v1h-2zM7 28h4v1h-4zM13 28h1v1h-1zM16 28h1v1h-1zM19 28h2v1h-2zM22 28h1v1h-1zM27 28h1v1h-1zM29 28h1v1h-1zM32 28h3v1h-3zM37 28h2v1h-2zM2 29h1v1h-1zM4 29h1v1h-1zM6 29h2v1h-2zM11 29h5v1h-5zM18 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM28 29h1v1h-1zM30 29h1v1h-1zM37 29h1v1h-1zM2 30h1v1h-1zM5 30h1v1h-1zM7 30h2v1h-2zM10 30h1v1h-1zM12 30h1v1h-1zM14 30h2v1h-2zM19 30h1v1h-1zM24 30h1v1h-1zM27 30h2v1h-2zM30 30h7v1h-7zM38 30h1v1h-1zM10 31h1v1h-1zM13 31h2v1h-2zM16 31h1v1h-1zM18 31h6v1h-6zM25 31h1v1h-1zM29 31h2v1h-2zM34 31h2v1h-2zM2 32h7v1h-7zM15 32h5v1h-5zM23 32h1v1h-1zM30 32h1v1h-1zM32 32h1v1h-1zM34 32h1v1h-1zM36 32h3v1h-3zM2 33h1v1h-1zM8 33h1v1h-1zM10 33h4v1h-4zM17 33h1v1h-1zM19 33h3v1h-3zM23 33h2v1h-2zM28 33h1v1h-1zM30 33h1v1h-1zM34 33h2v1h-2zM37 33h2v1h-2zM2 34h1v1h-1zM4 34h3v1h-3zM8 34h1v1h-1zM10 34h2v1h-2zM13 34h1v1h-1zM18 34h1v1h-1zM23 34h1v1h-1zM26 34h9v1h-9zM36 34h3v1h-3zM2 35h1v1h-1zM4 35h3v1h-3zM8 35h1v1h-1zM10 35h1v1h-1zM12 35h3v1h-3zM16 35h2v1h-2zM19 35h2v1h-2zM22 35h4v1h-4zM27 35h1v1h-1zM29 35h1v1h-1zM31 35h2v1h-2zM34 35h1v1h-1zM36 35h1v1h-1zM38 35h1v1h-1zM2 36h1v1h-1zM4 36h3v1h-3zM8 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM17 36h2v1h-2zM21 36h1v1h-1zM23 36h2v1h-2zM26 36h3v1h-3zM30 36h1v1h-1zM35 36h4v1h-4zM2 37h1v1h-1zM8 37h1v1h-1zM12 37h1v1h-1zM17 37h1v1h-1zM20 37h6v1h-6zM28 37h3v1h-3zM32 37h1v1h-1zM34 37h1v1h-1zM38 37h1v1h-1zM2 38h7v1h-7zM10 38h1v1h-1zM13 38h1v1h-1zM15 38h3v1h-3zM19 38h1v1h-1zM21 38h2v1h-2zM24 38h2v1h-2zM27 38h3v1h-3zM32 38h1v1h-1zM34 38h5v1h-5z\"/></svg>";
+
 </script>
 <!-- count: written by build.py (COUNT_JS); edit it there -->
 <script>
