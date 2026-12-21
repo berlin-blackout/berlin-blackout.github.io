@@ -32,7 +32,7 @@ Für Laptop oder Handy: das Notfallblatt, die Karte und Ratgeber zu Erster Hilfe
 Was du für drei Tage, eine Woche oder zwei Wochen brauchst und was es kostet.
 :::
 
-## So war der Stromausfall in Lichterfelde im Januar 2026
+## So war der Stromausfall im Südwesten Berlins im Januar 2026
 
 - Nach einem [Terroranschlag](https://en.wikipedia.org/wiki/2026_arson_attack_on_the_Berlin_power_grid) waren im Winter rund 100.000 Menschen im Südwesten Berlins fünf Tage lang ohne Strom. Die offiziellen Schätzungen lagen weit daneben. Zuerst hieß es, der Strom sei innerhalb eines Tages wieder da.
 - Mit dem Strom fiel die Heizung aus. Auch Gasthermen und Fernwärme brauchen Strom für Pumpen und Steuerung. Manche Wohnungen kühlten auf unter 5 °C ab. Die Kälte war der Hauptgrund, warum Menschen ihre Wohnung verließen.
@@ -40,20 +40,35 @@ Was du für drei Tage, eine Woche oder zwei Wochen brauchst und was es kostet.
 - Vielen fehlten ein Batterieradio, eine Powerbank oder ein Campingkocher. Fast die Hälfte informierte sich übers Radio. Nur über Freunde und Nachbarn bekamen noch mehr Menschen Nachrichten.
 - Elektrische Rollläden und Klingeln funktionierten nicht mehr. Die Supermärkte im Kiez blieben zu. In Hochhäusern kam oben kein Wasser mehr an.
 - Essen war kein Problem. Die Supermärkte im übrigen Berlin hatten ganz normal offen. Wenn ein größerer Teil Berlins oder die ganze Stadt ohne Strom wäre, könnte das ganz anders aussehen.
-- 59 % blieben zu Hause, 39 % kamen zeitweise bei Freunden oder Familie unter, 13 % gingen ins Hotel (etwa 70 € pro Nacht, im Voraus bezahlt). Niemand übernachtete in einer offiziellen Notunterkunft.
-- Eine ältere Person starb. Ob ihr Tod direkt mit dem Stromausfall zusammenhing, ist unklar.
-- Am dritten Tag brachte die Bundeswehr Diesel für die Notstromaggregate. Sie half auch dabei, Essen zu verteilen. Das wurde am Ende kaum gebraucht.
+- 59 % blieben zu Hause, 39 % kamen zeitweise bei Freunden oder Familie unter, 13 % gingen ins Hotel (etwa 70 € pro Nacht, im Voraus bezahlt). Die offiziellen Notunterkünfte waren nie voll: Nachts war nur etwa 10 bis 15 % der Plätze belegt. Tagsüber kamen viele zum Aufwärmen.
+- Ab dem dritten Tag lieferte die Bundeswehr Treibstoff für die Notstromaggregate und gab Essen aus.
 - Das Gebiet umfasste etwa 4 % der Fläche Berlins. Trotzdem waren [die Hälfte der Berliner Feuerwehr und ein Fünftel der Polizei](https://tagesspiegel-stories.podigee.io/2-das-stromnetz-what-can-go-wrong-will-go-wrong-2-6) im Einsatz. Wäre ein größerer Teil Berlins oder die ganze Stadt ohne Strom, müssten sich viel mehr Menschen die verfügbare Hilfe teilen.
 
 <p class="more">[Mehr über den Stromausfall im Januar 2026](januar-2026.html)</p>
 
+## Sprich mit deinen Nachbarn
+
+Vorräte sind ein Baustein der Vorsorge. Nachbarschaftshilfe ist ein zweiter, und genauso wichtig. Im Januar haben 73 % der Betroffenen anderen geholfen, und Freunde und Nachbarn waren ihre wichtigste Nachrichtenquelle.
+
+**Vorher**
+
+- Tausch mit ein paar Nachbarn Telefonnummern aus und verabredet, dass ihr nacheinander schaut.
+- Finde unter vier Augen heraus, wer in deinem Haus allein lebt, alt oder krank ist oder die Treppe nicht schafft, und welche Hilfe diese Menschen sich wünschen.
+
+**Während des Stromausfalls**
+
+- Warte nicht, bis jemand fragt. Klopf früh und dann jeden Tag, besonders bei Menschen, die allein leben. Im Januar nahmen Ältere seltener Hilfe an als Jüngere.
+- Wenn es länger dauert, verabredet eine feste Zeit, zu der ihr euch jeden Tag trefft, zum Beispiel um 10 Uhr im Hof. Das klappt auch, wenn Handy und Klingel nicht gehen.
+- Häng einen Zettel ins Treppenhaus: was du gehört hast und wann, wer bei was helfen kann und wann ihr euch das nächste Mal trefft. Schreib nicht drauf, wer krank ist oder wessen Wohnung leer steht.
+- Teilt heiße Getränke, Powerbanks und einen warmen Raum. Benutz Campingkocher, Grill oder Stromgenerator nie drinnen oder im Treppenhaus.
+
 ## Wasser
 
-Die Berliner Wasserwerke brauchen Strom. Bei einem stadtweiten Stromausfall können ihre Notstromaggregate die Wasserversorgung etwa 36 Stunden aufrechterhalten. In Hochhäusern mit elektrischen Pumpen kann das Wasser sofort ausfallen. Füll deshalb bei einem Stromausfall gleich Töpfe, Flaschen und die Badewanne, solange noch Wasser aus dem Hahn kommt.
+Die Berliner Wasserbetriebe haben teilweise Notstrom. Im Januar lief das Wasser die ganzen fünf Tage weiter. Wäre ein größerer Teil Berlins ohne Strom, würden die Notstromaggregate etwa 36 Stunden reichen, danach hängt es vom Nachtanken ab. In Hochhäusern mit elektrischen Pumpen kann das Wasser sofort ausfallen. Füll deshalb bei einem Stromausfall gleich Töpfe, Flaschen und die Badewanne, solange noch Wasser aus dem Hahn kommt. Vielleicht willst du auch anbieten, die Behälter deiner Nachbarn weiter oben zu füllen.
 
 ## Kühlschrank und Gefrierfach
 
-Lass sie zu. Ein geschlossener Kühlschrank bleibt etwa 4 Stunden kalt, ein volles Gefrierfach etwa 2 Tage. Iss bei einem Stromausfall zuerst, was im Kühlschrank ist, und erst danach haltbare Vorräte.
+Lass sie zu. Ein geschlossener Kühlschrank bleibt etwa 4 Stunden kalt, ein volles Gefrierfach etwa 2 Tage. Im Winter in einer kalten Wohnung bleiben sie deutlich länger kalt. Iss bei einem Stromausfall zuerst, was im Kühlschrank ist, und erst danach haltbare Vorräte.
 
 ## Einkaufsliste {#einkaufsliste}
 
@@ -73,7 +88,7 @@ Das Nötigste für die ersten drei Tage.
 - Feuchttücher, Handdesinfektionsmittel, reißfeste Müllbeutel (etwa 60 Liter), Binden oder Tampons: 5 €
 - Deine regelmäßigen Medikamente für ein bis zwei Wochen. Apotheken im dunklen Gebiet schließen, und E-Rezepte funktionieren vielleicht nicht
 - Dazu Futter und alles, was deine Haustiere für diese Zeit sonst noch brauchen
-- Bargeld in kleinen Scheinen: 300 € pro Person (Kartenzahlung funktioniert bei Stromausfall nicht)
+- Bargeld in kleinen Scheinen: 200 € pro Person (Kartenzahlung funktioniert bei Stromausfall nicht)
 
 **Etwa 85 €.** Für jede weitere Person: etwa 20 € mehr für Essen und Wasser.
 :::
@@ -88,7 +103,7 @@ Mehr Wasser, Essen und Strom. Alles aus Stufe 1, dazu:
 - Essen für 4 weitere Tage, insgesamt 7 Tage: 20 €
 - Chlortabletten zur Wasserentkeimung, falls dein Wasservorrat aufgebraucht ist. Sie töten Bakterien, aber nicht alle Parasiten zuverlässig ab: 10 €\*
 - Dazu Futter und alles, was deine Haustiere für diese Zeit sonst noch brauchen
-- Bargeld: insgesamt 500 € pro Person
+- Bargeld: insgesamt 400 € pro Person
 
 **Etwa 150 €.** Für jede weitere Person: etwa 45 € mehr.
 
@@ -111,7 +126,7 @@ Wasser und Essen für zwei Wochen. Dazu brauchst du etwas zum Kochen, zum Auflad
 - Feuerlöscher, 2-6 kg (Pulverlöscher sind mit 15 € billiger; Schaumlöscher kosten 60 €, hinterlassen aber viel weniger Dreck)
 - Pfefferspray: 10 €
 - Dazu Futter und alles, was deine Haustiere für diese Zeit sonst noch brauchen
-- Bargeld: insgesamt 800 € pro Person
+- Bargeld: insgesamt 600 € pro Person
 
 **Etwa 465-535 €.** Für jede weitere Person: etwa 95 € mehr.
 :::

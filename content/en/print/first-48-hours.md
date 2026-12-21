@@ -83,7 +83,8 @@ Central heating, district heating, gas boilers (Gastherme) and electric heaters 
 
 # Looking after each other
 
-- **Check on neighbours,** especially older people, people living alone, families with babies and anyone who can't manage stairs.
+- **Check on neighbours** without waiting to be asked, early and every day: especially older people, people living alone, families with babies and anyone who can't manage stairs.
+- **Put a note in the stairwell:** what you've heard and when, who can help with what, when you'll next meet. Not who is ill or whose flat is empty.
 - **Never lock the building's doors shut** or block the stairs. A fire is far likelier than intruders.
 - **Stress is normal.** Keep a routine, sleep, eat, talk to people.
 
@@ -107,4 +108,4 @@ Central heating, district heating, gas boilers (Gastherme) and electric heaters 
 - **Check the pipes** for leaks and air the flat well against mould. A cold building takes 2 to 3 days to warm up.
 - **If heating, water or toilets still don't work,** tell the building management, or Berliner Wasserbetriebe for water. Don't flush a blocked toilet.
 
-<p class="src">Sources: Berlin Senate, Berliner Wasserbetriebe, rbb, BBK, CDC, FDA, MedlinePlus, Hesperian. December 2026, written with an AI model, not reviewed by experts. Follow the authorities. berlinblackout.com</p>
+<p class="src">Sources: Berlin Senate, Berliner Wasserbetriebe, rbb, BBK, CDC, FDA, MedlinePlus, Hesperian. December 2026. Based on expert advice, but not reviewed by experts. Follow the authorities. berlinblackout.com</p>

@@ -31,7 +31,7 @@ title: "Berlin, Januar 2026: fünf Tage ohne Strom"
 
 # Wo die Menschen unterkamen
 
-59 % blieben zu Hause, 39 % kamen zeitweise bei Freunden oder Familie unter, 13 % gingen ins Hotel. **Niemand übernachtete in einer offiziellen Notunterkunft.** Manche gingen wegen ihrer Haustiere oder pflegebedürftiger Angehöriger nicht dorthin.
+59 % blieben zu Hause, 39 % kamen zeitweise bei Freunden oder Familie unter, 13 % gingen ins Hotel. **Die offiziellen Notunterkünfte waren nie voll:** Nachts war nur etwa 10 bis 15 % der Plätze belegt, tagsüber kamen aber viele zum Aufwärmen. Manche gingen wegen ihrer Haustiere oder pflegebedürftiger Angehöriger nicht dorthin.
 
 # Wer am besten zurechtkam
 

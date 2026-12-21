@@ -31,7 +31,7 @@ title: "Berlin, January 2026: what a five-day blackout was like"
 
 # Where people stayed
 
-59% stayed at home, 39% stayed with friends or family for some of the time, 13% went to a hotel. **None slept in an official shelter.** Pets and relatives needing care kept some people out of shelters.
+59% stayed at home, 39% stayed with friends or family for some of the time, 13% went to a hotel. **The official shelters were never full:** at night only about 10-15% of their places were used, though many people came in the daytime to warm up. Pets and relatives needing care kept some people out of shelters.
 
 # Who coped best
 

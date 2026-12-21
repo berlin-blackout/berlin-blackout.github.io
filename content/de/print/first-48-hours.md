@@ -83,7 +83,8 @@ Zentralheizung, Fernwärme, Gastherme und Elektroheizung brauchen Strom. Meist f
 
 # Aufeinander achten
 
-- **Schau nach Nachbarn,** besonders Älteren, Alleinlebenden, Familien mit Babys und allen, die keine Treppen schaffen.
+- **Schau nach Nachbarn,** ohne zu warten, bis sie fragen, früh und jeden Tag: besonders bei Älteren, Alleinlebenden, Familien mit Babys und allen, die keine Treppen schaffen.
+- **Häng einen Zettel ins Treppenhaus:** was du gehört hast und wann, wer bei was helfen kann, wann ihr euch trefft. Nicht, wer krank ist oder wessen Wohnung leer steht.
 - **Haustür nie abschließen,** Treppe frei halten: Feuer ist viel wahrscheinlicher als Einbruch.
 - **Stress ist normal.** Behalte einen festen Tagesablauf bei. Schlaf, iss und rede mit anderen.
 
@@ -107,4 +108,4 @@ Zentralheizung, Fernwärme, Gastherme und Elektroheizung brauchen Strom. Meist f
 - **Prüf die Rohre** auf Lecks, lüfte gut gegen Schimmel. Ein ausgekühltes Haus braucht 2 bis 3 Tage, bis es wieder warm ist.
 - **Laufen Heizung, Wasser oder Toilette noch nicht,** sag der Hausverwaltung Bescheid, beim Wasser den Berliner Wasserbetrieben. Spül keine verstopfte Toilette.
 
-<p class="src">Quellen: Senat, Wasserbetriebe, rbb, BBK, CDC, FDA, MedlinePlus, Hesperian. Dezember 2026, mit einem KI-Modell verfasst, nicht von Fachleuten geprüft. Folge den Behörden. berlinblackout.com</p>
+<p class="src">Quellen: Senat, Wasserbetriebe, rbb, BBK, CDC, FDA, MedlinePlus, Hesperian. Dezember 2026. Beruht auf Empfehlungen von Fachleuten, wurde aber nicht von ihnen geprüft. Folge den Behörden. berlinblackout.com</p>

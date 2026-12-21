@@ -25,8 +25,8 @@
 //   for the map's "Ready offline" line; {type: "skip-waiting"} activates at once.
 
 // ---- release (written by build.py) ----
-const RELEASE = "1abd5ccf3692";
-const BYTES = 9542619;
+const RELEASE = "c3d04d568f71";
+const BYTES = 9543707;
 const FILES = {
   "berlin_emergency_map.html": "ffc5fb60a1914b2753c2fb29bc5eb84dee8dab9e2e122f350071d61c23c9309b",
   "manifest.webmanifest": "3ad4c70da964f7f07e0cc526f491d2c10b30a4e6110d35c18a9e8a5e73899c8d",
@@ -37,15 +37,15 @@ const FILES = {
   "vendor/pdf-lib-1.17.1.min.js": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
   "vendor/html2canvas-1.4.1.min.js": "e87e550794322e574a1fda0c1549a3c70dae5a93d9113417a429016838eab8cb",
   "docs/en/numbers.html": "b554bb66afa149246b85838119cad78e9df4210a4160f01076c7bbd830a8c319",
-  "docs/en/first-48-hours.html": "ced724371143f985f89077770858709083662414fd9458bff661947eeb45917b",
+  "docs/en/first-48-hours.html": "419ae67bb3d829a70d58dd0d5c96409d9aa8c52a9a23b3c272b7930a13ee5292",
   "docs/en/making-water-safe.html": "2987909e8cf5763c0c367357c2178c36f0a81040d53626be165fbfa5dbb24076",
-  "docs/en/january-2026.html": "00f927754c194e0a5762d1340ec9beb5ce7e939a119a98e8b03726e9843a1685",
+  "docs/en/january-2026.html": "ce0eece9c608584f29adb2433ec532745590cf23ff56ad9d0ea85dc7367e6924",
   "docs/de/numbers.html": "126f26912a54f12af1bb5a6f6436e39bb416682303ac67c6dfe9584cbb49e274",
-  "docs/de/first-48-hours.html": "144cb43cef636d47912ebfd329bf5f1c3484530baee12066fd8208c56154ba87",
+  "docs/de/first-48-hours.html": "b42ff4ee06914b445e48a425767802d3b062b04e9404bef835a2e203e8b51a9d",
   "docs/de/making-water-safe.html": "57c887b956de422486f257e1da2d24ce93c0725bc5e4b0187f9ff3a9a4f0854f",
-  "docs/de/january-2026.html": "857682e11f6ce3f61edeb2299ccef6feda2facf7cf4dac12b52928dbeede1f1b",
-  "docs/en/sheet-pages.pdf": "3ef2a6a061ebabc1c13230994fbf9d6fe3c601d4044d3d25f9298169d3b5509a",
-  "docs/de/sheet-pages.pdf": "f80aaba7f8632035027ac78f04d0a89d8c41937a8ac5344e86bce45e24f47a7d"
+  "docs/de/january-2026.html": "20bb2c795359b58acbc83fe73b45c91aa5eb4bc3ede47b3df9c36a9653d8de7a",
+  "docs/en/sheet-pages.pdf": "83771e6bb3085d24ae0c33aa3052724b4dbb412f488ce2314476cddd14f5cd6d",
+  "docs/de/sheet-pages.pdf": "d890bcde5236222596b7af2edd558ff1b446bb56ecae1a6a39fe2687cb8e23c9"
 };
 // ---- end of release ----
 

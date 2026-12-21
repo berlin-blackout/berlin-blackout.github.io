@@ -32,7 +32,7 @@ For laptops or phones: the emergency sheet, the map, and guides on first aid, me
 What to buy for three days, one week or two weeks, with prices.
 :::
 
-## What the January 2026 Lichterfelde blackout was like
+## What the January 2026 blackout in south-west Berlin was like
 
 - A [terrorist attack](https://en.wikipedia.org/wiki/2026_arson_attack_on_the_Berlin_power_grid) cut power to about 100,000 people in south-west Berlin for five days, in winter. The official estimates were very inaccurate: the first said power would be back within a day.
 - Heating stopped with the power, because gas boilers and district heating need electricity for their pumps and controls. Some homes fell below 5 °C, and cold was the main reason people left home.
@@ -40,20 +40,35 @@ What to buy for three days, one week or two weeks, with prices.
 - Many people had no battery radio, power bank or camping stove, and missed them. Almost half got their news from the radio, second only to friends and neighbours.
 - Electric shutters, doorbells and local supermarkets stopped working. In tall buildings, upper floors lost water.
 - Food was not a problem, because supermarkets in the rest of Berlin were open as normal. If a bigger part of Berlin, or the whole city, lost power, that could be very different.
-- 59% stayed at home, 39% went to friends or family for a while, 13% to a hotel (about €70 a night, paid upfront). None slept in an official shelter.
-- One elderly person died, but whether their death was directly due to the blackout is unclear.
-- On the third day the army arrived to bring diesel for the emergency generators and help hand out food, which in the end was hardly needed.
+- 59% stayed at home, 39% went to friends or family for a while, 13% to a hotel (about €70 a night, paid upfront). The official shelters were never full: at night only about 10-15% of their places were used. In the daytime many people came to warm up.
+- From the third day the Bundeswehr delivered fuel for the emergency generators and handed out food.
 - This one area, about 4% of Berlin by area, tied up [half of Berlin's fire brigade and a fifth of its police](https://tagesspiegel-stories.podigee.io/2-das-stromnetz-what-can-go-wrong-will-go-wrong-2-6). If a larger part of Berlin, or the whole city, lost power, help would be spread much thinner.
 
 <p class="more">[More on what January 2026 was like](january-2026.html)</p>
 
+## Talk to your neighbours
+
+Supplies are one part of being prepared. Helping each other is another, and just as important. In January, 73% of people in the blackout area helped someone else, and friends and neighbours were their main source of news.
+
+**Before**
+
+- Swap phone numbers with a few neighbours and agree to check on each other.
+- Find out, privately, who in your building lives alone, is old or ill, or can't manage the stairs, and what help they would want.
+
+**During a blackout**
+
+- Don't wait to be asked. Knock early, and again every day, especially on people who live alone. In January, older people asked for help less often than younger ones.
+- If it lasts, agree on a time to meet each day, for example in the courtyard at 10. That works even when phones and doorbells don't.
+- Put a note in the stairwell with what you've heard and when, who can help with what, and when you'll next meet. Don't write who is ill or whose flat is empty.
+- Share hot drinks, power banks and a warm room. Never use a camping stove, barbecue or generator indoors or in the stairwell.
+
 ## Water
 
-Berlin's waterworks need electricity. Their emergency generators keep water flowing for about 36 hours in a citywide blackout, and tall buildings with electric pumps can lose water at once. So when the power goes out, fill pots, bottles and the bath while the taps still run.
+Berlin's water company has some backup power. In January the water kept running over the 5 day period. If a larger section of Berlin lost power, the backup generators would last about 36 hours, and after that it depends on refuelling. In tall buildings with electric pumps the water can stop at once. So when the power goes out, fill pots, bottles and the bath while the taps still run. You may want to offer to fill up your upstairs neighbour's containers.
 
 ## Fridge and freezer
 
-Keep them shut. A closed fridge stays cold for about 4 hours, a full freezer for about 2 days. In a blackout, eat what's in the fridge before eating shelf-stable foods.
+Keep them shut. A closed fridge stays cold for about 4 hours, a full freezer for about 2 days. In winter, in a cold flat, they stay cold much longer. In a blackout, eat what's in the fridge before eating shelf-stable foods.
 
 ## Shopping list {#shopping}
 
@@ -73,7 +88,7 @@ The basics for the first three days.
 - Wet wipes, hand sanitiser, heavy-duty bin bags (about 60 litres), women's sanitary products: €5
 - A week or two of any medicines you take regularly. Pharmacies in a dark area close, and e-prescriptions may not work
 - Plus any food or supplies your pets need for the same time
-- Cash in small notes: €300 per person (card machines don't work in a blackout)
+- Cash in small notes: €200 per person (card machines don't work in a blackout)
 
 **About €85.** Each extra person: about €20 more for food and water.
 :::
@@ -88,7 +103,7 @@ More water, food and power. Everything in level 1, plus:
 - 4 more days of food, 7 days in all: €20
 - Water purification tablets with chlorine, for when your stored water runs out. They kill bacteria, but not all parasites reliably: €10\*
 - Plus any food or supplies your pets need for the same time
-- Cash: €500 per person in all
+- Cash: €400 per person in all
 
 **About €150.** Each extra person: about €45 more.
 
@@ -111,7 +126,7 @@ Two weeks of water and food, plus a way to cook, stay safe and recharge. Everyth
 - Fire extinguisher, 2-6 kg (powder is cheaper, €15, but foam ones, €60, are much easier to clean up after)
 - Pepper spray: €10
 - Plus any food or supplies your pets need for the same time
-- Cash: €800 per person in all
+- Cash: €600 per person in all
 
 **About €465-535.** Each extra person: about €95 more.
 :::
