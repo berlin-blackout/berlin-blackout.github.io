@@ -242,6 +242,30 @@ def variant(md, offline):
     return re.sub(rf"<!-- /?{keep} -->\n?", "", md)
 
 
+def page_url(lang, name):
+    return SITE_URL + LANGS[lang] + ("" if name == "index" else f"{name}.html")
+
+
+def share_tags(meta, title, name, lang):
+    """Search and link-preview tags: description, canonical address, and the Open Graph image (tools/og_image.py)
+    that messengers, nebenan and Facebook show when someone shares a link."""
+    e = lambda s: html.escape(s, quote=True)
+    desc = meta.get("description", "")
+    tags = [f'<link rel="canonical" href="{page_url(lang, name)}">']
+    if desc:
+        tags.append(f'<meta name="description" content="{e(desc)}">')
+    tags += [f'<meta property="og:type" content="website">',
+             f'<meta property="og:site_name" content="Berlin Blackout">',
+             f'<meta property="og:title" content="{e(title)}">',
+             *([f'<meta property="og:description" content="{e(desc)}">'] if desc else []),
+             f'<meta property="og:url" content="{page_url(lang, name)}">',
+             f'<meta property="og:image" content="{SITE_URL}og-{lang}.png">',
+             '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
+             f'<meta property="og:locale" content="{"de_DE" if lang == "de" else "en_GB"}">',
+             '<meta name="twitter:card" content="summary_large_image">']
+    return "\n" + "\n".join(tags)
+
+
 def page_html(meta, body, name, lang, prefix, offline=False, key=None):
     t = L10N[lang]
     current = ' aria-current="page"'
@@ -258,9 +282,11 @@ def page_html(meta, body, name, lang, prefix, offline=False, key=None):
     more = (f'{t["online"]} <a href="{SITE_URL}">{SITE_URL}</a>' if offline
             else "" if name == "nerds" else f'<a href="nerds.html">{t["more"]}</a>')
     source = f"content/{lang}/print/{key}" if key and key != name else f"content/{lang}/{name}.md"
+    head_title = meta.get("head_title", meta["title"])   # front matter may give a longer title for search results
+    social = "" if offline else share_tags(meta, head_title, name, lang)
     return f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(meta["title"])}</title>
+<title>{html.escape(head_title)}</title>{social}
 <link rel="stylesheet" href="{prefix}style.css">
 <link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{prefix}favicon-32.png" sizes="32x32">
@@ -464,6 +490,18 @@ def build():
             out.parent.mkdir(exist_ok=True)
             out.write_text(page_html(meta, body, name, lang, prefix, offline, key), encoding="utf-8")
             print(f"wrote {out.relative_to(ROOT)}")
+    write_sitemap()
+
+
+def write_sitemap():
+    """sitemap.xml and robots.txt for search engines: every site page in both languages, plus the map."""
+    urls = [page_url(lang, name) for lang in LANGS for name, _ in site_pages(lang)]
+    urls.append(SITE_URL + "berlin/berlin_emergency_map.html")
+    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8")
+    print("wrote sitemap.xml, robots.txt")
 
 
 BUNDLE_ONLY = {"first-48-hours.md", "making-water-safe.md"}   # shipped only inside the bundle, not as their own PDFs

@@ -2,6 +2,8 @@
 title: "Stromausfall in Berlin"
 short: Start
 checked: 2026-12-07
+head_title: "Stromausfall in Berlin: kostenloses Notfallblatt mit Karte deiner Gegend"
+description: "Postleitzahl eingeben und ein Notfallblatt bekommen: Karte mit den nächsten Straßenbrunnen und Katastrophenschutz-Leuchttürmen, Tipps für Tage ohne Strom. Kostenlos, auch offline."
 ---
 
 <p class="lead">So bereitest du dich auf einen Stromausfall vor, der mehrere Tage dauert.</p>

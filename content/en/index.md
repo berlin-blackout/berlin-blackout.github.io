@@ -2,6 +2,8 @@
 title: "Blackout in Berlin"
 short: Home
 checked: 2026-12-07
+head_title: "Blackout in Berlin: free emergency sheet with a map of your area"
+description: "Enter your postcode for an emergency sheet with a map of your nearest street water pumps and emergency centres, plus tips for days without power. Free, works offline."
 ---
 
 <p class="lead">How to get ready for a power cut that lasts multiple days.</p>
