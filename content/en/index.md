@@ -9,27 +9,27 @@ description: "Enter your postcode for an emergency sheet with a map of your near
 <p class="lead">How to get ready for a power cut that lasts multiple days.</p>
 
 ::: choice
-[Get your emergency sheet (PDF)](src:map-print){.big}
+[**Make your emergency sheet**[Opens the map, then enter your postcode]{.hint}](src:map-print){.go .main}
 
-Enter your postcode and you get a PDF with a map of your area, the nearest water pumps and help points, plus 3 pages of advice. Print it or keep it on your phone.
+You get a PDF with a map of your area, the nearest water pumps and help points, plus 3 pages of advice. Print it or keep it on your phone.
 
-[Print without a map](src:print)
+[Emergency sheet without a map](src:print) (opens the PDF directly)
 :::
 
 ::: choice
-[Offline map and most important information](src:map){.big}
+[**Offline map**[Opens the map in your browser]{.hint}](src:map){.go}
 
 The map of water pumps and emergency help points, where you are, and the emergency documents ({{app_size}}). Open it and add it to your home screen when it asks. Then open the new icon once with internet and wait until it says "Ready offline": from then on it works without internet.
 :::
 
 ::: choice
-[More files to download]({{zip_url}}){.big}
+[**Download everything**[Starts the zip download right away ({{zip_size}})]{.hint}]({{zip_url}}){.go .dl}
 
-For laptops or phones: the emergency sheet, the map, and guides on first aid, medicines, water, food and more, in one {{zip_size}} download.
+For laptops or phones: the emergency sheet, the map, and guides on first aid, medicines, water, food and more.
 :::
 
 ::: choice
-[Shopping list](#shopping){.big}
+[**Shopping list**[Jumps down this page]{.hint}](#shopping){.go .down}
 
 What to buy for three days, one week or two weeks, with prices.
 :::

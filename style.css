@@ -47,7 +47,7 @@ a.big:hover, a.big:focus { outline:3px solid var(--fg); outline-offset:2px; }
 .more { margin-top:2rem; font-size:.95rem; }
 .sub { color:var(--muted); }
 .note { color:var(--muted); font-size:.9rem; }
-/* Action buttons with a hint line and an icon (German front page, from Moritz's review) */
+/* Action buttons with a hint line and an icon (front pages, from Moritz's review) */
 a.go { display:grid; grid-template-columns:1fr auto; column-gap:1rem; align-items:center; padding:.75rem 1rem; min-height:44px;
        border:2px solid var(--accent-bg); border-radius:8px; color:var(--accent); text-decoration:none; }
 a.go strong { font-size:1.25rem; line-height:1.3; }
