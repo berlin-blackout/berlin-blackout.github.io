@@ -21,37 +21,40 @@
 <main>
 <h1>Mehr für Nerds</h1>
 <p class="lead">
-Hier findest du mehr, falls du tiefer einsteigen möchtest. Für die Grundlagen auf der <a href="./">Startseite</a> brauchst du das alles nicht.
+Hier findest du weitere Infos, falls du tiefer einsteigen möchtest. Für die Grundlagen auf der <a href="./">Startseite</a> brauchst du nichts davon.
 </p>
 <h2 id="funk">In Kontakt bleiben ohne Internet</h2>
-<p>Mit diesen Apps und Geräten kannst du Menschen in der Nähe auch dann erreichen, wenn Mobilfunk und Internet ausfallen. Richte sie jetzt ein. Teste sie mit den Leuten, mit denen du in Kontakt bleiben willst.</p>
+<p>Mit diesen Apps und Geräten kannst du Menschen in der Nähe auch dann erreichen, wenn Mobilfunk und Internet ausfallen. Richte sie jetzt ein und teste sie mit den Leuten, die du erreichen willst.</p>
 <ul>
-<li><strong><a href="https://en.wikipedia.org/wiki/MeshCore">MeshCore</a></strong>: Du willst bei einem Stromausfall jemanden in einem anderen Teil der Stadt erreichen, etwa deine älteren Eltern? Dafür kann sich MeshCore lohnen. Es sendet nur kurze Textnachrichten über Funk. Sprechen kannst du damit nicht, es ist kein Walkie-Talkie. <a href="https://en.wikipedia.org/wiki/Meshtastic">Meshtastic</a> ist ein ähnliches System. Die beiden Systeme können aber keine Nachrichten miteinander austauschen. In Berlin ist das MeshCore-Netz mit mehreren hundert Repeatern viel größer. Hier ist MeshCore deshalb die bessere Wahl. Du brauchst ein kleines Funkgerät, etwa einen Seeed Wio Tracker L1 Pro. Das verbindest du mit der kostenlosen MeshCore-App auf deinem Handy. Das Gerät kostet bei AliExpress etwa 45 € (Lieferzeit etwa zwei Wochen), bei Amazon etwa 60 € (ein paar Tage). In der Stadt reicht es etwa 0,5-2 km weit. Von einem hoch gelegenen Fenster aus kommt es weiter. Mehrere hundert fest installierte Repeater leiten die Nachrichten durch Berlin weiter. Eine Nachricht kann über mehrere dieser Stationen ("Hops") ihr Ziel erreichen. Manche Repeater laufen mit Solarpanel und Akku, andere hängen am Stromnetz. Wie gut das Netz bei einem Stromausfall funktioniert, ist deshalb unklar. Repeater mit Solarstrom findest du auf der <a href="https://map.meshcore.io/">MeshCore-Karte</a>. Sie haben meist ein ☀️ oder "Solar" im Namen. Im Dezember 2026 waren das etwa 70 der rund 490 Repeater rund um Berlin.
+<li><strong><a href="https://en.wikipedia.org/wiki/MeshCore">MeshCore</a></strong>: Wenn du bei einem Stromausfall jemanden in einem anderen Stadtteil erreichen musst, etwa ältere Eltern, kann sich MeshCore lohnen. Es überträgt kurze Textnachrichten per Funk, aber keine Sprache, es ist also kein Walkie-Talkie. <a href="https://en.wikipedia.org/wiki/Meshtastic">Meshtastic</a> funktioniert ähnlich, beide Systeme sind aber nicht miteinander kompatibel. Da das MeshCore-Netz in Berlin mit mehreren hundert Repeatern deutlich größer ist, ist es hier die bessere Wahl. Du brauchst dafür ein kleines Funkgerät, zum Beispiel einen Seeed Wio Tracker L1 Pro, das du mit der kostenlosen MeshCore-App auf dem Handy koppelst. Bei AliExpress kostet es etwa 45 € (rund zwei Wochen Lieferzeit), bei Amazon etwa 60 € (ein paar Tage). Ein einzelnes Gerät reicht in der Stadt etwa 0,5 bis 2 km weit, von einem hoch gelegenen Fenster aus weiter. Mehrere hundert feste Repeater leiten Nachrichten quer durch die Stadt weiter, sodass eine Nachricht auch über mehrere Stationen („Hops“) ihr Ziel erreichen kann. Weil manche Repeater mit Solarpanel und Akku laufen und andere am Stromnetz hängen, ist unklar, wie stabil das Netz bei einem Stromausfall bleibt. Solarbetriebene Repeater erkennst du auf der <a href="https://map.meshcore.io/">MeshCore-Karte</a> meist an einem ☀️ oder „Solar“ im Namen. Im Dezember 2026 waren das etwa 70 der rund 490 Repeater rund um Berlin.
+<ul>
+<li>
+Einstellungen für Berlin: Preset „EU/UK (Narrow)“ (869.618 MHz, 62.5 kHz, SF8, CR8). Stell die Region auf <code>de-bebb</code>, sonst ignorieren manche Repeater deine Nachrichten.<span class="old" lang="de"><b lang="en">Old:</b> Einstellungen für Berlin: Preset <del>"</del>EU/UK (Narrow)<del>"</del> (869.618 MHz, 62.5 kHz, SF8, CR8). Stell die Region auf <code>de-bebb</code>, sonst ignorieren manche Repeater deine Nachrichten.</span>
 <ul>
 <li>Einstellungen für Berlin: Preset "EU/UK (Narrow)" (869.618 MHz, 62.5 kHz, SF8, CR8). Stell die Region auf <code>de-bebb</code>, sonst ignorieren manche Repeater deine Nachrichten.</li>
-<li>Nachrichten bleiben in der Region. Damit das Netz nicht überlastet wird, leiten Repeater nur Nachrichten aus der näheren Umgebung weiter. Auch wenn alle Repeater laufen, kommt eine Nachricht deshalb kaum über Berlin und Brandenburg hinaus.</li>
-<li>Zum Testen: Schick <code>test</code> in den Kanal <code>#test</code>. Berliner Bots zeigen dir als Antwort, welchen Weg deine Nachricht genommen hat.</li>
-<li>Nutze für deine eigene Gruppe Direktnachrichten oder einen privaten Kanal. Hashtag-Kanäle sind öffentlich.</li>
-<li>Speichere App und Firmware so, dass du sie ohne Internet installieren kannst. Schalte automatische Updates aus. So kann dir kein Update das Gerät lahmlegen, wenn du es brauchst.</li>
+<li>Nachrichten bleiben in der Region. Damit das Netz nicht überlastet wird, leiten Repeater nur Nachrichten aus der näheren Umgebung weiter, sodass eine Nachricht selbst dann kaum über Berlin und Brandenburg hinauskommt, wenn alle Repeater laufen.</li>
+<li>Zum Testen: Schick <code>test</code> in den Kanal <code>#test</code>, dann antworten Berliner Bots mit dem Weg, den deine Nachricht genommen hat.</li>
+<li>Nutze für deine eigene Gruppe Direktnachrichten oder einen privaten Kanal, denn Hashtag-Kanäle sind öffentlich.</li>
+<li>Speichere App und Firmware offline ab und schalte automatische Updates aus, damit ein Update das Gerät nicht ausgerechnet dann lahmlegt, wenn du es brauchst.</li>
 <li>Schau dir <a href="https://analyzer.meshcorenetz.de/#map">live</a> an, wie die Nachrichten durchs Netz wandern.</li>
 </ul></li>
-<li><strong>Bitchat</strong> (kostenlose App für iPhone und Android) sendet Nachrichten per Bluetooth von Handy zu Handy. Jedes Handy, auf dem die App läuft, leitet Nachrichten weiter. So erreichst du andere im selben Haus oder ein paar Straßen weiter. Wo viele die App nutzen, reicht sie weiter. Installier sie, bevor du sie brauchst.</li>
+<li><strong>Bitchat</strong> (kostenlose App für iPhone und Android) sendet Nachrichten per Bluetooth von Handy zu Handy. Jedes Handy, auf dem die App läuft, leitet Nachrichten weiter, sodass du damit ein Haus oder ein paar Straßen weit kommst, und dort, wo viele die App nutzen, noch weiter. Installier sie, bevor du sie brauchst.</li>
 <li><strong>Briar</strong> (kostenlos, nur für Android) funktioniert ähnlich über Bluetooth und WLAN und ist gut abgesichert.</li>
 </ul>
 <h2 id="strom">Strom ohne Netz</h2>
 <ul>
-<li><strong>Ein Balkonkraftwerk</strong> besteht aus zwei Solarmodulen und einem kleinen Wechselrichter. Den steckst du in eine normale Steckdose. Neu kostet das zusammen etwa 200-350 €. Auf einem sonnigen Balkon ohne Schatten sparst du damit grob 70-120 € Stromkosten im Jahr. Nach ein paar Jahren hast du den Kaufpreis also wieder raus. Als Mieter hast du seit 2024 ein Recht darauf. Frag aber vorher deinen Vermieter und melde die Anlage online im Marktstammdatenregister an. Das ist kostenlos.</li>
-<li><strong>Der Haken:</strong> Bei einem Stromausfall schaltet sich der Wechselrichter ab. Das ist gesetzlich vorgeschrieben. Das Balkonkraftwerk allein liefert dir dann keinen Strom.</li>
-<li><strong>Für einen Stromausfall</strong> trennst du ein Solarmodul vom Wechselrichter und schließt es an eine Powerstation an (Jackery, EcoFlow, Anker und ähnliche). Prüf vorher deren Solareingang: Balkonmodule liefern etwa 37-50 Volt. Die Powerstation muss also eine Eingangsspannung bis etwa 60 V vertragen. Viele Geräte ab 500 Wh können das, kleine vertragen oft nur bis 28 V. Manche Balkonspeicher haben auch eine Notstromsteckdose, die ohne Stromnetz funktioniert.</li>
-<li><strong>Der Akku:</strong> Eine Powerstation mit 500-1.000 Wh kostet etwa 300-500 €. Nimm eine mit LiFePO4-Akku (Lithium-Eisenphosphat). Diese Akkus halten Tausende Ladezyklen und ungefähr zehn Jahre. Sie fangen viel seltener Feuer als andere Lithium-Akkus.</li>
-<li><strong>Das Kabel nach drinnen:</strong> Eine flache Fensterdurchführung (etwa 10-20 €) passt durch ein geschlossenes Fenster oder eine geschlossene Balkontür. Du musst also nichts bohren. Die Powerstation kann so drinnen im Warmen stehen. Das ist wichtig: LiFePO4-Akkus lassen sich unter null Grad nicht laden.</li>
+<li><strong>Balkonkraftwerk:</strong> Es besteht aus zwei Solarmodulen und einem kleinen Wechselrichter für die normale Steckdose und kostet neu etwa 200 bis 350 €. Auf einem sonnigen Balkon ohne Schatten sparst du damit grob 70 bis 120 € Stromkosten im Jahr, sodass sich die Anschaffung nach ein paar Jahren rechnet. Als Mieter hast du seit 2024 ein Recht darauf, frag aber vorher deinen Vermieter und melde die Anlage kostenlos online im Marktstammdatenregister an.</li>
+<li><strong>Der Haken:</strong> Bei einem Stromausfall schaltet sich der Wechselrichter aus gesetzlichen Gründen ab, deshalb liefert das Balkonkraftwerk allein dann keinen Strom.</li>
+<li><strong>Im Stromausfall:</strong> Du trennst ein Solarmodul vom Wechselrichter und schließt es an eine Powerstation an (z. B. Jackery, EcoFlow, Anker oder ähnliche). Prüf vorher den Solareingang: Balkonmodule liefern etwa 37 bis 50 Volt, die Powerstation muss also bis rund 60 V vertragen. Viele Geräte ab 500 Wh schaffen das, kleinere oft nur bis 28 V. Manche Balkonspeicher haben auch eine Notstromsteckdose, die ohne Stromnetz funktioniert.</li>
+<li><strong>Der Akku:</strong> Eine Powerstation mit 500 bis 1.000 Wh kostet etwa 300 bis 500 €. Achte auf einen LiFePO4-Akku (Lithium-Eisenphosphat). Diese Akkus halten Tausende Ladezyklen, ungefähr zehn Jahre, und fangen deutlich seltener Feuer als andere Lithium-Akkus.</li>
+<li><strong>Das Kabel nach drinnen:</strong> Eine flache Fensterdurchführung (etwa 10 bis 20 €) passt durch geschlossene Fenster oder Balkontüren, ohne dass du bohren musst. So kann die Powerstation drinnen im Warmen stehen, denn LiFePO4-Akkus lassen sich unter null Grad nicht laden.</li>
 <li><strong>Winter:</strong> Im Dezember liefert ein Modul nur etwa ein Zehntel so viel Strom wie im Sommer. Lade die Powerstation deshalb an der Steckdose, solange das geht.</li>
 </ul>
 <h2 id="wikipedia">Wikipedia offline</h2>
-<p>Installier die kostenlose <a href="https://get.kiwix.org/en/solutions/applications/">Kiwix-App</a>. Lade in der App oder auf <a href="https://browse.library.kiwix.org/">library.kiwix.org</a> "Wikipedia medicine" (etwa 1 GB, nur Text) oder die meistgelesenen Wikipedia-Artikel (etwa 2,6 GB) herunter. Beide sind auf Englisch und funktionieren ohne Internet.</p>
+<p>Installier die kostenlose <a href="https://get.kiwix.org/en/solutions/applications/">Kiwix-App</a> und lade in der App oder über <a href="https://browse.library.kiwix.org/">library.kiwix.org</a> „Wikipedia medicine“ (etwa 1 GB, nur Text) oder die meistgelesenen Wikipedia-Artikel (etwa 2,6 GB) herunter. Beide sind auf Englisch und funktionieren ohne Internet.</p>
 <h2 id="daten">Kartendaten</h2>
 <ul>
-<li><a href="../berlin/notbrunnen_hand_pumps.gpx">Straßenbrunnen für Karten-Apps</a> (GPX, 161 KB): für Organic Maps, OsmAnd und ähnliche Apps. © OpenStreetMap-Mitwirkende, ODbL.</li>
+<li><a href="../berlin/notbrunnen_hand_pumps.gpx">Straßenbrunnen für Karten-Apps</a> (GPX, 161 KB): für Organic Maps, OsmAnd und ähnliche Apps. © OpenStreetMap-Mitwirkende, ODbL.</li>
 <li><a href="../berlin/notbrunnen_osm.csv">Straßenbrunnen als Tabelle</a> (CSV): Export aus OpenStreetMap, November 2026.</li>
 <li><a href="../berlin/kat_leuchttuerme.csv">Katastrophenschutz-Leuchttürme als Tabelle</a> (CSV): die Liste des Berliner Senats mit Katastrophenschutz-Leuchttürmen und Infopunkten, November 2026.</li>
 </ul>
@@ -59,13 +62,13 @@ Hier findest du mehr, falls du tiefer einsteigen möchtest. Für die Grundlagen 
 <ul>
 <li><a href="../downloads/RIGHTS.md">Herkunft und Lizenz jeder Datei</a> (auf Englisch)</li>
 <li><a href="../berlin/LEAFLET-LICENSE.txt">Leaflet-Lizenz</a> (Leaflet ist die Software für die Karte)</li>
-<li><a href="../berlin/vendor/LICENSES.txt">Lizenzen von pdf-lib und html2canvas</a> (damit macht die Karte dein Blatt als PDF; auf Englisch)</li>
+<li><a href="../berlin/vendor/LICENSES.txt">Lizenzen von pdf-lib und html2canvas</a> (damit erstellt die Karte das PDF-Notfallblatt, auf Englisch)</li>
 </ul>
 
 </main>
 <footer class="site">
 <p>Zuletzt geprüft am 7. Dezember 2026. </p>
-<p class="count">Gemacht von Cian Hamilton und Moritz Pfau. Besuche werden anonym gezählt, ohne Cookies.</p>
+<p class="count">Erstellt von Cian Hamilton und Moritz Pfau. Besuche werden anonym gezählt, ohne Cookies.</p>
 </footer>
 <!-- count: written by build.py (COUNT_JS); edit it there -->
 <script>

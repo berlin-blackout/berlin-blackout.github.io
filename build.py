@@ -103,7 +103,7 @@ L10N = {
                      ["_numbers.md", "first-48-hours.md"])],
         "pack": "pack-de.txt", "zip": "berlin-blackout-offline-de.zip", "manifest": "berlin-blackout-offline-de-MANIFEST.txt",
         "manifest_head": "Berlin Blackout, Download fürs Handy, erstellt am {date}",
-        "switch": "English", "checked": "Zuletzt geprüft am {date}.", "count": "Besuche werden anonym gezählt, ohne Cookies.", "by": "Gemacht von Cian Hamilton und Moritz Pfau.", "more": "Mehr für Nerds", "online": "Online unter",
+        "switch": "English", "checked": "Zuletzt geprüft am {date}.", "count": "Besuche werden anonym gezählt, ohne Cookies.", "by": "Erstellt von Cian Hamilton und Moritz Pfau.", "more": "Mehr für Nerds", "online": "Online unter",
     },
 }
 
@@ -166,8 +166,8 @@ def is_local(target):
 
 def human_size(n):
     if n < 1e6:
-        return f"{max(1, round(n / 1e3))} KB"
-    return f"{n / 1e6:.1f} MB" if n < 10e6 else f"{round(n / 1e6)} MB"
+        return f"{max(1, round(n / 1e3))}\u00a0KB"
+    return f"{n / 1e6:.1f}\u00a0MB" if n < 10e6 else f"{round(n / 1e6)}\u00a0MB"
 
 
 def pack_files(lang="en"):
@@ -475,6 +475,8 @@ def build():
         files = pack_files(lang)
         stats = {"zip_url": zip_url(lang), "zip_size": human_size(zip_bytes([f for f in files if (ROOT / f[0]).is_file()])),
                  "app_size": human_size(app_bytes())}
+        if lang == "de":  # German decimal comma: 9,5 MB
+            stats = {k: (v.replace(".", ",") if k.endswith("_size") else v) for k, v in stats.items()}
         print_pages = L10N[lang]["print_pages"]
         checked = front_matter((CONTENT / lang / "index.md").read_text(encoding="utf-8"))[0]["checked"]
         for name, key in site_pages(lang):
