@@ -1,0 +1,3455 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.1100",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.41507405,
+     52.51717963
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "1100",
+    "wach_name": "Mitte",
+    "wach_typ": "FW + BehL",
+    "ff_nr": "",
+    "adresse": "Voltairestraße 2",
+    "plz": "10179",
+    "ortsteil": "Mitte",
+    "bezirk": "Mitte ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303871100105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "1",
+    "inspire_id": "FW_Mitte_LRW"
+   },
+   "bbox": [
+    13.41507405,
+    52.51717963,
+    13.41507405,
+    52.51717963
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.1110",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.38909675,
+     52.52650368
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "1110",
+    "wach_name": "Mitte",
+    "wach_typ": "RW + FF/JF",
+    "ff_nr": "",
+    "adresse": "Linienstraße 128-129",
+    "plz": "10115",
+    "ortsteil": "Mitte",
+    "bezirk": "Mitte ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303871110105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "1",
+    "inspire_id": "FF_Mitte"
+   },
+   "bbox": [
+    13.38909675,
+    52.52650368,
+    13.38909675,
+    52.52650368
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.1200",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.44399815,
+     52.5117153
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "1200",
+    "wach_name": "Friedrichshain",
+    "wach_typ": "FW + FF",
+    "ff_nr": "1201",
+    "adresse": "Rüdersdorfer Straße 56",
+    "plz": "10243",
+    "ortsteil": "Friedrichshain",
+    "bezirk": "Friedrichshain-Kreuzberg ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303871200105",
+    "telefon_ff": "0049303871200131",
+    "stand": "2026-11-30",
+    "eb_kurz": "1",
+    "inspire_id": "FF_Friedrichshain"
+   },
+   "bbox": [
+    13.44399815,
+    52.5117153,
+    13.44399815,
+    52.5117153
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.1204",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.44069066,
+     52.52458512
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "1204",
+    "wach_name": "Am Friedrichshain",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Landsberger Allee 49",
+    "plz": "10249",
+    "ortsteil": "Friedrichshain",
+    "bezirk": "Friedrichshain-Kreuzberg ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303871204105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "1/7",
+    "inspire_id": "RW_Am_Friedrichshain"
+   },
+   "bbox": [
+    13.44069066,
+    52.52458512,
+    13.44069066,
+    52.52458512
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.1300",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.40633366,
+     52.53980051
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "1300",
+    "wach_name": "Prenzlauer Berg",
+    "wach_typ": "FW",
+    "ff_nr": "",
+    "adresse": "Oderberger Straße 24-25",
+    "plz": "10435",
+    "ortsteil": "Prenzlauer Berg",
+    "bezirk": "Pankow ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303871300105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "FW_Prenzlauer_Berg"
+   },
+   "bbox": [
+    13.40633366,
+    52.53980051,
+    13.40633366,
+    52.53980051
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.1310",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.44074005,
+     52.54535014
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "1310",
+    "wach_name": "Schieritz/Prenzlauer Berg",
+    "wach_typ": "RW + FF/JF",
+    "ff_nr": "",
+    "adresse": "Schieritzstraße 24-26",
+    "plz": "10409",
+    "ortsteil": "Prenzlauer Berg",
+    "bezirk": "Pankow ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303871310105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "6",
+    "inspire_id": "FF_Prenzlauer_Berg"
+   },
+   "bbox": [
+    13.44074005,
+    52.54535014,
+    13.44074005,
+    52.54535014
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.1400",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.33394624,
+     52.52265053
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "1400",
+    "wach_name": "Moabit",
+    "wach_typ": "FW + FF",
+    "ff_nr": "1401",
+    "adresse": "Jagowstraße 31-34",
+    "plz": "10555",
+    "ortsteil": "Moabit",
+    "bezirk": "Mitte ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303871400105",
+    "telefon_ff": "0049303871400131",
+    "stand": "2026-11-30",
+    "eb_kurz": "1",
+    "inspire_id": "FF_Moabit"
+   },
+   "bbox": [
+    13.33394624,
+    52.52265053,
+    13.33394624,
+    52.52265053
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.1500",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.40333356,
+     52.49536488
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "1500",
+    "wach_name": "Urban",
+    "wach_typ": "FW + FF",
+    "ff_nr": "1501",
+    "adresse": "Wilmsstraße 19",
+    "plz": "10961",
+    "ortsteil": "Kreuzberg",
+    "bezirk": "Friedrichshain-Kreuzberg ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303871500105",
+    "telefon_ff": "0049303871500131",
+    "stand": "2026-11-30",
+    "eb_kurz": "1/7",
+    "inspire_id": "FF_Urban"
+   },
+   "bbox": [
+    13.40333356,
+    52.49536488,
+    13.40333356,
+    52.49536488
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.1600",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.42900455,
+     52.49850667
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "1600",
+    "wach_name": "Kreuzberg",
+    "wach_typ": "FW + FF",
+    "ff_nr": "1601",
+    "adresse": "Wiener Straße 64",
+    "plz": "10999",
+    "ortsteil": "Kreuzberg",
+    "bezirk": "Friedrichshain-Kreuzberg ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303871600105",
+    "telefon_ff": "0049303871600131",
+    "stand": "2026-11-30",
+    "eb_kurz": "1",
+    "inspire_id": "FF_Kreuzberg"
+   },
+   "bbox": [
+    13.42900455,
+    52.49850667,
+    13.42900455,
+    52.49850667
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.1700",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.36681058,
+     52.52149981
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "1700",
+    "wach_name": "Tiergarten",
+    "wach_typ": "FW",
+    "ff_nr": "",
+    "adresse": "Elisabeth-Abegg-Straße 2",
+    "plz": "10557",
+    "ortsteil": "Moabit",
+    "bezirk": "Mitte ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303871700105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "1",
+    "inspire_id": "FW_Tiergarten"
+   },
+   "bbox": [
+    13.36681058,
+    52.52149981,
+    13.36681058,
+    52.52149981
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.1704",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.3701619,
+     52.53448454
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "1704",
+    "wach_name": "Scharnhorststraße",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Scharnhorststraße 13",
+    "plz": "10115",
+    "ortsteil": "Mitte",
+    "bezirk": "Mitte ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303871704105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "1",
+    "inspire_id": "RW_Scharnhorststraße"
+   },
+   "bbox": [
+    13.3701619,
+    52.53448454,
+    13.3701619,
+    52.53448454
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.2100",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.35215386,
+     52.5538426
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "2100",
+    "wach_name": "Schillerpark",
+    "wach_typ": "FW",
+    "ff_nr": "",
+    "adresse": "Edinburgerstraße 7",
+    "plz": "13349",
+    "ortsteil": "Wedding",
+    "bezirk": "Mitte ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303872100105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "1",
+    "inspire_id": "FW_Schillerpark"
+   },
+   "bbox": [
+    13.35215386,
+    52.5538426,
+    13.35215386,
+    52.5538426
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.2104",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.343841,
+     52.54305754
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "2104",
+    "wach_name": "Virchow",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Seestr. 5  (Nordring 3)",
+    "plz": "13353",
+    "ortsteil": "Wedding",
+    "bezirk": "Mitte ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303872104105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "1",
+    "inspire_id": "RW_Virchow"
+   },
+   "bbox": [
+    13.343841,
+    52.54305754,
+    13.343841,
+    52.54305754
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.2200",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.3405784,
+     52.5872395
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "2200",
+    "wach_name": "Wittenau",
+    "wach_typ": "FW + FF/JF",
+    "ff_nr": "2201",
+    "adresse": "Rödernallee 55",
+    "plz": "13437",
+    "ortsteil": "Wittenau",
+    "bezirk": "Reinickendorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303872200105",
+    "telefon_ff": "0049303872200131",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "FF_Wittenau"
+   },
+   "bbox": [
+    13.3405784,
+    52.5872395,
+    13.3405784,
+    52.5872395
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.2300",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.30858092,
+     52.6153418
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "2300",
+    "wach_name": "Hermsdorf",
+    "wach_typ": "FW + FF/JF",
+    "ff_nr": "2301",
+    "adresse": "Heinsestraße 24",
+    "plz": "13467",
+    "ortsteil": "Hermsdorf",
+    "bezirk": "Reinickendorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303872300105",
+    "telefon_ff": "0049303872300131",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "FF_Hermsdorf"
+   },
+   "bbox": [
+    13.30858092,
+    52.6153418,
+    13.30858092,
+    52.6153418
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.2320",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.2932505,
+     52.64494474
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "2320",
+    "wach_name": "Frohnau",
+    "wach_typ": "RW + FF/JF",
+    "ff_nr": "",
+    "adresse": "Senheimer Str. 69",
+    "plz": "13465",
+    "ortsteil": "Frohnau",
+    "bezirk": "Reinickendorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303872320105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "FF_Frohnau"
+   },
+   "bbox": [
+    13.2932505,
+    52.64494474,
+    13.2932505,
+    52.64494474
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.2400",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.28651073,
+     52.58664373
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "2400",
+    "wach_name": "Tegel",
+    "wach_typ": "FW + FF",
+    "ff_nr": "2401",
+    "adresse": "Berliner Straße 16",
+    "plz": "13507",
+    "ortsteil": "Tegel",
+    "bezirk": "Reinickendorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303872400105",
+    "telefon_ff": "0049303872400131",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "FF_Tegel"
+   },
+   "bbox": [
+    13.28651073,
+    52.58664373,
+    13.28651073,
+    52.58664373
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.2402",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.2232852,
+     52.58358824
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "2402",
+    "wach_name": "Konradshöhe",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Baummardersteig 14",
+    "plz": "13505",
+    "ortsteil": "Konradshöhe",
+    "bezirk": "Reinickendorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303872402105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "RW_Konradshöhe"
+   },
+   "bbox": [
+    13.2232852,
+    52.58358824,
+    13.2232852,
+    52.58358824
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.2410",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.21084872,
+     52.60655522
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "2410",
+    "wach_name": "Heiligensee",
+    "wach_typ": "FF/JF",
+    "ff_nr": "",
+    "adresse": "Alt-Heiligensee 68",
+    "plz": "13503",
+    "ortsteil": "Heiligensee",
+    "bezirk": "Reinickendorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303872410105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "FF_Heiligensee"
+   },
+   "bbox": [
+    13.21084872,
+    52.60655522,
+    13.21084872,
+    52.60655522
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.2420",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.22917291,
+     52.57081433
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "2420",
+    "wach_name": "Tegelort",
+    "wach_typ": "FF/JF",
+    "ff_nr": "",
+    "adresse": "Friederikestraße 19",
+    "plz": "13505",
+    "ortsteil": "Konradshöhe",
+    "bezirk": "Reinickendorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303872420105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "FF_Tegelort"
+   },
+   "bbox": [
+    13.22917291,
+    52.57081433,
+    13.22917291,
+    52.57081433
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.2500",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.3698288,
+     52.54328287
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "2500",
+    "wach_name": "Wedding",
+    "wach_typ": "FW + FF/JF + LFW",
+    "ff_nr": "2501",
+    "adresse": "Reinickendorfer Straße 15a",
+    "plz": "13347",
+    "ortsteil": "Wedding",
+    "bezirk": "Mitte ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303872500105",
+    "telefon_ff": "0049303872500131",
+    "stand": "2026-11-30",
+    "eb_kurz": "1",
+    "inspire_id": "FF_Wedding"
+   },
+   "bbox": [
+    13.3698288,
+    52.54328287,
+    13.3698288,
+    52.54328287
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.2600",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.42869254,
+     52.58220387
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "2600",
+    "wach_name": "Pankow",
+    "wach_typ": "FW",
+    "ff_nr": "",
+    "adresse": "Pasewalker Straße 120",
+    "plz": "13127",
+    "ortsteil": "Pankow",
+    "bezirk": "Pankow ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303872600105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "FW_Pankow"
+   },
+   "bbox": [
+    13.42869254,
+    52.58220387,
+    13.42869254,
+    52.58220387
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.2604",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.4135554,
+     52.57193401
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "2604",
+    "wach_name": "Pankow Mitte",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Breite Straße 46-48",
+    "plz": "13187",
+    "ortsteil": "Pankow",
+    "bezirk": "Pankow ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303872604105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "RW_Pankow_Mitte"
+   },
+   "bbox": [
+    13.4135554,
+    52.57193401,
+    13.4135554,
+    52.57193401
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.2610",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.40724068,
+     52.58180317
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "2610",
+    "wach_name": "Niederschönhausen",
+    "wach_typ": "FF/JF",
+    "ff_nr": "",
+    "adresse": "Blankenburger Straße 19",
+    "plz": "13156",
+    "ortsteil": "Niederschönhausen",
+    "bezirk": "Pankow ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303872610105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "FF_Niederschönhausen"
+   },
+   "bbox": [
+    13.40724068,
+    52.58180317,
+    13.40724068,
+    52.58180317
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.2620",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.4351936,
+     52.60731386
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "2620",
+    "wach_name": "Buchholz",
+    "wach_typ": "FF/JF",
+    "ff_nr": "",
+    "adresse": "Gravensteinstraße 10",
+    "plz": "13127",
+    "ortsteil": "Französisch Buchholz",
+    "bezirk": "Pankow ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303872620105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "FF_Buchholz"
+   },
+   "bbox": [
+    13.4351936,
+    52.60731386,
+    13.4351936,
+    52.60731386
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.2630",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.38757177,
+     52.61790413
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "2630",
+    "wach_name": "Blankenfelde",
+    "wach_typ": "RW + FF/JF",
+    "ff_nr": "",
+    "adresse": "Hauptstraße 14",
+    "plz": "13159",
+    "ortsteil": "Blankenfelde",
+    "bezirk": "Pankow ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303872630105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "FF_Blankenfelde"
+   },
+   "bbox": [
+    13.38757177,
+    52.61790413,
+    13.38757177,
+    52.61790413
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.2640",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.36988507,
+     52.58567487
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "2640",
+    "wach_name": "Wilhelmsruh",
+    "wach_typ": "RW + FF/JF",
+    "ff_nr": "",
+    "adresse": "Edelweißstraße 35",
+    "plz": "13158",
+    "ortsteil": "Wilhelmsruh",
+    "bezirk": "Pankow ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303872640105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "FF_Wilhelmsruh"
+   },
+   "bbox": [
+    13.36988507,
+    52.58567487,
+    13.36988507,
+    52.58567487
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.2650",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.41569615,
+     52.57288012
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "2650",
+    "wach_name": "Pankow",
+    "wach_typ": "FF/JF",
+    "ff_nr": "",
+    "adresse": "Stiftsweg 1A",
+    "plz": "13187",
+    "ortsteil": "Pankow",
+    "bezirk": "Pankow ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303872650105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "FF_Pankow"
+   },
+   "bbox": [
+    13.41569615,
+    52.57288012,
+    13.41569615,
+    52.57288012
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.2704",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.50774769,
+     52.63164679
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "2704",
+    "wach_name": "Buch",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Schwanebecker Chaussee 50",
+    "plz": "13125",
+    "ortsteil": "Buch",
+    "bezirk": "Pankow ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303872704105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "RW_Buch"
+   },
+   "bbox": [
+    13.50774769,
+    52.63164679,
+    13.50774769,
+    52.63164679
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.2706",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.5106743,
+     52.62988645
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "2706",
+    "wach_name": "Klinikum Buch",
+    "wach_typ": "RTH",
+    "ff_nr": "",
+    "adresse": "Schwanebecker Chaussee 50, Heliport",
+    "plz": "13125",
+    "ortsteil": "Buch",
+    "bezirk": "Pankow ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303872706105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "2/7",
+    "inspire_id": "RTH_Klinikum_Buch"
+   },
+   "bbox": [
+    13.5106743,
+    52.62988645,
+    13.5106743,
+    52.62988645
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.2710",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.50230563,
+     52.63753378
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "2710",
+    "wach_name": "Buch",
+    "wach_typ": "FF/JF",
+    "ff_nr": "",
+    "adresse": "Pölnitzweg 3",
+    "plz": "13125",
+    "ortsteil": "Buch",
+    "bezirk": "Pankow ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303872710105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "FF_Buch"
+   },
+   "bbox": [
+    13.50230563,
+    52.63753378,
+    13.50230563,
+    52.63753378
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.2720",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.4825212,
+     52.61106826
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "2720",
+    "wach_name": "Karow",
+    "wach_typ": "RW + FF/JF",
+    "ff_nr": "",
+    "adresse": "Alt-Karow 10-11",
+    "plz": "13125",
+    "ortsteil": "Karow",
+    "bezirk": "Pankow ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303872720105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "FF_Karow"
+   },
+   "bbox": [
+    13.4825212,
+    52.61106826,
+    13.4825212,
+    52.61106826
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.3100",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.21037604,
+     52.54468902
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "3100",
+    "wach_name": "Spandau-Nord",
+    "wach_typ": "FW + FF",
+    "ff_nr": "3101",
+    "adresse": "Triftstraße 8",
+    "plz": "13585",
+    "ortsteil": "Spandau",
+    "bezirk": "Spandau ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303873100105",
+    "telefon_ff": "0049303873100131",
+    "stand": "2026-11-30",
+    "eb_kurz": "3",
+    "inspire_id": "FF_Spandau_Nord"
+   },
+   "bbox": [
+    13.21037604,
+    52.54468902,
+    13.21037604,
+    52.54468902
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.3103",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.2060339,
+     52.54877572
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "3103",
+    "wach_name": "Lynar",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Lynarstraße 12",
+    "plz": "13585",
+    "ortsteil": "Spandau",
+    "bezirk": "Spandau ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303873103105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "3",
+    "inspire_id": "RW_Lynar"
+   },
+   "bbox": [
+    13.2060339,
+    52.54877572,
+    13.2060339,
+    52.54877572
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.3104",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.15625261,
+     52.56279312
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "3104",
+    "wach_name": "Falkenhagener Feld",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Stadtrandstraße 555",
+    "plz": "13589",
+    "ortsteil": "Falkenhagener Feld",
+    "bezirk": "Spandau ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303873104105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "3",
+    "inspire_id": "RW_Falkenhagener_Feld"
+   },
+   "bbox": [
+    13.15625261,
+    52.56279312,
+    13.15625261,
+    52.56279312
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.3110",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.15085413,
+     52.54346216
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "3110",
+    "wach_name": "Staaken",
+    "wach_typ": "RW + FF/JF",
+    "ff_nr": "",
+    "adresse": "Hackbuschstraße 65",
+    "plz": "13591",
+    "ortsteil": "Staaken",
+    "bezirk": "Spandau ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303873110105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "3",
+    "inspire_id": "FF_Staaken"
+   },
+   "bbox": [
+    13.15085413,
+    52.54346216,
+    13.15085413,
+    52.54346216
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.3200",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.20426775,
+     52.52119038
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "3200",
+    "wach_name": "Spandau-Süd",
+    "wach_typ": "FW",
+    "ff_nr": "",
+    "adresse": "Betckestraße 13",
+    "plz": "13595",
+    "ortsteil": "Wilhelmstadt",
+    "bezirk": "Spandau ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303873200105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "3",
+    "inspire_id": "FW_Spandau_Sued"
+   },
+   "bbox": [
+    13.20426775,
+    52.52119038,
+    13.20426775,
+    52.52119038
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.3210",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.18035582,
+     52.48980533
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "3210",
+    "wach_name": "Gatow",
+    "wach_typ": "FF/JF",
+    "ff_nr": "",
+    "adresse": "Gatower Straße 333",
+    "plz": "14089",
+    "ortsteil": "Gatow",
+    "bezirk": "Spandau ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303873210105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "3",
+    "inspire_id": "FF_Gatow"
+   },
+   "bbox": [
+    13.18035582,
+    52.48980533,
+    13.18035582,
+    52.48980533
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.3220",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.1450166,
+     52.45498803
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "3220",
+    "wach_name": "Kladow",
+    "wach_typ": "RW + FF/JF",
+    "ff_nr": "",
+    "adresse": "Kladower Damm 367",
+    "plz": "14089",
+    "ortsteil": "Kladow",
+    "bezirk": "Spandau ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303873220105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "3",
+    "inspire_id": "FF_Kladow"
+   },
+   "bbox": [
+    13.1450166,
+    52.45498803,
+    13.1450166,
+    52.45498803
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.3300",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.29632533,
+     52.50896855
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "3300",
+    "wach_name": "Suarez",
+    "wach_typ": "FW + FF/JF + LFW",
+    "ff_nr": "3301",
+    "adresse": "Suarezstraße 9",
+    "plz": "14057",
+    "ortsteil": "Charlottenburg",
+    "bezirk": "Charlottenburg-Wilmersdorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303873300105",
+    "telefon_ff": "0049303873300131",
+    "stand": "2026-11-30",
+    "eb_kurz": "3",
+    "inspire_id": "FF_Suarez"
+   },
+   "bbox": [
+    13.29632533,
+    52.50896855,
+    13.29632533,
+    52.50896855
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.3304",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.27993286,
+     52.52075856
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "3304",
+    "wach_name": "Westend",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Spandauer Damm 130",
+    "plz": "14050",
+    "ortsteil": "Westend",
+    "bezirk": "Charlottenburg-Wilmersdorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303873304105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "1",
+    "inspire_id": "RW_Westend"
+   },
+   "bbox": [
+    13.27993286,
+    52.52075856,
+    13.27993286,
+    52.52075856
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.3400",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.32101611,
+     52.48763899
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "3400",
+    "wach_name": "Wilmersdorf",
+    "wach_typ": "FW + FF",
+    "ff_nr": "3401",
+    "adresse": "Gasteiner Straße 19-20",
+    "plz": "10717",
+    "ortsteil": "Wilmersdorf",
+    "bezirk": "Charlottenburg-Wilmersdorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303873400105",
+    "telefon_ff": "0049303873400131",
+    "stand": "2026-11-30",
+    "eb_kurz": "3",
+    "inspire_id": "FW_Wilmersdorf"
+   },
+   "bbox": [
+    13.32101611,
+    52.48763899,
+    13.32101611,
+    52.48763899
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.3404",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.29151225,
+     52.49150697
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "3404",
+    "wach_name": "Schmargendorf",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Caspar-Theyß-Strasse 32",
+    "plz": "14193",
+    "ortsteil": "Schmargendorf",
+    "bezirk": "Charlottenburg-Wilmersdorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303873404105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "3",
+    "inspire_id": "RW_Schmargendorf"
+   },
+   "bbox": [
+    13.29151225,
+    52.49150697,
+    13.29151225,
+    52.49150697
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.3490",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.32667956,
+     52.47414746
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "3490",
+    "wach_name": "Friedenau",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Görresstraße 11",
+    "plz": "12161",
+    "ortsteil": "Friedenau",
+    "bezirk": "Tempelhof-Schöneberg ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303873490105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "3",
+    "inspire_id": "RW_Friedenau"
+   },
+   "bbox": [
+    13.32667956,
+    52.47414746,
+    13.32667956,
+    52.47414746
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.3500",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.33278877,
+     52.50160238
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "3500",
+    "wach_name": "Ranke",
+    "wach_typ": "FW",
+    "ff_nr": "",
+    "adresse": "Rankestraße 10-12",
+    "plz": "10789",
+    "ortsteil": "Charlottenburg",
+    "bezirk": "Charlottenburg-Wilmersdorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303873500105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "3",
+    "inspire_id": "FW_Ranke"
+   },
+   "bbox": [
+    13.33278877,
+    52.50160238,
+    13.33278877,
+    52.50160238
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.3503",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.34477,
+     52.50642012
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "3503",
+    "wach_name": "Budapester",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Budapester Straße 15-19",
+    "plz": "10787",
+    "ortsteil": "Tiergarten",
+    "bezirk": "Mitte ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303873503105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "7",
+    "inspire_id": "RW_Budapester"
+   },
+   "bbox": [
+    13.34477,
+    52.50642012,
+    13.34477,
+    52.50642012
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.3504",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.36455709,
+     52.50332047
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "3504",
+    "wach_name": "Tiergarten-Süd",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Lützowstraße 24-26",
+    "plz": "10785",
+    "ortsteil": "Tiergarten",
+    "bezirk": "Mitte ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303873504105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "1",
+    "inspire_id": "RW_Tiergarten_Sued"
+   },
+   "bbox": [
+    13.36455709,
+    52.50332047,
+    13.36455709,
+    52.50332047
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.3600",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.28195008,
+     52.53261309
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "3600",
+    "wach_name": "Charlottenburg-Nord",
+    "wach_typ": "FW + TD",
+    "ff_nr": "3601",
+    "adresse": "Nikolaus-Groß-Weg 2",
+    "plz": "13627",
+    "ortsteil": "Charlottenburg-Nord",
+    "bezirk": "Charlottenburg-Wilmersdorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303873600105",
+    "telefon_ff": "0049303873600131",
+    "stand": "2026-11-30",
+    "eb_kurz": "3/7",
+    "inspire_id": "FW_Charlottenburg_Nord"
+   },
+   "bbox": [
+    13.28195008,
+    52.53261309,
+    13.28195008,
+    52.53261309
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.3608",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.2852054,
+     52.55181155
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "3608",
+    "wach_name": "TXL/Charlottenburg Nord",
+    "wach_typ": "FW + FF/JF",
+    "ff_nr": "",
+    "adresse": "Flughafen Tegel 1",
+    "plz": "13405",
+    "ortsteil": "Tegel",
+    "bezirk": "Reinickendorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303873608105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "3",
+    "inspire_id": "FF_Charlottenburg_Nord"
+   },
+   "bbox": [
+    13.2852054,
+    52.55181155,
+    13.2852054,
+    52.55181155
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.3690",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.24707006,
+     52.54409019
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "3690",
+    "wach_name": "Siemensstadt",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Paulsternstraße 34",
+    "plz": "13629",
+    "ortsteil": "Haselhorst",
+    "bezirk": "Spandau ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303873690105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "3/7",
+    "inspire_id": "RW_Siemensstadt"
+   },
+   "bbox": [
+    13.24707006,
+    52.54409019,
+    13.24707006,
+    52.54409019
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.4100",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.26563529,
+     52.43692884
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "4100",
+    "wach_name": "Zehlendorf",
+    "wach_typ": "FW + FF/JF",
+    "ff_nr": "4101",
+    "adresse": "Charlottenburger Straße 10-12",
+    "plz": "14169",
+    "ortsteil": "Zehlendorf",
+    "bezirk": "Steglitz-Zehlendorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303874100105",
+    "telefon_ff": "0049303874100131",
+    "stand": "2026-11-30",
+    "eb_kurz": "4",
+    "inspire_id": "FF_Zehlendorf"
+   },
+   "bbox": [
+    13.26563529,
+    52.43692884,
+    13.26563529,
+    52.43692884
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.4200",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.33039268,
+     52.45616892
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "4200",
+    "wach_name": "Steglitz",
+    "wach_typ": "FW",
+    "ff_nr": "",
+    "adresse": "Südendstraße 18 A",
+    "plz": "12169",
+    "ortsteil": "Steglitz",
+    "bezirk": "Steglitz-Zehlendorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303874200105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "4",
+    "inspire_id": "FW_Steglitz"
+   },
+   "bbox": [
+    13.33039268,
+    52.45616892,
+    13.33039268,
+    52.45616892
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.4206",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.32256261,
+     52.44141423
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "4206",
+    "wach_name": "Charité Campus Benjamin Franklin",
+    "wach_typ": "RTH",
+    "ff_nr": "",
+    "adresse": "Klingsorstraße 107",
+    "plz": "12203",
+    "ortsteil": "Lichterfelde",
+    "bezirk": "Steglitz-Zehlendorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303874206105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "4",
+    "inspire_id": "RTH_Charite_Campus_Benjamin_Franklin"
+   },
+   "bbox": [
+    13.32256261,
+    52.44141423,
+    13.32256261,
+    52.44141423
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.4300",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.38382216,
+     52.46710808
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "4300",
+    "wach_name": "Tempelhof",
+    "wach_typ": "FW",
+    "ff_nr": "",
+    "adresse": "Borussiastraße 16-17",
+    "plz": "12103",
+    "ortsteil": "Tempelhof",
+    "bezirk": "Tempelhof-Schöneberg ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303874300105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "4",
+    "inspire_id": "FW_Tempelhof"
+   },
+   "bbox": [
+    13.38382216,
+    52.46710808,
+    13.38382216,
+    52.46710808
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.4390",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.38064047,
+     52.44369947
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "4390",
+    "wach_name": "Mariendorf",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Rathausstraße 70",
+    "plz": "12105",
+    "ortsteil": "Mariendorf",
+    "bezirk": "Tempelhof-Schöneberg ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303874390105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "4/7",
+    "inspire_id": "RW_Mariendorf"
+   },
+   "bbox": [
+    13.38064047,
+    52.44369947,
+    13.38064047,
+    52.44369947
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.4400",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.35656852,
+     52.48472638
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "4400",
+    "wach_name": "Schöneberg",
+    "wach_typ": "FW + FF",
+    "ff_nr": "4401",
+    "adresse": "Feurigstraße 58",
+    "plz": "10827",
+    "ortsteil": "Schöneberg",
+    "bezirk": "Tempelhof-Schöneberg ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303874400105",
+    "telefon_ff": "0049303874400131",
+    "stand": "2026-11-30",
+    "eb_kurz": "4",
+    "inspire_id": "FW_Schöneberg"
+   },
+   "bbox": [
+    13.35656852,
+    52.48472638,
+    13.35656852,
+    52.48472638
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.4500",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.18499556,
+     52.4293003
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "4500",
+    "wach_name": "Wannsee",
+    "wach_typ": "FW",
+    "ff_nr": "",
+    "adresse": "Kronprinzessinnenweg 20",
+    "plz": "14109",
+    "ortsteil": "Nikolassee",
+    "bezirk": "Steglitz-Zehlendorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303874500105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "4",
+    "inspire_id": "FW_Wannsee"
+   },
+   "bbox": [
+    13.18499556,
+    52.4293003,
+    13.18499556,
+    52.4293003
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.4600",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.31516557,
+     52.42954666
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "4600",
+    "wach_name": "Lichterfelde",
+    "wach_typ": "FW + FF/JF",
+    "ff_nr": "4601",
+    "adresse": "Goethestraße 7",
+    "plz": "12207",
+    "ortsteil": "Lichterfelde",
+    "bezirk": "Steglitz-Zehlendorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303874600105",
+    "telefon_ff": "0049303874600131",
+    "stand": "2026-11-30",
+    "eb_kurz": "4",
+    "inspire_id": "FW_Lichterfelde"
+   },
+   "bbox": [
+    13.31516557,
+    52.42954666,
+    13.31516557,
+    52.42954666
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.4604",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.34776842,
+     52.42472981
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "4604",
+    "wach_name": "Lankwitz",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Gallwitzallee 125",
+    "plz": "12249",
+    "ortsteil": "Lankwitz",
+    "bezirk": "Steglitz-Zehlendorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303874604105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "4",
+    "inspire_id": "RW_Lankwitz"
+   },
+   "bbox": [
+    13.34776842,
+    52.42472981,
+    13.34776842,
+    52.42472981
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.4700",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.38007978,
+     52.42949554
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "4700",
+    "wach_name": "Marienfelde",
+    "wach_typ": "FW + FF",
+    "ff_nr": "4701",
+    "adresse": "Wilhelm-von-Siemens-Straße 15",
+    "plz": "12277",
+    "ortsteil": "Mariendorf",
+    "bezirk": "Tempelhof-Schöneberg ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303874700105",
+    "telefon_ff": "0049303874700131",
+    "stand": "2026-11-30",
+    "eb_kurz": "4",
+    "inspire_id": "FW_Marienfelde"
+   },
+   "bbox": [
+    13.38007978,
+    52.42949554,
+    13.38007978,
+    52.42949554
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.4710",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.41251002,
+     52.39257256
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "4710",
+    "wach_name": "Lichtenrade",
+    "wach_typ": "RW + FF/JF",
+    "ff_nr": "",
+    "adresse": "Im Domstift 22",
+    "plz": "12309",
+    "ortsteil": "Lichtenrade",
+    "bezirk": "Tempelhof-Schöneberg ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303874710105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "4",
+    "inspire_id": "FF_Lichtenrade"
+   },
+   "bbox": [
+    13.41251002,
+    52.39257256,
+    13.41251002,
+    52.39257256
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.4790",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.37932906,
+     52.40845844
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "4790",
+    "wach_name": "Marienfelde-Süd",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Nunsdorfer Ring 7-9",
+    "plz": "12277",
+    "ortsteil": "Marienfelde",
+    "bezirk": "Tempelhof-Schöneberg ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303874790105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "4",
+    "inspire_id": "RW_Marienfelde_Sued"
+   },
+   "bbox": [
+    13.37932906,
+    52.40845844,
+    13.37932906,
+    52.40845844
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.5100",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.43824872,
+     52.4689987
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "5100",
+    "wach_name": "Neukölln",
+    "wach_typ": "FW + FF",
+    "ff_nr": "5101",
+    "adresse": "Kirchhofstraße 20",
+    "plz": "12051",
+    "ortsteil": "Neukölln",
+    "bezirk": "Neukölln ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303875100105",
+    "telefon_ff": "0049303875100131",
+    "stand": "2026-11-30",
+    "eb_kurz": "5",
+    "inspire_id": "FW_Neukoelln"
+   },
+   "bbox": [
+    13.43824872,
+    52.4689987,
+    13.43824872,
+    52.4689987
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.5200",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.46850491,
+     52.43407977
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "5200",
+    "wach_name": "Buckow",
+    "wach_typ": "FW + LFW",
+    "ff_nr": "",
+    "adresse": "Johannisthaler Chaussee 222",
+    "plz": "12351",
+    "ortsteil": "Buckow",
+    "bezirk": "Neukölln ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303875200105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "5",
+    "inspire_id": "FW_Buckow"
+   },
+   "bbox": [
+    13.46850491,
+    52.43407977,
+    13.46850491,
+    52.43407977
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.5210",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.49666255,
+     52.41688332
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "5210",
+    "wach_name": "Rudow",
+    "wach_typ": "RW + FF/JF",
+    "ff_nr": "",
+    "adresse": "Alt-Rudow 67",
+    "plz": "12355",
+    "ortsteil": "Rudow",
+    "bezirk": "Neukölln ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303875210105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "5",
+    "inspire_id": "FF_Rudow"
+   },
+   "bbox": [
+    13.49666255,
+    52.41688332,
+    13.49666255,
+    52.41688332
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.5300",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.51039996,
+     52.45029019
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "5300",
+    "wach_name": "Treptow",
+    "wach_typ": "FW + FF/JF",
+    "ff_nr": "5301",
+    "adresse": "Groß-Berliner Damm 18",
+    "plz": "12487",
+    "ortsteil": "Johannisthal",
+    "bezirk": "Treptow-Köpenick ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303875300105",
+    "telefon_ff": "0049303875300131",
+    "stand": "2026-11-30",
+    "eb_kurz": "5",
+    "inspire_id": "FW_Treptow"
+   },
+   "bbox": [
+    13.51039996,
+    52.45029019,
+    13.51039996,
+    52.45029019
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.5304",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.57048045,
+     52.4054023
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "5304",
+    "wach_name": "Bohnsdorf",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Höhensteig 1",
+    "plz": "12526",
+    "ortsteil": "Bohnsdorf",
+    "bezirk": "Treptow-Köpenick ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303875304105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "5",
+    "inspire_id": "RW_Bohnsdorf"
+   },
+   "bbox": [
+    13.57048045,
+    52.4054023,
+    13.57048045,
+    52.4054023
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.5310",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.54991686,
+     52.43943622
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "5310",
+    "wach_name": "Adlershof",
+    "wach_typ": "FF/JF",
+    "ff_nr": "",
+    "adresse": "Selchowstraße 3-4",
+    "plz": "12489",
+    "ortsteil": "Adlershof",
+    "bezirk": "Treptow-Köpenick ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303875310105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "5",
+    "inspire_id": "FF_Adlershof"
+   },
+   "bbox": [
+    13.54991686,
+    52.43943622,
+    13.54991686,
+    52.43943622
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.5320",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.57405244,
+     52.40189305
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "5320",
+    "wach_name": "Bohnsdorf",
+    "wach_typ": "FF/JF",
+    "ff_nr": "",
+    "adresse": "Waltersdorfer Straße 107-108",
+    "plz": "12526",
+    "ortsteil": "Bohnsdorf",
+    "bezirk": "Treptow-Köpenick ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303875320105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "5",
+    "inspire_id": "FF_Bohnsdorf"
+   },
+   "bbox": [
+    13.57405244,
+    52.40189305,
+    13.57405244,
+    52.40189305
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.5330",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.52949382,
+     52.42406213
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "5330",
+    "wach_name": "Altglienicke",
+    "wach_typ": "RW + FF/JF",
+    "ff_nr": "",
+    "adresse": "Semmelweisstraße 83-87",
+    "plz": "12524",
+    "ortsteil": "Altglienicke",
+    "bezirk": "Treptow-Köpenick ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303875330105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "5",
+    "inspire_id": "FF_Altglienicke"
+   },
+   "bbox": [
+    13.52949382,
+    52.42406213,
+    13.52949382,
+    52.42406213
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.5340",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.51223789,
+     52.46437746
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "5340",
+    "wach_name": "Oberschöneweide",
+    "wach_typ": "FF/JF",
+    "ff_nr": "",
+    "adresse": "Siemensstraße 22",
+    "plz": "12459",
+    "ortsteil": "Oberschöneweide",
+    "bezirk": "Treptow-Köpenick ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303875340105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "5",
+    "inspire_id": "FF_Oberschoeneweide"
+   },
+   "bbox": [
+    13.51223789,
+    52.46437746,
+    13.51223789,
+    52.46437746
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.5390",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.54821784,
+     52.43216959
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "5390",
+    "wach_name": "Adlershof",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Anna-Seghers-Straße 171b",
+    "plz": "12489",
+    "ortsteil": "Adlershof",
+    "bezirk": "Treptow-Köpenick ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303875390105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "5",
+    "inspire_id": "RW_Adlershof"
+   },
+   "bbox": [
+    13.54821784,
+    52.43216959,
+    13.54821784,
+    52.43216959
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.5400",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.57892002,
+     52.44735021
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "5400",
+    "wach_name": "Köpenick",
+    "wach_typ": "FW + FF/JF",
+    "ff_nr": "5401",
+    "adresse": "Katzengraben 1",
+    "plz": "12555",
+    "ortsteil": "Köpenick",
+    "bezirk": "Treptow-Köpenick ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303875400105",
+    "telefon_ff": "0049303875400131",
+    "stand": "2026-11-30",
+    "eb_kurz": "5",
+    "inspire_id": "FW_Köpenick"
+   },
+   "bbox": [
+    13.57892002,
+    52.44735021,
+    13.57892002,
+    52.44735021
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.5404",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.59804364,
+     52.44102037
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "5404",
+    "wach_name": "Salvador-Allende",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Salvador-Allende-Straße 2-8",
+    "plz": "12559",
+    "ortsteil": "Köpenick",
+    "bezirk": "Treptow-Köpenick ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303875404105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "5",
+    "inspire_id": "RW_Salvador_Allende"
+   },
+   "bbox": [
+    13.59804364,
+    52.44102037,
+    13.59804364,
+    52.44102037
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.5410",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.62611681,
+     52.44679029
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "5410",
+    "wach_name": "Friedrichshagen",
+    "wach_typ": "RW + FF/JF",
+    "ff_nr": "",
+    "adresse": "Müggelseedamm 178",
+    "plz": "12587",
+    "ortsteil": "Friedrichshagen",
+    "bezirk": "Treptow-Köpenick ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303875410105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "5",
+    "inspire_id": "FF_Friedrichshagen"
+   },
+   "bbox": [
+    13.62611681,
+    52.44679029,
+    13.62611681,
+    52.44679029
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.5430",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.71637851,
+     52.43677673
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "5430",
+    "wach_name": "Wilhelmshagen",
+    "wach_typ": "FF/JF",
+    "ff_nr": "",
+    "adresse": "Frankenbergstraße 23",
+    "plz": "12589",
+    "ortsteil": "Rahnsdorf",
+    "bezirk": "Treptow-Köpenick ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303875430105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "5",
+    "inspire_id": "FF_Wilhelmshagen"
+   },
+   "bbox": [
+    13.71637851,
+    52.43677673,
+    13.71637851,
+    52.43677673
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.5440",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.66427498,
+     52.41070493
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "5440",
+    "wach_name": "Müggelheim",
+    "wach_typ": "FF/JF",
+    "ff_nr": "",
+    "adresse": "Krampenburger Weg 1",
+    "plz": "12559",
+    "ortsteil": "Müggelheim",
+    "bezirk": "Treptow-Köpenick ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303875440105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "5",
+    "inspire_id": "FF_Mueggelheim"
+   },
+   "bbox": [
+    13.66427498,
+    52.41070493,
+    13.66427498,
+    52.41070493
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.5450",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.643614,
+     52.37847404
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "5450",
+    "wach_name": "Schmöckwitz",
+    "wach_typ": "FF/JF",
+    "ff_nr": "",
+    "adresse": "Godbersenstraße 31",
+    "plz": "12527",
+    "ortsteil": "Schmöckwitz",
+    "bezirk": "Treptow-Köpenick ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303875450105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "5",
+    "inspire_id": "FF_Schmoeckwitz"
+   },
+   "bbox": [
+    13.643614,
+    52.37847404,
+    13.643614,
+    52.37847404
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.5460",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.64560321,
+     52.34703902
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "5460",
+    "wach_name": "Rauchfangswerder",
+    "wach_typ": "FF/JF",
+    "ff_nr": "",
+    "adresse": "Schmöckwitzer Damm 60",
+    "plz": "12527",
+    "ortsteil": "Schmöckwitz",
+    "bezirk": "Treptow-Köpenick ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303875460105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "5",
+    "inspire_id": "FF_Rauchfangswerder"
+   },
+   "bbox": [
+    13.64560321,
+    52.34703902,
+    13.64560321,
+    52.34703902
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.5470",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.57903303,
+     52.42235315
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "5470",
+    "wach_name": "Grünau",
+    "wach_typ": "FF/JF",
+    "ff_nr": "",
+    "adresse": "Schlierseestraße 10",
+    "plz": "12527",
+    "ortsteil": "Grünau",
+    "bezirk": "Treptow-Köpenick ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303875470105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "5",
+    "inspire_id": "FF_Grünau"
+   },
+   "bbox": [
+    13.57903303,
+    52.42235315,
+    13.57903303,
+    52.42235315
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.5490",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.68977921,
+     52.43922784
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "5490",
+    "wach_name": "Rahnsdorf",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Mühlenweg 8",
+    "plz": "12589",
+    "ortsteil": "Rahnsdorf",
+    "bezirk": "Treptow-Köpenick ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303875490105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "5",
+    "inspire_id": "RW_Rahnsdorf"
+   },
+   "bbox": [
+    13.68977921,
+    52.43922784,
+    13.68977921,
+    52.43922784
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.6100",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.5371054,
+     52.53496173
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "6100",
+    "wach_name": "Marzahn",
+    "wach_typ": "FW + TD",
+    "ff_nr": "",
+    "adresse": "Märkische Allee 181",
+    "plz": "12681",
+    "ortsteil": "Marzahn",
+    "bezirk": "Marzahn-Hellersdorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303876100105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "6",
+    "inspire_id": "FW_Marzahn"
+   },
+   "bbox": [
+    13.5371054,
+    52.53496173,
+    13.5371054,
+    52.53496173
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.6106",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.56832726,
+     52.51897482
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "6106",
+    "wach_name": "Unfallkrankenhaus Berlin",
+    "wach_typ": "RW + ITH",
+    "ff_nr": "",
+    "adresse": "Warener Straße 7",
+    "plz": "12683",
+    "ortsteil": "Biesdorf",
+    "bezirk": "Marzahn-Hellersdorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303876106105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "6/7",
+    "inspire_id": "RW_Unfallkrankenhaus_Berlin"
+   },
+   "bbox": [
+    13.56832726,
+    52.51897482,
+    13.56832726,
+    52.51897482
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.6110",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.56231022,
+     52.54175795
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "6110",
+    "wach_name": "Marzahn",
+    "wach_typ": "RW + FF/JF",
+    "ff_nr": "",
+    "adresse": "Blenheimstraße 67",
+    "plz": "12685",
+    "ortsteil": "Marzahn",
+    "bezirk": "Marzahn-Hellersdorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303876110105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "6",
+    "inspire_id": "FF_Marzahn"
+   },
+   "bbox": [
+    13.56231022,
+    52.54175795,
+    13.56231022,
+    52.54175795
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.6120",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.55630959,
+     52.50911953
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "6120",
+    "wach_name": "Biesdorf",
+    "wach_typ": "RW + FF/JF",
+    "ff_nr": "",
+    "adresse": "Alt-Biesdorf 58",
+    "plz": "12683",
+    "ortsteil": "Biesdorf",
+    "bezirk": "Marzahn-Hellersdorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303876120105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "6",
+    "inspire_id": "FF_Biesdorf"
+   },
+   "bbox": [
+    13.55630959,
+    52.50911953,
+    13.55630959,
+    52.50911953
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.6200",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.58278347,
+     52.52570624
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "6200",
+    "wach_name": "Hellersdorf",
+    "wach_typ": "FW",
+    "ff_nr": "",
+    "adresse": "Kummerower Ring 80",
+    "plz": "12621",
+    "ortsteil": "Hellersdorf",
+    "bezirk": "Marzahn-Hellersdorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303876200105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "6",
+    "inspire_id": "FW_Hellersdorf"
+   },
+   "bbox": [
+    13.58278347,
+    52.52570624,
+    13.58278347,
+    52.52570624
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.6204",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.59389979,
+     52.50818401
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "6204",
+    "wach_name": "Kaulsdorf",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Myslowitzer Straße 45",
+    "plz": "12621",
+    "ortsteil": "Kaulsdorf",
+    "bezirk": "Marzahn-Hellersdorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303876204105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "6",
+    "inspire_id": "RW_Kaulsdorf"
+   },
+   "bbox": [
+    13.59389979,
+    52.50818401,
+    13.59389979,
+    52.50818401
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.6210",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.5882588,
+     52.50688134
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "6210",
+    "wach_name": "Kaulsdorf",
+    "wach_typ": "FF/JF",
+    "ff_nr": "",
+    "adresse": "Mädewalder Weg 21",
+    "plz": "12621",
+    "ortsteil": "Kaulsdorf",
+    "bezirk": "Marzahn-Hellersdorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303876210105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "6",
+    "inspire_id": "FF_Kaulsdorf"
+   },
+   "bbox": [
+    13.5882588,
+    52.50688134,
+    13.5882588,
+    52.50688134
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.6220",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.61547771,
+     52.51173245
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "6220",
+    "wach_name": "Mahlsdorf",
+    "wach_typ": "FF/JF",
+    "ff_nr": "",
+    "adresse": "Donizettistraße 4",
+    "plz": "12623",
+    "ortsteil": "Mahlsdorf",
+    "bezirk": "Marzahn-Hellersdorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303876220105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "6",
+    "inspire_id": "FF_Mahlsdorf"
+   },
+   "bbox": [
+    13.61547771,
+    52.51173245,
+    13.61547771,
+    52.51173245
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.6230",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.58988029,
+     52.52993779
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "6230",
+    "wach_name": "Hellersdorf",
+    "wach_typ": "FF/JF",
+    "ff_nr": "",
+    "adresse": "Hellersdorfer Straße 147",
+    "plz": "12619",
+    "ortsteil": "Hellersdorf",
+    "bezirk": "Marzahn-Hellersdorf ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303876230105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "6",
+    "inspire_id": "FF_Hellersdorf"
+   },
+   "bbox": [
+    13.58988029,
+    52.52993779,
+    13.58988029,
+    52.52993779
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.6300",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.45947817,
+     52.55646701
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "6300",
+    "wach_name": "Weißensee",
+    "wach_typ": "FW + FF/JF",
+    "ff_nr": "6301",
+    "adresse": "Parkstraße 38-39",
+    "plz": "13086",
+    "ortsteil": "Weißensee",
+    "bezirk": "Pankow ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303876300105",
+    "telefon_ff": "0049303876300131",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "FW_Weißensee"
+   },
+   "bbox": [
+    13.45947817,
+    52.55646701,
+    13.45947817,
+    52.55646701
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.6310",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.50774002,
+     52.54567013
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "6310",
+    "wach_name": "Hohenschönhausen",
+    "wach_typ": "RW + FF/JF",
+    "ff_nr": "",
+    "adresse": "Ferdinand-Schultze-Straße 128 - 132",
+    "plz": "13055",
+    "ortsteil": "Alt-Hohenschönhausen",
+    "bezirk": "Lichtenberg",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303876310105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "6",
+    "inspire_id": "FF_Hohenschoenhausen"
+   },
+   "bbox": [
+    13.50774002,
+    52.54567013,
+    13.50774002,
+    52.54567013
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.6320",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.54598826,
+     52.56941567
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "6320",
+    "wach_name": "Falkenberg",
+    "wach_typ": "RW + FF/JF",
+    "ff_nr": "",
+    "adresse": "Hausvaterweg 16",
+    "plz": "13057",
+    "ortsteil": "Falkenberg",
+    "bezirk": "Lichtenberg",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303876320105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "FF_Falkenberg"
+   },
+   "bbox": [
+    13.54598826,
+    52.56941567,
+    13.54598826,
+    52.56941567
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.6330",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.51602094,
+     52.57467958
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "6330",
+    "wach_name": "Wartenberg",
+    "wach_typ": "RW + FF/JF",
+    "ff_nr": "",
+    "adresse": "Dorfstraße 4",
+    "plz": "13059",
+    "ortsteil": "Wartenberg",
+    "bezirk": "Lichtenberg",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303876330105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "FF_Wartenberg"
+   },
+   "bbox": [
+    13.51602094,
+    52.57467958,
+    13.51602094,
+    52.57467958
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.6360",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.45219999,
+     52.59295508
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "6360",
+    "wach_name": "Blankenburg",
+    "wach_typ": "FF/JF",
+    "ff_nr": "",
+    "adresse": "Alt-Blankenburg 9",
+    "plz": "13129",
+    "ortsteil": "Blankenburg",
+    "bezirk": "Pankow ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303876360105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "FF_Blankenburg"
+   },
+   "bbox": [
+    13.45219999,
+    52.59295508,
+    13.45219999,
+    52.59295508
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.6370",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.4376681,
+     52.5713901
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "6370",
+    "wach_name": "Heinersdorf",
+    "wach_typ": "FF/JF",
+    "ff_nr": "",
+    "adresse": "Romain-Rolland-Straße 105,107",
+    "plz": "13089",
+    "ortsteil": "Heinersdorf",
+    "bezirk": "Pankow ",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303876370105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "2",
+    "inspire_id": "FF_Heinersdorf"
+   },
+   "bbox": [
+    13.4376681,
+    52.5713901,
+    13.4376681,
+    52.5713901
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.6400",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.49283639,
+     52.52302254
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "6400",
+    "wach_name": "Lichtenberg",
+    "wach_typ": "FW + FF/JF",
+    "ff_nr": "6401",
+    "adresse": "Josef-Orlopp-Straße 69",
+    "plz": "10365",
+    "ortsteil": "Lichtenberg",
+    "bezirk": "Lichtenberg",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303876400105",
+    "telefon_ff": "0049303876400131",
+    "stand": "2026-11-30",
+    "eb_kurz": "6",
+    "inspire_id": "FW_Lichtenberg"
+   },
+   "bbox": [
+    13.49283639,
+    52.52302254,
+    13.49283639,
+    52.52302254
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.6407",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.49467606,
+     52.51433218
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "6407",
+    "wach_name": "Sana Klinikum Lichtenberg",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Siegfriedstraße 210A",
+    "plz": "10365",
+    "ortsteil": "Lichtenberg",
+    "bezirk": "Lichtenberg",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303876407105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "6",
+    "inspire_id": "RW_Sana_Klinikum_Lichtenberg"
+   },
+   "bbox": [
+    13.49467606,
+    52.51433218,
+    13.49467606,
+    52.51433218
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.6490",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.48254206,
+     52.50211172
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "6490",
+    "wach_name": "Rummelsburg",
+    "wach_typ": "RW",
+    "ff_nr": "",
+    "adresse": "Nöldnerstraße 36",
+    "plz": "10317",
+    "ortsteil": "Rummelsburg",
+    "bezirk": "Lichtenberg",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303876490105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "6",
+    "inspire_id": "RW_Rummelsburg"
+   },
+   "bbox": [
+    13.48254206,
+    52.50211172,
+    13.48254206,
+    52.50211172
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.6500",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.52086202,
+     52.48415399
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "6500",
+    "wach_name": "Karlshorst",
+    "wach_typ": "FW + FF/JF",
+    "ff_nr": "6501",
+    "adresse": "Dönhoffstraße 31",
+    "plz": "10318",
+    "ortsteil": "Karlshorst",
+    "bezirk": "Lichtenberg",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303876500105",
+    "telefon_ff": "0049303876500131",
+    "stand": "2026-11-30",
+    "eb_kurz": "6",
+    "inspire_id": "FW_Karlshorst"
+   },
+   "bbox": [
+    13.52086202,
+    52.48415399,
+    13.52086202,
+    52.48415399
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_feuerwehr_standorte.6600",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.5205788,
+     52.56163584
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "wach_nr": "6600",
+    "wach_name": "Hohenschönhausen",
+    "wach_typ": "FW + LFW",
+    "ff_nr": "",
+    "adresse": "Pablo-Picasso-Straße 34",
+    "plz": "13057",
+    "ortsteil": "Neu-Hohenschönhausen",
+    "bezirk": "Lichtenberg",
+    "stadt": "Berlin",
+    "telefon_bf": "0049303876600105",
+    "telefon_ff": "",
+    "stand": "2026-11-30",
+    "eb_kurz": "6",
+    "inspire_id": "FW_Hohenschönhausen"
+   },
+   "bbox": [
+    13.5205788,
+    52.56163584,
+    13.5205788,
+    52.56163584
+   ]
+  }
+ ],
+ "totalFeatures": 101,
+ "numberMatched": 101,
+ "numberReturned": 101,
+ "timeStamp": "2027-01-02T15:29:54.538Z",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::4326"
+  }
+ },
+ "bbox": [
+  13.1450166,
+  52.34703902,
+  13.71637851,
+  52.64494474
+ ]
+}

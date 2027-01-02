@@ -32,3 +32,8 @@ python3 build.py pack dist  # both downloads for phones and their checksum lists
 - The workflow `.github/workflows/offline-pack.yml` rebuilds both zips on every push to `main` and uploads them to the `offline-pack` release.
 
 The earlier generator (`outage_guide.py`, with its offline-library downloader) is in the git history.
+
+## Data and licences
+
+- Fire stations, police stations and the cool rooms layer come from the State of Berlin's open data: `python3 tools/official_layers.py fetch` saves dated snapshots in `tools/official/`, `apply` writes them into the map (then `python3 build.py`). Only staffed places go in: the professional fire stations and the police section stations; see the script's docstring. Everything else in the map is from OpenStreetMap or the Senate's Kat-Leuchtturm list.
+- Code: MIT. Own texts and graphics: CC BY 4.0. Map data and third-party files keep their own licences. Details in `LICENSE`.

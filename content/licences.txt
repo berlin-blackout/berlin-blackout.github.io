@@ -7,6 +7,9 @@ Print them and pass them on freely.
 The map uses OpenStreetMap data, (c) OpenStreetMap contributors, available under the
 Open Database License (ODbL): https://www.openstreetmap.org/copyright
 The emergency centres come from the Berlin Senate's public list (November 2026).
+Fire stations, police stations and cool rooms: Land Berlin, daten.berlin.de (Berliner Feuerwehr;
+Polizei Berlin; Senate health department),
+Data licence Germany - Zero - Version 2.0 (dl-de/zero-2.0), January 2027.
 The map is drawn with Leaflet; its licence is in leaflet-licence.txt in this folder.
 
 The US guides (CDC, FEMA, FDA, FoodSafety.gov) are public works, and the bucket toilet flyer

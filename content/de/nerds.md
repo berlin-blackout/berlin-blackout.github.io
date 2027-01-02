@@ -38,6 +38,7 @@ Installier die kostenlose [Kiwix-App](src:kiwix-apps) und lade in der App oder �
 - [Straßenbrunnen für Karten-Apps](src:pumps-gpx) (GPX, {{size:berlin/notbrunnen_hand_pumps.gpx}}): für Organic Maps, OsmAnd und ähnliche Apps. © OpenStreetMap-Mitwirkende, ODbL.
 - [Straßenbrunnen als Tabelle](src:pumps-csv) (CSV): Export aus OpenStreetMap, November 2026.
 - [Katastrophenschutz-Leuchttürme als Tabelle](src:kat-csv) (CSV): die Liste des Berliner Senats mit Katastrophenschutz-Leuchttürmen und Infopunkten, November 2026.
+- Feuerwachen und Polizeiabschnitte kommen aus den offenen Daten des Landes Berlin ([daten.berlin.de](https://daten.berlin.de)): die 37 ständig besetzten Feuerwachen der Berliner Feuerwehr und die 37 Abschnitte der Polizei Berlin, alle rund um die Uhr geöffnet. Die Wachen der Freiwilligen Feuerwehr sind eine eigene Ebene, zuerst ausgeschaltet und nie auf dem Notfallblatt, weil dort erst jemand ist, wenn die Freiwilligen alarmiert sind. Rettungswachen fehlen mit Absicht. Außerdem zeigt die Karte die Kühlen Räume des Landes für Sommerhitze (eine Ebene, die zuerst ausgeschaltet ist; sie öffnen nur in der Hitzesaison).
 
 ## Lizenzen {#lizenzen}
 

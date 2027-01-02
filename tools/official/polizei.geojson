@@ -1,0 +1,1094 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_11",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.28905683,
+     52.58246004
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_11",
+    "langbezeichnung": "Direktion 1, Abschnitt 11",
+    "strasse": "Berliner Str.",
+    "hausnummer": "35",
+    "postleitzahl": "13507",
+    "ortsteil": "Reinickendorf",
+    "telefon": "+49 (0)30 4664 111700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.28905683,
+    52.58246004,
+    13.28905683,
+    52.58246004
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_12",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.325833,
+     52.5872501
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_12",
+    "langbezeichnung": "Direktion 1, Abschnitt 12",
+    "strasse": "Am Nordgraben",
+    "hausnummer": "6",
+    "postleitzahl": "13437",
+    "ortsteil": "Reinickendorf",
+    "telefon": "+49 (0)30 4664 112700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.325833,
+    52.5872501,
+    13.325833,
+    52.5872501
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_13",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.41504989,
+     52.56978457
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_13",
+    "langbezeichnung": "Direktion 1, Abschnitt 13",
+    "strasse": "Hadlichstr.",
+    "hausnummer": "37",
+    "postleitzahl": "13187",
+    "ortsteil": "Pankow",
+    "telefon": "+49 (0)30 4664 113700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.41504989,
+    52.56978457,
+    13.41504989,
+    52.56978457
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_14",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.46711425,
+     52.5572221
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_14",
+    "langbezeichnung": "Direktion 1, Abschnitt 14",
+    "strasse": "Berliner Allee",
+    "hausnummer": "210",
+    "postleitzahl": "13088",
+    "ortsteil": "Weißensee",
+    "telefon": "+49 (0)30 4664 114700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.46711425,
+    52.5572221,
+    13.46711425,
+    52.5572221
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_15",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.40655194,
+     52.54084144
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_15",
+    "langbezeichnung": "Direktion 1, Abschnitt 15",
+    "strasse": "Eberswalder Str.",
+    "hausnummer": "6-9",
+    "postleitzahl": "10437",
+    "ortsteil": "Pankow-Prenzlauer Berg",
+    "telefon": "+49 (0)30 4664 115700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.40655194,
+    52.54084144,
+    13.40655194,
+    52.54084144
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_16",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.45212209,
+     52.53787092
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_16",
+    "langbezeichnung": "Direktion 1, Abschnitt 16",
+    "strasse": "Storkower Str.",
+    "hausnummer": "101",
+    "postleitzahl": "10407",
+    "ortsteil": "Prenzlauer Berg",
+    "telefon": "+49 (0)30 4664 116700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.45212209,
+    52.53787092,
+    13.45212209,
+    52.53787092
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_17",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.36057894,
+     52.55333723
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_17",
+    "langbezeichnung": "Direktion 1, Abschnitt 17",
+    "strasse": "Oudenarder Str.",
+    "hausnummer": "16",
+    "postleitzahl": "13347",
+    "ortsteil": "Wedding",
+    "telefon": "+49 (0)30 4664 117700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.36057894,
+    52.55333723,
+    13.36057894,
+    52.55333723
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_18",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.37555704,
+     52.54835544
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_18",
+    "langbezeichnung": "Direktion 1, Abschnitt 18",
+    "strasse": "Pankstr.",
+    "hausnummer": "29",
+    "postleitzahl": "13357",
+    "ortsteil": "Wedding",
+    "telefon": "+49 (0)30 4664 118700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.37555704,
+    52.54835544,
+    13.37555704,
+    52.54835544
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_21",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.19985178,
+     52.53916249
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_21",
+    "langbezeichnung": "Direktion 2, Abschnitt 21",
+    "strasse": "Moritzstr.",
+    "hausnummer": "10",
+    "postleitzahl": "13597",
+    "ortsteil": "Spandau",
+    "telefon": "+49 (0)30 4664 221700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.19985178,
+    52.53916249,
+    13.19985178,
+    52.53916249
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_22",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.22717557,
+     52.52797964
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_22",
+    "langbezeichnung": "Direktion 2, Abschnitt 22",
+    "strasse": "Charlottenburger Chaussee",
+    "hausnummer": "75",
+    "postleitzahl": "13597",
+    "ortsteil": "Spandau",
+    "telefon": "+49 (0)30 4664 222700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.22717557,
+    52.52797964,
+    13.22717557,
+    52.52797964
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_23",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.18794967,
+     52.52221515
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_23",
+    "langbezeichnung": "Direktion 2, Abschnitt 23",
+    "strasse": "Schmidt-Knobelsdorf-Str.",
+    "hausnummer": "27",
+    "postleitzahl": "13581",
+    "ortsteil": "Spandau",
+    "telefon": "+49 (0)30 4664 223700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.18794967,
+    52.52221515,
+    13.18794967,
+    52.52221515
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_24",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.29542183,
+     52.51109771
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_24",
+    "langbezeichnung": "Direktion 2, Abschnitt 24",
+    "strasse": "Kaiserdamm",
+    "hausnummer": "1",
+    "postleitzahl": "14057",
+    "ortsteil": "Charlottenburg",
+    "telefon": "+49 (0)30 4664 224700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.29542183,
+    52.51109771,
+    13.29542183,
+    52.51109771
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_25",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.31896651,
+     52.51214079
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_25",
+    "langbezeichnung": "Direktion 2, Abschnitt 25",
+    "strasse": "Bismarckstr.",
+    "hausnummer": "111",
+    "postleitzahl": "10625",
+    "ortsteil": "Charlottenburg",
+    "telefon": "+49 (0)30 4664 225700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.31896651,
+    52.51214079,
+    13.31896651,
+    52.51214079
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_26",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.30540224,
+     52.4856481
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_26",
+    "langbezeichnung": "Direktion 2, Abschnitt 26",
+    "strasse": "Rudolstädter Str.",
+    "hausnummer": "81",
+    "postleitzahl": "10713",
+    "ortsteil": "Wilmersdorf",
+    "telefon": "+49 (0)30 4664 226700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.30540224,
+    52.4856481,
+    13.30540224,
+    52.4856481
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_27",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.3533298,
+     52.5336132
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_27",
+    "langbezeichnung": "Direktion 2, Abschnitt 27",
+    "strasse": "Perleberger Str.",
+    "hausnummer": "61a",
+    "postleitzahl": "10559",
+    "ortsteil": "Tiergarten",
+    "telefon": "+49 (0)30 4664 227700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.3533298,
+    52.5336132,
+    13.3533298,
+    52.5336132
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_28",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.36601267,
+     52.52207607
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_28",
+    "langbezeichnung": "Direktion 2, Abschnitt 28",
+    "strasse": "Alt-Moabit",
+    "hausnummer": "145",
+    "postleitzahl": "10557",
+    "ortsteil": "Tiergarten",
+    "telefon": "+49 (0)30 4664 228700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.36601267,
+    52.52207607,
+    13.36601267,
+    52.52207607
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_31",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.51542304,
+     52.56659632
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_31",
+    "langbezeichnung": "Direktion 3, Abschnitt 31",
+    "strasse": "Pablo-Picasso-Str.",
+    "hausnummer": "2",
+    "postleitzahl": "13057",
+    "ortsteil": "Hohenschönhausen",
+    "telefon": "+49 (0)30 4664 661700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.51542304,
+    52.56659632,
+    13.51542304,
+    52.56659632
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_32",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.56208059,
+     52.52905824
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_32",
+    "langbezeichnung": "Direktion 3, Abschnitt 32",
+    "strasse": "Cecilienstr.",
+    "hausnummer": "92",
+    "postleitzahl": "12683",
+    "ortsteil": "Marzahn-Hellersdorf",
+    "telefon": "+49 (0)30 4664 662700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.56208059,
+    52.52905824,
+    13.56208059,
+    52.52905824
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_33",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.59153247,
+     52.51491678
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_33",
+    "langbezeichnung": "Direktion 3, Abschnitt 33",
+    "strasse": "Heinrich-Grüber-Str.",
+    "hausnummer": "35",
+    "postleitzahl": "12621",
+    "ortsteil": "Hellersdorf",
+    "telefon": "+49 (0)30 4664 663700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.59153247,
+    52.51491678,
+    13.59153247,
+    52.51491678
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_34",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.48452883,
+     52.50200388
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_34",
+    "langbezeichnung": "Direktion 3, Abschnitt 34",
+    "strasse": "Nöldnerstr.",
+    "hausnummer": "35",
+    "postleitzahl": "10317",
+    "ortsteil": "Lichtenberg",
+    "telefon": "+49 (0)30 4664 664700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.48452883,
+    52.50200388,
+    13.48452883,
+    52.50200388
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_35",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.50871834,
+     52.44340157
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_35",
+    "langbezeichnung": "Direktion 3, Abschnitt 35",
+    "strasse": "Segelfliegerdamm",
+    "hausnummer": "42",
+    "postleitzahl": "12487",
+    "ortsteil": "Treptow",
+    "telefon": "+49 (0)30 4664 665700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.50871834,
+    52.44340157,
+    13.50871834,
+    52.44340157
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_36",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.57970748,
+     52.44239955
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_36",
+    "langbezeichnung": "Direktion 3, Abschnitt 36",
+    "strasse": "Karlstr.",
+    "hausnummer": "8",
+    "postleitzahl": "12557",
+    "ortsteil": "Treptow-Köpenick",
+    "telefon": "+49 (0)30 4664 666700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.57970748,
+    52.44239955,
+    13.57970748,
+    52.44239955
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_41",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.34723407,
+     52.48864795
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_41",
+    "langbezeichnung": "Direktion 4, Abschnitt 41",
+    "strasse": "Gothaer Str.",
+    "hausnummer": "19",
+    "postleitzahl": "10823",
+    "ortsteil": "Schöneberg",
+    "telefon": "+49 (0)30 4664 441700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.34723407,
+    52.48864795,
+    13.34723407,
+    52.48864795
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_42",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.34993219,
+     52.48330723
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_42",
+    "langbezeichnung": "Direktion 4, Abschnitt 42",
+    "strasse": "Hauptstr.",
+    "hausnummer": "45",
+    "postleitzahl": "10827",
+    "ortsteil": "Schöneberg",
+    "telefon": "+49 (0)30 4664 442700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.34993219,
+    52.48330723,
+    13.34993219,
+    52.48330723
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_43",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.19492108,
+     52.43169978
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_43",
+    "langbezeichnung": "Direktion 4, Abschnitt 43",
+    "strasse": "Alemannenstr.",
+    "hausnummer": "10",
+    "postleitzahl": "14129",
+    "ortsteil": "Zehlendorf",
+    "telefon": "+49 (0)30 4664 443700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.19492108,
+    52.43169978,
+    13.19492108,
+    52.43169978
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_44",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.38743729,
+     52.46449902
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_44",
+    "langbezeichnung": "Direktion 4, Abschnitt 44",
+    "strasse": "Götzstr.",
+    "hausnummer": "6",
+    "postleitzahl": "12099",
+    "ortsteil": "Tempelhof",
+    "telefon": "+49 (0)30 4664 444700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.38743729,
+    52.46449902,
+    13.38743729,
+    52.46449902
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_45",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.30635583,
+     52.44351209
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_45",
+    "langbezeichnung": "Direktion 4, Abschnitt 45",
+    "strasse": "Augustaplatz",
+    "hausnummer": "7-8",
+    "postleitzahl": "12203",
+    "ortsteil": "Steglitz",
+    "telefon": "+49 (0)30 4664 445700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.30635583,
+    52.44351209,
+    13.30635583,
+    52.44351209
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_46",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.34753066,
+     52.42779977
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_46",
+    "langbezeichnung": "Direktion 4, Abschnitt 46",
+    "strasse": "Gallwitzallee",
+    "hausnummer": "87",
+    "postleitzahl": "12249",
+    "ortsteil": "Steglitz",
+    "telefon": "+49 (0)30 4664 446700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.34753066,
+    52.42779977,
+    13.34753066,
+    52.42779977
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_47",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.40731129,
+     52.39419844
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_47",
+    "langbezeichnung": "Direktion 4, Abschnitt 47",
+    "strasse": "Lichtenrader Damm",
+    "hausnummer": "211",
+    "postleitzahl": "12305",
+    "ortsteil": "Tempelhof",
+    "telefon": "+49 (0)30 4664 447700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.40731129,
+    52.39419844,
+    13.40731129,
+    52.39419844
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_48",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.47768038,
+     52.41939002
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_48",
+    "langbezeichnung": "Direktion 4, Abschnitt 48",
+    "strasse": "Zwickauer Damm",
+    "hausnummer": "58",
+    "postleitzahl": "12353",
+    "ortsteil": "Neukölln",
+    "telefon": "+49 (0)30 4664 448700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.47768038,
+    52.41939002,
+    13.47768038,
+    52.41939002
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_51",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.44475551,
+     52.51230202
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_51",
+    "langbezeichnung": "Direktion 5, Abschnitt 51",
+    "strasse": "Wedekindstr.",
+    "hausnummer": "10",
+    "postleitzahl": "10243",
+    "ortsteil": "Friedrichshain",
+    "telefon": "+49 (0)30 4664 551700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.44475551,
+    52.51230202,
+    13.44475551,
+    52.51230202
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_52",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.39468187,
+     52.48584776
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_52",
+    "langbezeichnung": "Direktion 5, Abschnitt 52",
+    "strasse": "Friesenstr.",
+    "hausnummer": "16",
+    "postleitzahl": "10965",
+    "ortsteil": "Kreuzberg",
+    "telefon": "+49 (0)30 4664 552700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.39468187,
+    52.48584776,
+    13.39468187,
+    52.48584776
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_53",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.39056057,
+     52.50500809
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_53",
+    "langbezeichnung": "Direktion 5, Abschnitt 53",
+    "strasse": "Friedrichstr.",
+    "hausnummer": "219",
+    "postleitzahl": "10969",
+    "ortsteil": "Kreuzberg",
+    "telefon": "+49 (0)30 4664 553700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.39056057,
+    52.50500809,
+    13.39056057,
+    52.50500809
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_54",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.44062807,
+     52.48164226
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_54",
+    "langbezeichnung": "Direktion 5, Abschnitt 54",
+    "strasse": "Sonnenallee",
+    "hausnummer": "107",
+    "postleitzahl": "12045",
+    "ortsteil": "Neukölln",
+    "telefon": "+49 (0)30 4664 554700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.44062807,
+    52.48164226,
+    13.44062807,
+    52.48164226
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_55",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.43478056,
+     52.47917059
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_55",
+    "langbezeichnung": "Direktion 5, Abschnitt 55",
+    "strasse": "Rollbergstr.",
+    "hausnummer": "9",
+    "postleitzahl": "12053",
+    "ortsteil": "Neukölln",
+    "telefon": "+49 (0)30 4664 555700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.43478056,
+    52.47917059,
+    13.43478056,
+    52.47917059
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_56",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.39873987,
+     52.53237031
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_56",
+    "langbezeichnung": "Direktion 5, Abschnitt 56",
+    "strasse": "Brunnenstr.",
+    "hausnummer": "175",
+    "postleitzahl": "10119",
+    "ortsteil": "Mitte",
+    "telefon": "+49 (0)30 4664 556700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.39873987,
+    52.53237031,
+    13.39873987,
+    52.53237031
+   ]
+  },
+  {
+   "type": "Feature",
+   "id": "a_polizei_wachen.W_57",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.41568078,
+     52.52434075
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "gisid": "W_57",
+    "langbezeichnung": "Direktion 5, Abschnitt 57",
+    "strasse": "Keibelstr.",
+    "hausnummer": "35",
+    "postleitzahl": "10178",
+    "ortsteil": "Mitte",
+    "telefon": "+49 (0)30 4664 557700",
+    "offen": "24/7",
+    "internet": "https://www.berlin.de/polizei/"
+   },
+   "bbox": [
+    13.41568078,
+    52.52434075,
+    13.41568078,
+    52.52434075
+   ]
+  }
+ ],
+ "totalFeatures": 37,
+ "numberMatched": 37,
+ "numberReturned": 37,
+ "timeStamp": "2027-01-02T15:29:54.632Z",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::4326"
+  }
+ },
+ "bbox": [
+  13.18794967,
+  52.39419844,
+  13.59153247,
+  52.5872501
+ ]
+}

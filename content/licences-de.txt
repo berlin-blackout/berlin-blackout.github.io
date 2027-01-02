@@ -7,6 +7,9 @@ Druck sie aus und gib sie gern weiter.
 Die Karte nutzt Daten von OpenStreetMap, (c) OpenStreetMap-Mitwirkende, unter der
 Open Database License (ODbL): https://www.openstreetmap.org/copyright
 Die Katastrophenschutz-Leuchttürme stammen aus der öffentlichen Liste des Berliner Senats (November 2026).
+Feuerwachen, Polizeiabschnitte und Kühle Räume: Land Berlin, daten.berlin.de (Berliner Feuerwehr;
+Polizei Berlin; Senatsverwaltung für Gesundheit),
+Datenlizenz Deutschland - Zero - Version 2.0 (dl-de/zero-2.0), Januar 2027.
 Die Karte wird mit Leaflet gezeichnet; dessen Lizenz steht in leaflet-lizenz.txt in diesem Ordner.
 
 Die US-Ratgeber (CDC, FEMA, FDA, FoodSafety.gov) sind gemeinfreie Werke der US-Regierung, und das

@@ -38,6 +38,7 @@ Install the free [Kiwix app](src:kiwix-apps). In the app, or at [library.kiwix.o
 - [Street pumps for map apps](src:pumps-gpx) (GPX, {{size:berlin/notbrunnen_hand_pumps.gpx}}): for Organic Maps, OsmAnd and similar apps. © OpenStreetMap contributors, ODbL.
 - [Street pumps as a table](src:pumps-csv) (CSV): OpenStreetMap export, November 2026.
 - [Emergency centres as a table](src:kat-csv) (CSV): the Berlin Senate's list of Katastrophenschutz-Leuchttürme and info points, November 2026.
+- Fire stations and police stations come from the State of Berlin's open data ([daten.berlin.de](https://daten.berlin.de)): the Berliner Feuerwehr's 37 staffed fire stations and the Polizei Berlin's 37 police stations, all open around the clock. Volunteer brigade stations are a separate layer, off by default, and never on the sheet: nobody is there until the volunteers are called out. Ambulance stations are left out. The map also has the city's cool rooms for summer heat (a layer that is off by default; they open only in the heat season).
 
 ## Licences {#licences}
 
